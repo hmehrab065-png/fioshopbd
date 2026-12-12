@@ -109,10 +109,10 @@ footer a{color:var(--b2)}footer a.btn{color:#00112b}
 /* ============ ১. সেটআপ (Setup) ============
    FIREBASE_CONFIG এ আপনার Firebase কনফিগ বসান। null থাকলে সাইট ডেমো মোডে চলবে (ডেটা শুধু ওই ব্রাউজারে থাকবে)।
    ডেমো মোডের ডিফল্ট অ্যাডমিন পাসওয়ার্ড: 000 */
-const FIREBASE_CONFIG = { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." };
+const FIREBASE_CONFIG = null;
 /* উদাহরণ:
 const FIREBASE_CONFIG = { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }; */
-const ADMIN_EMAIL = "admin@fioshop.bd"; // Firebase Authentication এ প্রথমে ঠিক এই ইমেইলে ইউজার বানাবেন। পরে অ্যাডমিন প্যানেল → "পাসওয়ার্ড ও ইমেইল" থেকে আপনার আসল ইমেইল যোগ করবেন
+const ADMIN_EMAIL = "admin@fioshop.bd"; // Firebase Authentication এ ঠিক এই ইমেইলে অ্যাডমিন ইউজার বানাবেন
 
 /* ============ ২. ভাষা ============ */
 const T = {
@@ -138,18 +138,17 @@ const DEF = {shop:"Fioshop BD",logo:"",
  welcome:"Fioshop BD-তে স্বাগতম! সেরা পণ্য, সেরা দাম।",welcomeEn:"Welcome to Fioshop BD! Best products, best prices.",
  offer:"নতুন গ্রাহকদের জন্য বিশেষ অফার চলছে!",offerEn:"Special offer for new customers!",
  thanks:"অর্ডার কনফার্ম করার জন্য আপনাকে একটি কল করা হবে।",thanksEn:"You will receive a call to confirm your order.",
- wa:"8801XXXXXXXXX",delivery:100,adminEmail:"",pendingEmail:"",cphone:"01XXXXXXXXX",bank:"",cemail:"",caddr:"",founder:"MD Minhazul Islam Maruf",fb:"",covers:[],bkash:"01XXXXXXXXX",nagad:"01XXXXXXXXX",
+ wa:"8801XXXXXXXXX",delivery:100,cphone:"01XXXXXXXXX",bank:"",cemail:"",caddr:"",founder:"MD Minhazul Islam Maruf",fb:"",covers:[],bkash:"01XXXXXXXXX",nagad:"01XXXXXXXXX",
  cats:"ফ্যাশন | Fashion\nইলেকট্রনিক্স | Electronics\nঅন্যান্য | Others"};
 
 /* ============ ৫. ডেটা লেয়ার ============ */
-const S = {loading:false,set:{...DEF},products:[],orders:[],cart:{},cat:"",admin:false,tab:"o",edit:null,thanks:null};
+const S = {dbErr:"",loading:false,set:{...DEF},products:[],orders:[],cart:{},cat:"",admin:false,tab:"o",edit:null,thanks:null};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const cats = () => S.set.cats.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [a, b] = l.split("|").map(x => x.trim()); return {id:a, bn:a, en:b || a}; });
 const fbPw = pw => pw.length < 6 ? pw + "@fioshop" : pw; // Firebase কমপক্ষে ৬ অক্ষর চায়
 const avail = p => !p.out && p.stock > 0;
-const emails = () => [...new Set([S.set.adminEmail, S.set.pendingEmail, ADMIN_EMAIL].filter(Boolean))];
 let API;
 
 if (FIREBASE_CONFIG) {
@@ -158,6 +157,7 @@ if (FIREBASE_CONFIG) {
   const fbReady = () => fbP || (fbP = new Promise((ok, no) => {
     ["app", "auth", "firestore"].forEach((n, i) => { const e = document.createElement("script"); e.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-" + n + "-compat.js"; e.async = false; e.onerror = no; if (i === 2) e.onload = ok; document.head.appendChild(e); });
   }).then(() => { firebase.initializeApp(FIREBASE_CONFIG); auth = firebase.auth(); db = firebase.firestore(); }));
+  const dbFail = e => { S.dbErr = e.code || "error"; S.loading = false; render(); if ($("madmin").classList.contains("on")) adm(); };
   const cacheSave = () => { try { localStorage.setItem("fs_cache", JSON.stringify({set:S.set, products:S.products})); } catch (e) {} };
   API = {
     demo:false,
@@ -167,8 +167,8 @@ if (FIREBASE_CONFIG) {
       render();
       fbReady().then(() => {
         auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
-        db.doc("settings/main").onSnapshot(s => { S.set = {...DEF, ...(s.data() || {})}; render(); cacheSave(); });
-        db.collection("products").onSnapshot(q => { S.products = q.docs.map(d => ({id:d.id, ...d.data()})); S.loading = false; render(); plistRefresh(); cacheSave(); });
+        db.doc("settings/main").onSnapshot(s => { S.set = {...DEF, ...(s.data() || {})}; S.dbErr = ""; render(); cacheSave(); }, dbFail);
+        db.collection("products").onSnapshot(q => { S.products = q.docs.map(d => ({id:d.id, ...d.data()})); S.loading = false; S.dbErr = ""; render(); plistRefresh(); cacheSave(); }, dbFail);
         auth.onAuthStateChanged(u => {
           S.admin = !!u;
           if (unOrders) { unOrders(); unOrders = null; }
@@ -177,19 +177,7 @@ if (FIREBASE_CONFIG) {
         });
       }).catch(() => { S.loading = false; render(); });
     },
-    async login(pw){
-      await fbReady(); let last;
-      for (const em of emails()) {
-        try {
-          const r = await auth.signInWithEmailAndPassword(em, fbPw(pw)), cur = auth.currentUser.email;
-          if (cur && cur !== S.set.adminEmail) { const s2 = {...S.set, adminEmail:cur, pendingEmail:S.set.pendingEmail === cur ? "" : S.set.pendingEmail}; S.set = s2; db.doc("settings/main").set(s2).catch(() => {}); }
-          return r;
-        } catch (e) { last = e; if (/network|unauthorized-domain|operation-not-allowed|too-many/.test(e.code || "")) break; }
-      }
-      throw last;
-    },
-    async changeEmail(em){ await fbReady(); await auth.currentUser.verifyBeforeUpdateEmail(em); const s2 = {...S.set, pendingEmail:em}; S.set = s2; await db.doc("settings/main").set(s2); },
-    async resetPw(){ await fbReady(); const r = await Promise.allSettled(emails().map(e => auth.sendPasswordResetEmail(e))); if (!r.some(x => x.status === "fulfilled")) throw r[0].reason; },
+    async login(pw){ await fbReady(); return auth.signInWithEmailAndPassword(ADMIN_EMAIL, fbPw(pw)); },
     async logout(){ await fbReady(); return auth.signOut(); },
     async changePw(pw){ await fbReady(); return auth.currentUser.updatePassword(fbPw(pw)); },
     async saveSet(s){ await fbReady(); return db.doc("settings/main").set(s); },
@@ -229,8 +217,6 @@ if (FIREBASE_CONFIG) {
     init(){ S.set = {...DEF, ...ld("fs_set", {})}; S.products = ld("fs_prod", []); S.orders = ld("fs_ord", []); S.admin = sessionStorage.getItem("fs_admin") === "1"; render(); },
     async login(pw){ if (pw !== (localStorage.getItem("fs_pw") || "000")) throw new Error("bad"); sessionStorage.setItem("fs_admin", "1"); S.admin = true; },
     async logout(){ sessionStorage.removeItem("fs_admin"); S.admin = false; },
-    async resetPw(){ throw new Error("demo"); },
-    async changeEmail(){ throw new Error("demo"); },
     async changePw(pw){ localStorage.setItem("fs_pw", pw); },
     async saveSet(s){ S.set = {...DEF, ...s}; sv("fs_set", S.set); render(); },
     async saveProd(p, more){
@@ -413,12 +399,8 @@ function pwField(id, enter){ return `<div class="pw"><input type="password" id="
 function seePw(id, b){ const i = $(id), h = i.type === "password"; i.type = h ? "text" : "password"; b.innerHTML = h ? EYEOFF : EYE; }
 function adminLogin(){
   if (S.admin) return openAdmin();
-  $("loginbox").innerHTML = `<h3>Admin</h3><label>Password</label>${pwField("apw", "doLogin")}<div style="display:flex;gap:10px"><button class="btn" onclick="doLogin()">Login</button><button class="btn o" onclick="$('mlogin').classList.remove('on')">${t("close")}</button></div><p style="margin-top:14px"><button style="color:var(--b2);text-decoration:underline;font-size:14px" onclick="forgotPw()">পাসওয়ার্ড ভুলে গেছেন?</button></p>`;
+  $("loginbox").innerHTML = `<h3>Admin</h3><label>Password</label>${pwField("apw", "doLogin")}<div style="display:flex;gap:10px"><button class="btn" onclick="doLogin()">Login</button><button class="btn o" onclick="$('mlogin').classList.remove('on')">${t("close")}</button></div>`;
   $("mlogin").classList.add("on"); setTimeout(() => $("apw").focus(), 50);
-}
-async function forgotPw(){
-  try { await API.resetPw(); toast("রিসেট লিংক পাঠানো হয়েছে: " + (S.set.adminEmail || ADMIN_EMAIL).replace(/^(.).*(@.*)$/, "$1***$2") + " (স্প্যাম ফোল্ডারও দেখুন)", 7000); }
-  catch (e) { toast(API.demo ? "ডেমো মোডে রিসেট কাজ করে না (পাসওয়ার্ড 000)" : "পাঠানো যায়নি। ইমেইল ঠিক আছে কিনা ও ইন্টারনেট দেখুন", 5000); }
 }
 async function doLogin(){ try { await API.login($("apw").value); $("mlogin").classList.remove("on"); openAdmin(); } catch (e) { toast(loginErr(e), 7000); } }
 function openAdmin(){ S.tab = "o"; S.edit = null; $("madmin").classList.add("on"); adm(); }
@@ -427,11 +409,12 @@ async function logout(){ await API.logout(); closeAdmin(); }
 function tab(x){ S.tab = x; S.edit = null; S.editMore = []; adm(); }
 const stL = {new:"নতুন", confirmed:"কনফার্ম", delivered:"ডেলিভারড", cancelled:"বাতিল"};
 
+const dbHelp = c => /permission/.test(c) ? "Firestore → Rules-এ নিয়মগুলো বসিয়ে Publish করুন" : /not-found|failed-precondition|unavailable/.test(c) ? "Firestore Database তৈরি করা হয়নি অথবা ইন্টারনেট সমস্যা" : "Firebase কনফিগ ও Firestore চালু আছে কিনা দেখুন";
 function adm(){
-  const tabs = [["o", "অর্ডার"], ["p", "পণ্য"], ["c", "ক্যাটাগরি"], ["s", "সেটিংস"], ["w", "পাসওয়ার্ড ও ইমেইল"]];
+  const tabs = [["o", "অর্ডার"], ["p", "পণ্য"], ["c", "ক্যাটাগরি"], ["s", "সেটিংস"], ["w", "পাসওয়ার্ড"]];
   const totalStock = S.products.reduce((a, p) => a + (+p.stock || 0), 0);
   $("adminbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Admin Panel</h3><div><button class="btn s o" onclick="logout()">Logout</button> <button class="btn s" onclick="logout()">✕</button></div></div>
-  ${API.demo ? `<p class="mu" style="color:#ffb02e">ডেমো মোড: Firebase সেট করা নেই, তাই ডেটা শুধু এই ব্রাউজারে থাকবে।</p>` : ""}
+  ${API.demo ? `<p class="mu" style="color:#ffb02e">ডেমো মোড: Firebase সেট করা নেই, তাই ডেটা শুধু এই ব্রাউজারে থাকবে।</p>` : S.dbErr ? `<p style="color:var(--bad)">⚠ ডেটাবেস সমস্যা (${esc(S.dbErr)}): ${dbHelp(S.dbErr)}</p>` : `<p class="mu" style="color:var(--ok)">✅ অনলাইন মোড চালু: আপনার পণ্য সবাই দেখতে পাবে।</p>`}
   <p class="mu">মোট পণ্য: ${S.products.length} • মোট স্টক: ${totalStock} • অর্ডার: ${S.orders.length}</p>
   <div class="tabs">${tabs.map(([k, n]) => `<button class="${S.tab === k ? "on" : ""}" onclick="tab('${k}')">${n}</button>`).join("")}</div><div id="atab">${S.tab === "o" ? aOrders() : S.tab === "p" ? aProducts() : S.tab === "c" ? aCats() : S.tab === "s" ? aSettings() : aPass()}</div>`;
 }
@@ -467,15 +450,16 @@ function plist(){
   <div style="display:flex;gap:6px"><button class="btn s o" onclick="toggleOut('${p.id}')">${p.out ? "স্টক চালু করুন" : "স্টক আউট"}</button><button class="btn s o" onclick="editProd('${p.id}')">এডিট</button><button class="btn s d" onclick="delProd('${p.id}')">মুছুন</button></div></div>`).join("") || `<p class="mu">কোনো পণ্য নেই।</p>`;
 }
 function plistRefresh(){ if (S.admin && S.tab === "p" && $("plist")) $("plist").innerHTML = plist(); }
-async function toggleOut(id){ const p = S.products.find(x => x.id === id); await API.saveProd({...p, out:!p.out}); plistRefresh(); }
+async function toggleOut(id){ const p = S.products.find(x => x.id === id); try { await API.saveProd({...p, out:!p.out}); plistRefresh(); } catch (e) { toast("সেভ হয়নি: " + (e.code || e.message), 6000); } }
 async function editProd(id){ S.edit = S.products.find(x => x.id === id); try { S.editMore = await API.getMore(id); } catch (e) { S.editMore = []; } adm(); scrollTo(0, 0); }
-async function delProd(id){ if (!confirm("পণ্যটি মুছে ফেলবেন?")) return; await API.delProd(id); plistRefresh(); }
+async function delProd(id){ if (!confirm("পণ্যটি মুছে ফেলবেন?")) return; try { await API.delProd(id); plistRefresh(); } catch (e) { toast("মোছা যায়নি: " + (e.code || e.message), 6000); } }
 async function saveProd(){
   const v = id => $(id).value.trim(), p = {id:S.edit?.id, name:v("p_name"), nameEn:v("p_nameEn") || v("p_name"), cat:v("p_cat"), price:+v("p_price"), old:+v("p_old") || 0, stock:parseInt(v("p_stock")) || 0, img:v("p_img"), desc:v("p_desc"), descEn:v("p_descEn") || v("p_desc"), out:$("p_out").checked};
   if (!p.name || !p.price) return toast("নাম ও দাম দিন");
   if (!p.id) delete p.id;
   const imgs = ["p_img", "p_m0", "p_m1", "p_m2"].map(i => $(i).value).filter(Boolean); p.img = imgs[0] || "";
-  await API.saveProd(p, imgs.slice(1)); PM = {}; S.edit = null; S.editMore = []; adm(); toast("সেভ হয়েছে");
+  try { await API.saveProd(p, imgs.slice(1)); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
+  PM = {}; S.edit = null; S.editMore = []; adm(); toast("সেভ হয়েছে");
 }
 function pickImg(inp, target, max, jpg){
   const f = inp.files[0]; if (!f) return; const r = new FileReader();
@@ -532,24 +516,9 @@ async function saveSet(){
   const s = {...S.set}; ["shop", "wa", "bkash", "nagad", "welcome", "welcomeEn", "offer", "offerEn", "thanks", "thanksEn", "logo", "bank", "cphone", "cemail", "caddr", "founder", "fb"].forEach(k => s[k] = $("s_" + k).value.trim());
   s.delivery = Math.max(0, +$("s_delivery").value || 0);
   s.covers = [0, 1, 2].map(i => $("s_cov" + i).value).filter(Boolean);
-  await API.saveSet(s); toast("সেভ হয়েছে");
+  try { await API.saveSet(s); toast("সেভ হয়েছে"); } catch (e) { toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
 }
-function aPass(){
-  const cur = S.set.adminEmail || ADMIN_EMAIL, pen = S.set.pendingEmail;
-  return `<h4 style="color:var(--b2)">রিকভারি ইমেইল</h4>
-  <p class="mu">বর্তমান অ্যাডমিন ইমেইল: <b style="color:var(--tx)">${esc(cur)}</b>${pen ? `<br>ভেরিফাই বাকি: <b style="color:var(--tx)">${esc(pen)}</b> (ইমেইলের লিংকে চাপুন)` : ""}</p>
-  <label>নতুন ইমেইল</label><input type="email" id="re" placeholder="you@gmail.com" autocomplete="off">
-  <button class="btn" onclick="chEmail()">ইমেইল যোগ / বদলান</button>
-  <p class="mu" style="margin:8px 0 22px">নতুন ইমেইলে একটা ভেরিফিকেশন লিংক যাবে। লিংকে চাপলে ওটাই আপনার অ্যাডমিন ইমেইল হবে, আর পাসওয়ার্ড ভুলে গেলে রিসেট লিংক ওখানেই আসবে।${API.demo ? " (ডেমো মোডে কাজ করে না, Firebase চালু করতে হবে)" : ""}</p>
-  <h4 style="color:var(--b2)">পাসওয়ার্ড বদলান</h4>
-  <label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`;
-}
-async function chEmail(){
-  const v = $("re").value.trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return toast("সঠিক ইমেইল দিন");
-  try { await API.changeEmail(v); toast("ভেরিফিকেশন লিংক পাঠানো হয়েছে: " + v + " — ইমেইল খুলে লিংকে চাপুন", 8000); adm(); }
-  catch (e) { toast(API.demo ? "ডেমো মোডে কাজ করে না" : /recent/.test(e.code || "") ? "নিরাপত্তার জন্য লগআউট করে আবার ঢুকে চেষ্টা করুন" : "ইমেইল বদলানো যায়নি: " + (e.code || ""), 7000); }
-}
+function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
 API.init(); render();
