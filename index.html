@@ -111,7 +111,7 @@ footer a{color:var(--b2)}footer a.btn{color:#00112b}
 /* ============ ১. সেটআপ (Setup) ============
    FIREBASE_CONFIG এ আপনার Firebase কনফিগ বসান। null থাকলে সাইট ডেমো মোডে চলবে (ডেটা শুধু ওই ব্রাউজারে থাকবে)।
    ডেমো মোডের ডিফল্ট অ্যাডমিন পাসওয়ার্ড: 000 */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = { apiKey:"AIzaSyCE8ozm39PDeYdGn15lokTlIFczLdeVFL4", authDomain:"fioshopbd-87269.firebaseapp.com", projectId:"fioshopbd-87269", storageBucket:"fioshopbd-87269.firebasestorage.app", messagingSenderId:"69642761283", appId:"1:69642761283:web:778b4dab5301b29eac90f6" };
 /* উদাহরণ:
 const FIREBASE_CONFIG = { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }; */
 const ADMIN_EMAIL = "admin@fioshop.bd"; // Firebase Authentication এ ঠিক এই ইমেইলে অ্যাডমিন ইউজার বানাবেন
@@ -405,6 +405,7 @@ function loginErr(e){
   if (/unauthorized-domain/.test(c)) return "Firebase → Authentication → Settings → Authorized domains-এ এই সাইটের ডোমেইন যোগ করুন।";
   if (/operation-not-allowed/.test(c)) return "Firebase → Authentication-এ Email/Password চালু করুন।";
   if (/network/.test(c)) return "ইন্টারনেট সংযোগ দেখুন।";
+  if (/api-key|invalid-api/.test(c)) return "Firebase কনফিগের apiKey ভুল বসেছে। Firebase থেকে কনফিগ আবার কপি করে বসান।";
   return API.demo ? "পাসওয়ার্ড ভুল (ডেমো মোডে পাসওয়ার্ড 000)" : "ইমেইল বা পাসওয়ার্ড ভুল। কোডের ADMIN_EMAIL আর Firebase-এর ইউজারের ইমেইল একই কিনা দেখুন।";
 }
 function pwField(id, enter){ return `<div class="pw"><input type="password" id="${id}" autocomplete="off" ${enter ? `onkeydown="if(event.key==='Enter')${enter}()"` : ""}><button type="button" class="eye" onclick="seePw('${id}',this)" aria-label="Show password">${EYE}</button></div>`; }
