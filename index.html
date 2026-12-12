@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fioshop BD</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#00112b;--bg2:#06203f;--card:#0a2447;--b:#06a9ff;--b2:#a8e0ff;--tx:#e8f4ff;--mu:#8fb3d1;--ok:#2fd08c;--bad:#ff6b7a;--g:linear-gradient(135deg,#06a9ff,#a8e0ff)}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri','Noto Sans Bengali','Segoe UI',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px solid #1d4a7a;background:var(--bg2);color:var(--tx);margin:4px 0 10px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--b);outline-offset:1px}
+label{font-size:14px;color:var(--mu)}
+.btn{background:var(--g);color:#00112b;font-weight:700;padding:11px 18px;border-radius:12px}
+.btn.s{padding:7px 12px;font-size:14px}.btn.o{background:none;border:1px solid var(--b);color:var(--b2)}.btn.d{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(0,17,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid #12385f}
+header .logo{width:34px;height:34px;display:flex}header .logo img,header .logo svg{width:34px;height:34px;object-fit:contain}
+header h1{font-size:18px;font-weight:700;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;flex:1}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid #1d4a7a;display:grid;place-items:center;font-size:18px;position:relative}
+.ib i{position:absolute;top:-6px;right:-6px;background:var(--b);color:#00112b;font-style:normal;font-size:12px;font-weight:700;border-radius:9px;padding:0 6px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+.hero{padding:26px 20px;border-radius:18px;background:linear-gradient(135deg,#06203f,#0b3a6b);border:1px solid #1d4a7a;margin-bottom:12px}
+.hero h2{font-size:24px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer{background:var(--g);color:#00112b;font-weight:600;padding:9px 14px;border-radius:12px;margin-bottom:14px;text-align:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{white-space:nowrap;padding:7px 14px;border-radius:20px;border:1px solid #1d4a7a;color:var(--mu)}.chip.on{background:var(--b);color:#00112b;border-color:var(--b);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid #14406e;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card .im{aspect-ratio:1;background:var(--bg2);display:grid;place-items:center;color:var(--mu);font-size:13px}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:15px;font-weight:600}
+.pr{font-weight:700;color:var(--b2)}.pr s{color:var(--mu);font-weight:400;font-size:13px;margin-left:6px}
+.tag{position:absolute;top:8px;left:8px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px}
+.mu{color:var(--mu);font-size:13px}
+.drawer{position:fixed;inset:0 auto 0 0;width:290px;max-width:85%;background:var(--bg2);z-index:40;transform:translateX(-102%);transition:transform .25s;padding:18px;overflow:auto;border-right:1px solid #1d4a7a}
+.drawer.on{transform:none}
+.drawer a,.drawer button.ci{display:block;width:100%;text-align:left;padding:10px 4px;color:var(--tx);text-decoration:none;border-bottom:1px solid #12385f}
+.drawer h4{margin:16px 0 4px;color:var(--b2)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;display:none}.ov.on{display:block}
+.modal{position:fixed;inset:0;z-index:50;display:none;overflow:auto;background:rgba(0,10,25,.85);padding:14px}.modal.on{display:block}
+.box{max-width:560px;margin:20px auto;background:var(--bg);border:1px solid #1d4a7a;border-radius:16px;padding:18px}
+.box.w{max-width:960px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #12385f}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--b)}
+.pay{display:flex;gap:10px;margin:6px 0 10px}.pay label{flex:1;border:1px solid #1d4a7a;border-radius:10px;padding:10px;color:var(--tx);cursor:pointer}
+.pay input{width:auto;margin:0 6px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{padding:8px 14px;border-radius:10px;border:1px solid #1d4a7a}.tabs .on{background:var(--b);color:#00112b;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.st{display:inline-block;padding:2px 9px;border-radius:9px;font-size:12px;font-weight:700;background:#1d4a7a}
+.st.new{background:#ffb02e;color:#000}.st.confirmed{background:var(--b);color:#00112b}.st.delivered{background:var(--ok);color:#00112b}.st.cancelled{background:var(--bad)}
+footer{text-align:left;padding:30px 14px;color:var(--mu);border-top:1px solid #12385f;margin-top:30px}
+footer button{color:var(--mu);text-decoration:underline;font-size:13px;margin-top:8px}
+.pw{position:relative}.pw input{padding-right:46px}.eye svg{width:20px;height:20px}.eye{color:var(--b2);display:grid;place-items:center;position:absolute;right:6px;top:8px;width:36px;height:36px;font-size:18px;border-radius:8px}
+.sk{min-height:230px;background:linear-gradient(90deg,#0a2447,#0e3160,#0a2447);background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.cov{position:relative;margin-bottom:12px;border-radius:18px;overflow:hidden;border:1px solid #1d4a7a;display:none}
+.cv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cv::-webkit-scrollbar{display:none}
+.cv img{flex:0 0 100%;width:100%;aspect-ratio:16/7;object-fit:cover;scroll-snap-align:center}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff66;transition:all .2s}.dots i.on{background:var(--b2);width:20px;border-radius:4px}
+footer a{color:var(--b2)}footer a.btn{color:#00112b}
+.ft{max-width:700px;margin:0 auto}
+.fh{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin:24px 0 8px}.fh:first-child{margin-top:0}
+.fl{display:flex;align-items:center;gap:14px;padding:9px 0;color:var(--tx)!important;text-decoration:none;font-size:17px;word-break:break-word}
+.fl svg{width:20px;height:20px;flex:none;color:var(--b)}
+.fa{font-weight:600;color:var(--tx);font-size:17px;line-height:2}.fa i{font-style:normal;color:var(--mu);margin:0 10px}
+.fm{color:var(--mu);font-size:16px;margin-top:4px}.fm b{color:var(--tx);font-weight:600}.cp{cursor:pointer}
+.fhr{border:0;border-top:1px solid #1d4a7a;margin:24px 0 16px}
+.pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;background:var(--bg2)}.pg::-webkit-scrollbar{display:none}
+.pg img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center}
+.th{display:flex;gap:8px;margin:8px 0}.th img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.th img.on{border-color:var(--b)}
+.ds{white-space:pre-wrap;margin:10px 0;line-height:1.7}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--b2);color:#00112b;padding:10px 18px;border-radius:12px;z-index:99;font-weight:600;display:none}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="ib" onclick="menu(1)" aria-label="Menu">☰</button>
+  <span class="logo" id="hlogo"></span>
+  <h1 id="hname">Fioshop BD</h1>
+  <button class="ib" id="lbtn" onclick="toggleLang()">EN</button>
+  <button class="ib" onclick="openCart()" aria-label="Cart">🛒<i id="cc">0</i></button>
+</header>
+<div class="ov" id="ov" onclick="menu(0)"></div>
+<aside class="drawer" id="drawer"></aside>
+<main class="wrap">
+  <div class="cov" id="cov"></div>
+  <section class="hero" id="hero"></section>
+  <div class="offer" id="offer"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></div>
+</main>
+<footer>
+  <div id="fname"></div>
+</footer>
+<div class="modal" id="mcart"><div class="box" id="cartbox"></div></div>
+<div class="modal" id="mprod" onclick="if(event.target===this)closeProd()"><div class="box" id="prodbox"></div></div>
+<div class="modal" id="mlogin"><div class="box" id="loginbox"></div></div>
+<div class="modal" id="madmin"><div class="box w" id="adminbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ ১. সেটআপ (Setup) ============
+   FIREBASE_CONFIG এ আপনার Firebase কনফিগ বসান। null থাকলে সাইট ডেমো মোডে চলবে (ডেটা শুধু ওই ব্রাউজারে থাকবে)।
+   ডেমো মোডের ডিফল্ট অ্যাডমিন পাসওয়ার্ড: 000 */
+const FIREBASE_CONFIG = null;
+/* উদাহরণ:
+const FIREBASE_CONFIG = { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }; */
+const ADMIN_EMAIL = "admin@fioshop.bd"; // Firebase Authentication এ প্রথমে ঠিক এই ইমেইলে ইউজার বানাবেন। পরে অ্যাডমিন প্যানেল → "পাসওয়ার্ড ও ইমেইল" থেকে আপনার আসল ইমেইল যোগ করবেন
+
+/* ============ ২. ভাষা ============ */
+const T = {
+bn:{menu:"মেনু",cats:"ক্যাটাগরি",all:"সব পণ্য",add:"কার্টে যোগ করুন",founder:"ফাউন্ডার এন্ড CEO",ftc:"যোগাযোগ",ftp:"আমরা যা গ্রহণ করি",rights:"সর্বস্বত্ব সংরক্ষিত",pmob:"মোবাইল",pbk:"বিকাশ",png:"নগদ",pbank:"ব্যাংক",copied:"কপি হয়েছে",fbp:"ফেসবুক পেজ",order:"অর্ডার করুন",sold:"স্টক শেষ",left:"স্টক আছে",cart:"আপনার কার্ট",empty:"কার্ট খালি আছে",sub:"পণ্যের দাম",del:"ডেলিভারি চার্জ",total:"মোট",name:"আপনার নাম",mob:"মোবাইল নম্বর",addr:"সম্পূর্ণ ঠিকানা (বাসা/রোড/এলাকা)",div:"বিভাগ",dist:"জেলা",thana:"থানা",sel:"নির্বাচন করুন",pay:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",onl:"অনলাইন পেমেন্ট",trx:"ট্রানজেকশন আইডি / যে নম্বর থেকে টাকা পাঠিয়েছেন",send:"অর্ডার কনফার্ম করুন",wa:"হোয়াটসঅ্যাপ",close:"বন্ধ করুন",fill:"সব তথ্য সঠিকভাবে পূরণ করুন",badmob:"সঠিক মোবাইল নম্বর দিন (১১ সংখ্যা)",nostock:"স্টক শেষ বা কম আছে",ok:"অর্ডার সম্পন্ন",sendwa:"হোয়াটসঅ্যাপে জানান",added:"কার্টে যোগ হয়েছে",pn:"নম্বরে টাকা পাঠান:",none:"কোনো পণ্য নেই",pcs:"টি"},
+en:{menu:"Menu",cats:"Categories",all:"All products",add:"Add to cart",founder:"Founder & CEO",ftc:"Contact us",ftp:"We accept",rights:"All rights reserved",pmob:"Mobile",pbk:"bKash",png:"Nagad",pbank:"Bank",copied:"Copied",fbp:"Facebook Page",order:"Order now",sold:"Out of stock",left:"in stock",cart:"Your cart",empty:"Your cart is empty",sub:"Subtotal",del:"Delivery charge",total:"Total",name:"Your name",mob:"Mobile number",addr:"Full address (house/road/area)",div:"Division",dist:"District",thana:"Thana",sel:"Select",pay:"Payment method",cod:"Cash on delivery",onl:"Online payment",trx:"Transaction ID / sender number",send:"Confirm order",wa:"WhatsApp",close:"Close",fill:"Please fill in all fields correctly",badmob:"Enter a valid 11-digit mobile number",nostock:"Out of stock or not enough stock",ok:"Order placed",sendwa:"Notify on WhatsApp",added:"Added to cart",pn:"Send money to:",none:"No products yet",pcs:"pcs"}};
+let lang = localStorage.getItem("fs_lang") || "bn";
+const t = k => T[lang][k] || k;
+const L = (o, k) => (lang === "en" && o[k + "En"]) ? o[k + "En"] : o[k];
+
+/* ============ ৩. বিভাগ-জেলা ============ */
+const GEO = {
+"ঢাকা":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মানিকগঞ্জ","মুন্সীগঞ্জ","কিশোরগঞ্জ","টাঙ্গাইল","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"],
+"চট্টগ্রাম":["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","ব্রাহ্মণবাড়িয়া","রাঙ্গামাটি","নোয়াখালী","চাঁদপুর","লক্ষ্মীপুর","খাগড়াছড়ি","বান্দরবান"],
+"রাজশাহী":["রাজশাহী","বগুড়া","জয়পুরহাট","নওগাঁ","নাটোর","চাঁপাইনবাবগঞ্জ","পাবনা","সিরাজগঞ্জ"],
+"খুলনা":["খুলনা","বাগেরহাট","চুয়াডাঙ্গা","যশোর","ঝিনাইদহ","কুষ্টিয়া","মাগুরা","মেহেরপুর","নড়াইল","সাতক্ষীরা"],
+"বরিশাল":["বরিশাল","বরগুনা","ভোলা","ঝালকাঠি","পটুয়াখালী","পিরোজপুর"],
+"সিলেট":["সিলেট","হবিগঞ্জ","মৌলভীবাজার","সুনামগঞ্জ"],
+"রংপুর":["রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"],
+"ময়মনসিংহ":["ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"]};
+
+/* ============ ৪. ডিফল্ট সেটিংস ============ */
+const DEF = {shop:"Fioshop BD",logo:"",
+ welcome:"Fioshop BD-তে স্বাগতম! সেরা পণ্য, সেরা দাম।",welcomeEn:"Welcome to Fioshop BD! Best products, best prices.",
+ offer:"নতুন গ্রাহকদের জন্য বিশেষ অফার চলছে!",offerEn:"Special offer for new customers!",
+ thanks:"অর্ডার কনফার্ম করার জন্য আপনাকে একটি কল করা হবে।",thanksEn:"You will receive a call to confirm your order.",
+ wa:"8801XXXXXXXXX",delivery:100,adminEmail:"",pendingEmail:"",cphone:"01XXXXXXXXX",bank:"",cemail:"",caddr:"",founder:"MD Minhazul Islam Maruf",fb:"",covers:[],bkash:"01XXXXXXXXX",nagad:"01XXXXXXXXX",
+ cats:"ফ্যাশন | Fashion\nইলেকট্রনিক্স | Electronics\nঅন্যান্য | Others"};
+
+/* ============ ৫. ডেটা লেয়ার ============ */
+const S = {loading:false,set:{...DEF},products:[],orders:[],cart:{},cat:"",admin:false,tab:"o",edit:null,thanks:null};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const cats = () => S.set.cats.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [a, b] = l.split("|").map(x => x.trim()); return {id:a, bn:a, en:b || a}; });
+const fbPw = pw => pw.length < 6 ? pw + "@fioshop" : pw; // Firebase কমপক্ষে ৬ অক্ষর চায়
+const avail = p => !p.out && p.stock > 0;
+const emails = () => [...new Set([S.set.adminEmail, S.set.pendingEmail, ADMIN_EMAIL].filter(Boolean))];
+let API;
+
+if (FIREBASE_CONFIG) {
+  let auth, db, unOrders = null, fbP = null;
+  /* Firebase লাইব্রেরি পেজ আঁকার পরে, একসাথে সমান্তরালে লোড হয় */
+  const fbReady = () => fbP || (fbP = new Promise((ok, no) => {
+    ["app", "auth", "firestore"].forEach((n, i) => { const e = document.createElement("script"); e.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-" + n + "-compat.js"; e.async = false; e.onerror = no; if (i === 2) e.onload = ok; document.head.appendChild(e); });
+  }).then(() => { firebase.initializeApp(FIREBASE_CONFIG); auth = firebase.auth(); db = firebase.firestore(); }));
+  const cacheSave = () => { try { localStorage.setItem("fs_cache", JSON.stringify({set:S.set, products:S.products})); } catch (e) {} };
+  API = {
+    demo:false,
+    init(){
+      S.loading = true;
+      try { const c = JSON.parse(localStorage.getItem("fs_cache")); if (c) { S.set = {...DEF, ...c.set}; S.products = c.products || []; if (S.products.length) S.loading = false; } } catch (e) {}
+      render();
+      fbReady().then(() => {
+        auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+        db.doc("settings/main").onSnapshot(s => { S.set = {...DEF, ...(s.data() || {})}; render(); cacheSave(); });
+        db.collection("products").onSnapshot(q => { S.products = q.docs.map(d => ({id:d.id, ...d.data()})); S.loading = false; render(); plistRefresh(); cacheSave(); });
+        auth.onAuthStateChanged(u => {
+          S.admin = !!u;
+          if (unOrders) { unOrders(); unOrders = null; }
+          if (u) unOrders = db.collection("orders").orderBy("at", "desc").onSnapshot(q => { S.orders = q.docs.map(d => ({id:d.id, ...d.data()})); if (S.admin && S.tab === "o") adm(); });
+          else S.orders = [];
+        });
+      }).catch(() => { S.loading = false; render(); });
+    },
+    async login(pw){
+      await fbReady(); let last;
+      for (const em of emails()) {
+        try {
+          const r = await auth.signInWithEmailAndPassword(em, fbPw(pw)), cur = auth.currentUser.email;
+          if (cur && cur !== S.set.adminEmail) { const s2 = {...S.set, adminEmail:cur, pendingEmail:S.set.pendingEmail === cur ? "" : S.set.pendingEmail}; S.set = s2; db.doc("settings/main").set(s2).catch(() => {}); }
+          return r;
+        } catch (e) { last = e; if (/network|unauthorized-domain|operation-not-allowed|too-many/.test(e.code || "")) break; }
+      }
+      throw last;
+    },
+    async changeEmail(em){ await fbReady(); await auth.currentUser.verifyBeforeUpdateEmail(em); const s2 = {...S.set, pendingEmail:em}; S.set = s2; await db.doc("settings/main").set(s2); },
+    async resetPw(){ await fbReady(); const r = await Promise.allSettled(emails().map(e => auth.sendPasswordResetEmail(e))); if (!r.some(x => x.status === "fulfilled")) throw r[0].reason; },
+    async logout(){ await fbReady(); return auth.signOut(); },
+    async changePw(pw){ await fbReady(); return auth.currentUser.updatePassword(fbPw(pw)); },
+    async saveSet(s){ await fbReady(); return db.doc("settings/main").set(s); },
+    async saveProd(p, more){
+      await fbReady(); const {id, ...r} = p; let pid = id;
+      if (id) await db.collection("products").doc(id).set(r); else pid = (await db.collection("products").add(r)).id;
+      if (more) { const ref = db.collection("pimgs").doc(pid); if (more.length) await ref.set({imgs:more}); else await ref.delete().catch(() => {}); }
+    },
+    async delProd(id){ await fbReady(); await db.collection("pimgs").doc(id).delete().catch(() => {}); return db.collection("products").doc(id).delete(); },
+    async getMore(id){ await fbReady(); const d = await db.collection("pimgs").doc(id).get(); return d.exists ? (d.data().imgs || []) : []; },
+    async placeOrder(o){
+      await fbReady();
+      const ref = db.collection("orders").doc();
+      return db.runTransaction(async tx => {
+        const snaps = [];
+        for (const i of o.items) snaps.push(await tx.get(db.collection("products").doc(i.id)));
+        snaps.forEach((s, k) => { if (!s.exists || (s.data().stock || 0) < o.items[k].qty || s.data().out) throw new Error("stock"); });
+        snaps.forEach((s, k) => tx.update(s.ref, {stock:(s.data().stock || 0) - o.items[k].qty}));
+        tx.set(ref, o);
+      });
+    },
+    async setStatus(id, st){
+      await fbReady();
+      const o = S.orders.find(x => x.id === id); if (!o) return;
+      const b = db.batch();
+      if (st === "cancelled" && o.status !== "cancelled")
+        o.items.forEach(i => { const p = S.products.find(x => x.id === i.id); if (p) b.update(db.collection("products").doc(i.id), {stock:(p.stock || 0) + i.qty}); });
+      b.update(db.collection("orders").doc(id), {status:st}); return b.commit();
+    },
+    async delOrder(id){ await fbReady(); return db.collection("orders").doc(id).delete(); }
+  };
+} else {
+  const ld = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const sv = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  API = {
+    demo:true,
+    init(){ S.set = {...DEF, ...ld("fs_set", {})}; S.products = ld("fs_prod", []); S.orders = ld("fs_ord", []); S.admin = sessionStorage.getItem("fs_admin") === "1"; render(); },
+    async login(pw){ if (pw !== (localStorage.getItem("fs_pw") || "000")) throw new Error("bad"); sessionStorage.setItem("fs_admin", "1"); S.admin = true; },
+    async logout(){ sessionStorage.removeItem("fs_admin"); S.admin = false; },
+    async resetPw(){ throw new Error("demo"); },
+    async changeEmail(){ throw new Error("demo"); },
+    async changePw(pw){ localStorage.setItem("fs_pw", pw); },
+    async saveSet(s){ S.set = {...DEF, ...s}; sv("fs_set", S.set); render(); },
+    async saveProd(p, more){
+      const id = p.id || uid(), q = {...p, id};
+      if (p.id) S.products = S.products.map(x => x.id === id ? q : x); else S.products.push(q);
+      sv("fs_prod", S.products);
+      if (more) { const M = ld("fs_more", {}); if (more.length) M[id] = more; else delete M[id]; sv("fs_more", M); }
+      render();
+    },
+    async delProd(id){ S.products = S.products.filter(x => x.id !== id); sv("fs_prod", S.products); const M = ld("fs_more", {}); delete M[id]; sv("fs_more", M); render(); },
+    async getMore(id){ return ld("fs_more", {})[id] || []; },
+    async placeOrder(o){
+      for (const i of o.items) { const p = S.products.find(x => x.id === i.id); if (!p || (p.stock || 0) < i.qty || p.out) throw new Error("stock"); }
+      o.items.forEach(i => S.products.find(x => x.id === i.id).stock -= i.qty);
+      S.orders.unshift({...o, id:uid()}); sv("fs_prod", S.products); sv("fs_ord", S.orders); render();
+    },
+    async setStatus(id, st){
+      const o = S.orders.find(x => x.id === id);
+      if (st === "cancelled" && o.status !== "cancelled") o.items.forEach(i => { const p = S.products.find(x => x.id === i.id); if (p) p.stock += i.qty; });
+      o.status = st; sv("fs_prod", S.products); sv("fs_ord", S.orders); render();
+    },
+    async delOrder(id){ S.orders = S.orders.filter(x => x.id !== id); sv("fs_ord", S.orders); }
+  };
+}
+
+/* ============ ৬. দোকানের পেজ ============ */
+const LOGO = '<img src="data:image/png;base64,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" alt="Fioshop BD">';
+const logoHTML = () => S.set.logo ? `<img src="${esc(S.set.logo)}" alt="logo">` : LOGO;
+const price = n => "৳" + Number(n || 0).toLocaleString("en-US");
+function toast(m, ms){ const e = $("toast"); e.textContent = m; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", ms || 2200); }
+
+let covSig = "", covI = 0, covT = null;
+function renderCov(){
+  const c = (S.set.covers || []).filter(Boolean), box = $("cov"), sig = c.map(x => x.length + x.slice(-16)).join("|");
+  if (sig === covSig) return; covSig = sig; clearInterval(covT);
+  if (!c.length) { box.style.display = "none"; box.innerHTML = ""; return; }
+  box.style.display = "block";
+  box.innerHTML = `<div class="cv" id="cv">${c.map((x, i) => `<img src="${esc(x)}" alt="" ${i ? 'loading="lazy" ' : ""}decoding="async">`).join("")}</div>` + (c.length > 1 ? `<div class="dots" id="dots">${c.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : "");
+  if (c.length < 2) return;
+  const cv = $("cv"); covI = 0;
+  cv.onscroll = () => { covI = Math.round(cv.scrollLeft / cv.clientWidth); document.querySelectorAll("#dots i").forEach((d, k) => d.classList.toggle("on", k === covI)); };
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) covT = setInterval(() => cv.scrollTo({left:cv.clientWidth * ((covI + 1) % c.length), behavior:"smooth"}), 4000);
+}
+function copyTxt(v){ try { navigator.clipboard.writeText(v); } catch (e) {} toast(t("copied")); }
+function footHTML(){
+  const s = S.set, v = k => (s[k] || "").trim(), fb = v("fb"), fbu = fb && !/^https?:\/\//i.test(fb) ? "https://" + fb : fb;
+  const I = {
+    ph:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.04 2 11c0 2.76 1.4 5.22 3.6 6.86V22l3.9-2.1c.8.2 1.6.3 2.5.3 5.52 0 10-4.04 10-9s-4.48-9-10-9z"/></svg>',
+    ms:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.04 2 11c0 2.76 1.4 5.22 3.6 6.86V22l3.9-2.1c.8.2 1.6.3 2.5.3 5.52 0 10-4.04 10-9s-4.48-9-10-9z"/><path d="M6.5 13.6l4-4.2 2.5 2.4 4.5-3.9-4 4.2-2.5-2.4z" fill="#00112b"/></svg>',
+    ml:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>',
+    us:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>'};
+  const L = (ic, html, href) => `<${href ? "a" : "div"} class="fl" ${href ? `href="${esc(href)}" ${/^https?:/.test(href) ? 'target="_blank" rel="noopener"' : ""}` : ""}>${I[ic]}<span>${html}</span></${href ? "a" : "div"}>`;
+  const ph = v("cphone"), wa = v("wa"), wad = wa.replace(/\D/g, ""), m = fbu.match(/facebook\.com\/(?:pg\/)?([^\/?#]+)/i);
+  const c1 = (ph ? L("ph", esc(ph), "tel:" + ph.replace(/[^\d+]/g, "")) : "") +
+    (wa ? L("wa", "WhatsApp: " + esc(wa), wad ? "https://wa.me/" + wad : "") : "") +
+    (fbu ? L("ms", "Messenger", m && m[1] !== "profile.php" ? "https://m.me/" + m[1] : fbu) : "") +
+    (v("cemail") ? L("ml", esc(v("cemail")), "mailto:" + v("cemail")) : "") +
+    (fbu ? L("fb", t("fbp"), fbu) : "") +
+    (v("caddr") ? L("pin", esc(v("caddr"))) : "") +
+    (v("founder") ? L("us", `${t("founder")}: <b>${esc(v("founder"))}</b>`) : "");
+  const bk = v("bkash"), ng = v("nagad"), cp = n => `<b class="cp" data-c="${esc(n)}" onclick="copyTxt(this.dataset.c)">${esc(n)}</b>`;
+  const nums = bk && ng && bk === ng ? `<div class="fm">bKash / Nagad: ${cp(bk)}</div>` : (bk ? `<div class="fm">bKash: ${cp(bk)}</div>` : "") + (ng ? `<div class="fm">Nagad: ${cp(ng)}</div>` : "");
+  const bank = v("bank") ? `<div class="fm">${t("pbank")}: <b>${esc(v("bank"))}</b></div>` : "";
+  return `<div class="ft"><div class="fh">${t("ftc")}</div>${c1}<div class="fh">${t("ftp")}</div>
+    <div class="fa">${t("cod")}<i>·</i>bKash<i>·</i>Nagad</div>${nums}${bank}<hr class="fhr">
+    <div class="fm">© ${new Date().getFullYear()} <b>${esc(s.shop)}</b>. ${t("rights")}.</div>${/^https?:$/.test(location.protocol) ? `<div class="fm">${esc(location.hostname)}</div>` : ""}</div>`;
+}
+function render(){
+  document.documentElement.lang = lang;
+  $("hlogo").innerHTML = logoHTML(); $("hname").textContent = S.set.shop; $("fname").innerHTML = footHTML();
+  document.title = S.set.shop; $("lbtn").textContent = lang === "bn" ? "EN" : "বাং";
+  renderCov();
+  $("hero").innerHTML = `<h2>${esc(L(S.set, "welcome"))}</h2>`;
+  const of = L(S.set, "offer"); $("offer").style.display = of ? "block" : "none"; $("offer").textContent = of;
+  const cs = cats();
+  $("chips").innerHTML = `<button class="chip ${S.cat ? "" : "on"}" onclick="setCat('')">${t("all")}</button>` + cs.map(c => `<button class="chip ${S.cat === c.id ? "on" : ""}" onclick="setCat('${esc(c.id)}')">${esc(c[lang])}</button>`).join("");
+  const ps = S.products.filter(p => !S.cat || p.cat === S.cat);
+  $("grid").innerHTML = S.loading ? '<div class="card sk"></div>'.repeat(6) : ps.length ? ps.map(card).join("") : `<p class="mu">${t("none")}</p>`;
+  $("cc").textContent = Object.values(S.cart).reduce((a, b) => a + b, 0);
+  $("drawer").innerHTML = `<h3>${t("menu")}</h3><h4>${t("cats")}</h4><button class="ci" onclick="setCat('');menu(0)">${t("all")}</button>` +
+    cs.map(c => `<button class="ci" onclick="setCat('${esc(c.id)}');menu(0)">${esc(c[lang])}</button>`).join("") +
+    `<h4>${t("wa")}</h4><a href="https://wa.me/${esc(S.set.wa.replace(/\D/g, ""))}" target="_blank" rel="noopener">${esc(S.set.wa)}</a>` +
+    `<h4>${t("del")}</h4><div>${price(S.set.delivery)}</div>` +
+    `<button class="ci" style="margin-top:22px;color:var(--mu)" onclick="menu(0);adminLogin()">Admin</button>`;
+  if ($("mcart").classList.contains("on") && !S.thanks) cartView(true);
+}
+function card(p){
+  const off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, out = !avail(p);
+  return `<div class="card">${off ? `<span class="tag">-${off}%</span>` : ""}<div class="im" style="cursor:pointer" onclick="openProd('${p.id}')">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">` : "No image"}</div>
+  <div class="bd"><h3 style="cursor:pointer" onclick="openProd('${p.id}')">${esc(L(p, "name"))}</h3><div class="pr">${price(p.price)}${off ? `<s>${price(p.old)}</s>` : ""}</div>
+  <div class="mu">${out ? t("sold") : p.stock + " " + t("left")}</div>
+  <button class="btn s" ${out ? "disabled" : ""} onclick="buyNow('${p.id}')">${out ? t("sold") : t("order")}</button><button class="btn s o" ${out ? "disabled" : ""} onclick="addCart('${p.id}')">${t("add")}</button></div></div>`;
+}
+let PM = {}, pvId = null;
+async function openProd(id){
+  const p = S.products.find(x => x.id === id); if (!p) return;
+  pvId = id; $("mprod").classList.add("on"); prodView(p, [p.img].filter(Boolean));
+  if (!PM[id]) { try { PM[id] = await API.getMore(id); } catch (e) { PM[id] = []; } }
+  if (pvId === id && PM[id].length) prodView(p, [p.img, ...PM[id]].filter(Boolean));
+}
+function closeProd(){ $("mprod").classList.remove("on"); pvId = null; }
+function pgGo(i){ const pg = $("pg"); pg.scrollTo({left:pg.clientWidth * i, behavior:"smooth"}); }
+function prodView(p, imgs){
+  const out = !avail(p), off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, d = L(p, "desc");
+  $("prodbox").innerHTML = (imgs.length ? `<div class="pg" id="pg">${imgs.map(x => `<img src="${esc(x)}" alt="" decoding="async">`).join("")}</div>` : "") +
+    (imgs.length > 1 ? `<div class="th">${imgs.map((x, i) => `<img src="${esc(x)}" alt="" class="${i ? "" : "on"}" onclick="pgGo(${i})">`).join("")}</div>` : "") +
+    `<h3 style="margin-top:8px">${esc(L(p, "name"))}</h3><div class="pr" style="font-size:20px">${price(p.price)}${off ? `<s>${price(p.old)}</s> <span class="st new">-${off}%</span>` : ""}</div>
+    <div class="mu">${out ? t("sold") : p.stock + " " + t("left")}</div>${d ? `<div class="ds">${esc(d)}</div>` : ""}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" ${out ? "disabled" : ""} onclick="closeProd();buyNow('${p.id}')">${out ? t("sold") : t("order")}</button><button class="btn o" ${out ? "disabled" : ""} onclick="addCart('${p.id}')">${t("add")}</button><button class="btn o" onclick="closeProd()">${t("close")}</button></div>`;
+  const pg = $("pg");
+  if (pg && imgs.length > 1) pg.onscroll = () => { const i = Math.round(pg.scrollLeft / pg.clientWidth); document.querySelectorAll(".th img").forEach((x, k) => x.classList.toggle("on", k === i)); };
+}
+function setCat(c){ S.cat = c; render(); }
+function menu(o){ $("drawer").classList.toggle("on", !!o); $("ov").classList.toggle("on", !!o); }
+function toggleLang(){ lang = lang === "bn" ? "en" : "bn"; localStorage.setItem("fs_lang", lang); render(); }
+function addCart(id){ const p = S.products.find(x => x.id === id); if (!avail(p)) return toast(t("nostock")); if ((S.cart[id] || 0) >= p.stock) return toast(t("nostock")); S.cart[id] = (S.cart[id] || 0) + 1; render(); toast(t("added")); }
+function qty(id, d){ const p = S.products.find(x => x.id === id), c = cur(); const n = (c[id] || 0) + d; if (n <= 0) delete c[id]; else if (n <= p.stock) c[id] = n; cartView(true); render(); }
+
+/* ============ ৭. কার্ট ও অর্ডার ============ */
+const cur = () => S.now || S.cart;
+function buyNow(id){ const p = S.products.find(x => x.id === id); if (!avail(p)) return toast(t("nostock")); S.now = {[id]:1}; S.thanks = null; $("mcart").classList.add("on"); cartView(); }
+const lines = () => Object.keys(cur()).map(id => ({p:S.products.find(x => x.id === id), q:cur()[id]})).filter(x => x.p);
+const sumSub = () => lines().reduce((a, x) => a + x.p.price * x.q, 0);
+function openCart(){ S.thanks = null; S.now = null; $("mcart").classList.add("on"); cartView(); }
+function closeCart(){ $("mcart").classList.remove("on"); S.thanks = null; S.now = null; }
+function cartView(keep){
+  const ls = lines(), keepF = keep ? Object.fromEntries(["f_name", "f_mob", "f_addr", "f_div", "f_dist", "f_thana", "f_trx"].map(k => [k, $(k) ? $(k).value : ""])) : {};
+  const payOn = document.querySelector("input[name=pay]:checked")?.value === "online";
+  if (!ls.length) { $("cartbox").innerHTML = `<h3>${t("cart")}</h3><p class="mu" style="margin:14px 0">${t("empty")}</p><button class="btn" onclick="closeCart()">${t("close")}</button>`; return; }
+  const sub = sumSub(), dv = Number(S.set.delivery) || 0;
+  $("cartbox").innerHTML = `<h3>${S.now ? t("order") : t("cart")}</h3>` + ls.map(x => `<div class="row"><div>${esc(L(x.p, "name"))}<div class="mu">${price(x.p.price)}</div></div>
+    <div class="qty"><button onclick="qty('${x.p.id}',-1)">−</button>${x.q}<button onclick="qty('${x.p.id}',1)">+</button></div></div>`).join("") +
+  `<div class="row"><span>${t("sub")}</span><b>${price(sub)}</b></div><div class="row"><span>${t("del")}</span><b>${price(dv)}</b></div>
+   <div class="row"><span>${t("total")}</span><b class="pr">${price(sub + dv)}</b></div><div style="height:12px"></div>
+   <label>${t("name")}</label><input id="f_name" autocomplete="name">
+   <label>${t("mob")}</label><input id="f_mob" inputmode="tel" autocomplete="tel">
+   <label>${t("addr")}</label><textarea id="f_addr" rows="2"></textarea>
+   <div class="g2"><div><label>${t("div")}</label><select id="f_div" onchange="fillDist()"><option value="">${t("sel")}</option>${Object.keys(GEO).map(d => `<option>${d}</option>`).join("")}</select></div>
+   <div><label>${t("dist")}</label><select id="f_dist"><option value="">${t("sel")}</option></select></div></div>
+   <label>${t("thana")}</label><input id="f_thana">
+   <label>${t("pay")}</label><div class="pay"><label><input type="radio" name="pay" value="cod" ${payOn ? "" : "checked"} onchange="cartView(true)">${t("cod")}</label>
+   <label><input type="radio" name="pay" value="online" ${payOn ? "checked" : ""} onchange="cartView(true)">${t("onl")}</label></div>
+   ${payOn ? `<p class="mu">${t("pn")}</p><p><b>bKash:</b> ${esc(S.set.bkash)}<br><b>Nagad:</b> ${esc(S.set.nagad)}${S.set.bank ? `<br><b>Bank:</b> ${esc(S.set.bank)}` : ""}</p><label>${t("trx")}</label><input id="f_trx">` : ""}
+   <div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="sbtn" onclick="submitOrder()">${t("send")}</button><button class="btn o" onclick="closeCart()">${t("close")}</button></div>`;
+  for (const k in keepF) if ($(k)) $(k).value = keepF[k];
+  fillDist(keepF.f_dist);
+}
+function fillDist(v){ const d = $("f_div").value; $("f_dist").innerHTML = `<option value="">${t("sel")}</option>` + (GEO[d] || []).map(x => `<option ${x === v ? "selected" : ""}>${x}</option>`).join(""); }
+async function submitOrder(){
+  const g = id => ($(id)?.value || "").trim(), online = document.querySelector("input[name=pay]:checked").value === "online";
+  const o = {name:g("f_name"), mobile:g("f_mob"), addr:g("f_addr"), div:g("f_div"), dist:g("f_dist"), thana:g("f_thana"), pay:online ? "online" : "cod", trx:g("f_trx")};
+  if (!o.name || !o.addr || !o.div || !o.dist || !o.thana || (online && !o.trx)) return toast(t("fill"));
+  if (!/^01[3-9]\d{8}$/.test(o.mobile.replace(/[\s-]/g, ""))) return toast(t("badmob"));
+  o.mobile = o.mobile.replace(/[\s-]/g, "");
+  o.items = lines().map(x => ({id:x.p.id, name:x.p.name, qty:x.q, price:x.p.price}));
+  o.sub = sumSub(); o.del = Number(S.set.delivery) || 0; o.total = o.sub + o.del; o.status = "new"; o.at = Date.now(); o.no = Date.now().toString(36).slice(-5).toUpperCase();
+  $("sbtn").disabled = true;
+  try { await API.placeOrder(o); } catch (e) { $("sbtn").disabled = false; return toast(t("nostock")); }
+  if (S.now) S.now = null; else S.cart = {}; S.thanks = o; render();
+  const msg = `Order #${o.no}\n${o.name} (${o.mobile})\n${o.addr}, ${o.thana}, ${o.dist}, ${o.div}\n` + o.items.map(i => `${i.name} x${i.qty}`).join("\n") + `\nTotal: ${o.total} (${o.pay})` + (o.trx ? `\nTrx: ${o.trx}` : "");
+  $("cartbox").innerHTML = `<h3>✅ ${t("ok")} #${o.no}</h3><p style="margin:14px 0">${esc(L(S.set, "thanks"))}</p><p class="mu">${t("total")}: ${price(o.total)}</p>
+   <div style="display:flex;gap:10px;margin-top:14px"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(S.set.wa.replace(/\D/g, ""))}?text=${encodeURIComponent(msg)}">${t("sendwa")}</a><button class="btn o" onclick="closeCart()">${t("close")}</button></div>`;
+}
+
+/* ============ ৮. অ্যাডমিন ============ */
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
+function loginErr(e){
+  const c = (e && e.code) || "";
+  if (!API.demo && location.protocol === "file:") return "ফাইলটা file:// দিয়ে খোলা হয়েছে। VS Code-এর Live Server বা Netlify থেকে খুলুন।";
+  if (/unauthorized-domain/.test(c)) return "Firebase → Authentication → Settings → Authorized domains-এ এই সাইটের ডোমেইন যোগ করুন।";
+  if (/operation-not-allowed/.test(c)) return "Firebase → Authentication-এ Email/Password চালু করুন।";
+  if (/network/.test(c)) return "ইন্টারনেট সংযোগ দেখুন।";
+  return API.demo ? "পাসওয়ার্ড ভুল (ডেমো মোডে পাসওয়ার্ড 000)" : "ইমেইল বা পাসওয়ার্ড ভুল। কোডের ADMIN_EMAIL আর Firebase-এর ইউজারের ইমেইল একই কিনা দেখুন।";
+}
+function pwField(id, enter){ return `<div class="pw"><input type="password" id="${id}" autocomplete="off" ${enter ? `onkeydown="if(event.key==='Enter')${enter}()"` : ""}><button type="button" class="eye" onclick="seePw('${id}',this)" aria-label="Show password">${EYE}</button></div>`; }
+function seePw(id, b){ const i = $(id), h = i.type === "password"; i.type = h ? "text" : "password"; b.innerHTML = h ? EYEOFF : EYE; }
+function adminLogin(){
+  if (S.admin) return openAdmin();
+  $("loginbox").innerHTML = `<h3>Admin</h3><label>Password</label>${pwField("apw", "doLogin")}<div style="display:flex;gap:10px"><button class="btn" onclick="doLogin()">Login</button><button class="btn o" onclick="$('mlogin').classList.remove('on')">${t("close")}</button></div><p style="margin-top:14px"><button style="color:var(--b2);text-decoration:underline;font-size:14px" onclick="forgotPw()">পাসওয়ার্ড ভুলে গেছেন?</button></p>`;
+  $("mlogin").classList.add("on"); setTimeout(() => $("apw").focus(), 50);
+}
+async function forgotPw(){
+  try { await API.resetPw(); toast("রিসেট লিংক পাঠানো হয়েছে: " + (S.set.adminEmail || ADMIN_EMAIL).replace(/^(.).*(@.*)$/, "$1***$2") + " (স্প্যাম ফোল্ডারও দেখুন)", 7000); }
+  catch (e) { toast(API.demo ? "ডেমো মোডে রিসেট কাজ করে না (পাসওয়ার্ড 000)" : "পাঠানো যায়নি। ইমেইল ঠিক আছে কিনা ও ইন্টারনেট দেখুন", 5000); }
+}
+async function doLogin(){ try { await API.login($("apw").value); $("mlogin").classList.remove("on"); openAdmin(); } catch (e) { toast(loginErr(e), 7000); } }
+function openAdmin(){ S.tab = "o"; S.edit = null; $("madmin").classList.add("on"); adm(); }
+function closeAdmin(){ $("madmin").classList.remove("on"); }
+async function logout(){ await API.logout(); closeAdmin(); }
+function tab(x){ S.tab = x; S.edit = null; S.editMore = []; adm(); }
+const stL = {new:"নতুন", confirmed:"কনফার্ম", delivered:"ডেলিভারড", cancelled:"বাতিল"};
+
+function adm(){
+  const tabs = [["o", "অর্ডার"], ["p", "পণ্য"], ["c", "ক্যাটাগরি"], ["s", "সেটিংস"], ["w", "পাসওয়ার্ড ও ইমেইল"]];
+  const totalStock = S.products.reduce((a, p) => a + (+p.stock || 0), 0);
+  $("adminbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Admin Panel</h3><div><button class="btn s o" onclick="logout()">Logout</button> <button class="btn s" onclick="logout()">✕</button></div></div>
+  ${API.demo ? `<p class="mu" style="color:#ffb02e">ডেমো মোড: Firebase সেট করা নেই, তাই ডেটা শুধু এই ব্রাউজারে থাকবে।</p>` : ""}
+  <p class="mu">মোট পণ্য: ${S.products.length} • মোট স্টক: ${totalStock} • অর্ডার: ${S.orders.length}</p>
+  <div class="tabs">${tabs.map(([k, n]) => `<button class="${S.tab === k ? "on" : ""}" onclick="tab('${k}')">${n}</button>`).join("")}</div><div id="atab">${S.tab === "o" ? aOrders() : S.tab === "p" ? aProducts() : S.tab === "c" ? aCats() : S.tab === "s" ? aSettings() : aPass()}</div>`;
+}
+function aOrders(){
+  if (!S.orders.length) return `<p class="mu">এখনো কোনো অর্ডার আসেনি।</p>`;
+  return S.orders.map(o => `<div class="card" style="margin-bottom:10px"><div class="bd"><div class="row" style="border:0"><b>#${esc(o.no)} • ${esc(o.name)}</b><span class="st ${o.status}">${stL[o.status] || o.status}</span></div>
+  <div>📞 ${esc(o.mobile)}</div><div class="mu">${esc(o.addr)}, ${esc(o.thana)}, ${esc(o.dist)}, ${esc(o.div)}</div>
+  <div>${o.items.map(i => esc(i.name) + " ×" + i.qty).join(", ")}</div>
+  <div>মোট: <b>${price(o.total)}</b> (ডেলিভারি ${price(o.del)}) • ${o.pay === "online" ? "অনলাইন, Trx: " + esc(o.trx) : "ক্যাশ অন ডেলিভারি"}</div>
+  <div class="mu">${new Date(o.at).toLocaleString("bn-BD")}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${["new", "confirmed", "delivered", "cancelled"].map(s => `<button class="btn s ${o.status === s ? "" : "o"}" ${o.status === "cancelled" ? "disabled" : ""} onclick="setSt('${o.id}','${s}')">${stL[s]}</button>`).join("")}<button class="btn s d" onclick="delOrd('${o.id}')">মুছুন</button></div></div></div>`).join("");
+}
+async function setSt(id, s){ await API.setStatus(id, s); if (API.demo) adm(); }
+async function delOrd(id){ if (!confirm("অর্ডারটি মুছে ফেলবেন?")) return; await API.delOrder(id); if (API.demo) adm(); }
+
+function aProducts(){
+  const e = S.edit || {name:"", nameEn:"", cat:cats()[0]?.id || "", price:"", old:"", stock:"", img:"", desc:"", descEn:"", out:false}, em = S.edit ? (S.editMore || []) : [];
+  const sl = (id, val, n) => `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_${id}" src="${esc(val)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;${val ? "" : "display:none"}"><div style="flex:1"><label>ছবি ${n}${n === 1 ? " (প্রধান, কার্ডে এটা দেখাবে)" : ""}</label><input type="file" accept="image/*" onchange="pickImg(this,'${id}')"><input type="hidden" id="${id}" value="${esc(val)}"></div></div><button class="btn s o" onclick="$('${id}').value='';$('pv_${id}').style.display='none'">সরান</button></div>`;
+  return `<div class="card" style="margin-bottom:14px"><div class="bd"><b>${e.id ? "পণ্য এডিট" : "নতুন পণ্য"}</b>
+  <div class="g2"><div><label>নাম (বাংলা)</label><input id="p_name" value="${esc(e.name)}"></div><div><label>Name (English)</label><input id="p_nameEn" value="${esc(e.nameEn)}"></div>
+  <div><label>ক্যাটাগরি</label><select id="p_cat">${cats().map(c => `<option value="${esc(c.id)}" ${c.id === e.cat ? "selected" : ""}>${esc(c.bn)}</option>`).join("")}</select></div>
+  <div><label>স্টক (কয়টি আছে)</label><input id="p_stock" type="number" min="0" value="${esc(e.stock)}"></div>
+  <div><label>বর্তমান দাম (৳)</label><input id="p_price" type="number" min="0" value="${esc(e.price)}"></div>
+  <div><label>আগের দাম (অফার দেখাতে, ঐচ্ছিক)</label><input id="p_old" type="number" min="0" value="${esc(e.old)}"></div></div>
+  <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px;color:var(--tx)"><input type="checkbox" id="p_out" style="width:auto;margin:0" ${e.out ? "checked" : ""}> স্টক আউট (টিক দিলে অর্ডার বন্ধ থাকবে)</label>
+  <label>বিবরণ / ডিসক্রিপশন (বাংলা)</label><textarea id="p_desc" rows="4">${esc(e.desc)}</textarea>
+  <label>Description (English)</label><textarea id="p_descEn" rows="4">${esc(e.descEn)}</textarea>
+  <p class="mu">ছবি (সর্বোচ্চ ৪টি)</p>${sl("p_img", e.img || "", 1)}${sl("p_m0", em[0] || "", 2)}${sl("p_m1", em[1] || "", 3)}${sl("p_m2", em[2] || "", 4)}
+  <div style="display:flex;gap:8px"><button class="btn" onclick="saveProd()">সেভ করুন</button>${e.id ? `<button class="btn o" onclick="S.edit=null;adm()">বাতিল</button>` : ""}</div></div></div><div id="plist">${plist()}</div>`;
+}
+function plist(){
+  return S.products.map(p => `<div class="row"><div style="display:flex;gap:10px;align-items:center">${p.img ? `<img src="${esc(p.img)}" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover">` : ""}<div>${esc(p.name)}<div class="mu">${price(p.price)} • স্টক ${p.stock}${p.out ? " • ⛔ স্টক আউট" : ""}</div></div></div>
+  <div style="display:flex;gap:6px"><button class="btn s o" onclick="toggleOut('${p.id}')">${p.out ? "স্টক চালু করুন" : "স্টক আউট"}</button><button class="btn s o" onclick="editProd('${p.id}')">এডিট</button><button class="btn s d" onclick="delProd('${p.id}')">মুছুন</button></div></div>`).join("") || `<p class="mu">কোনো পণ্য নেই।</p>`;
+}
+function plistRefresh(){ if (S.admin && S.tab === "p" && $("plist")) $("plist").innerHTML = plist(); }
+async function toggleOut(id){ const p = S.products.find(x => x.id === id); await API.saveProd({...p, out:!p.out}); plistRefresh(); }
+async function editProd(id){ S.edit = S.products.find(x => x.id === id); try { S.editMore = await API.getMore(id); } catch (e) { S.editMore = []; } adm(); scrollTo(0, 0); }
+async function delProd(id){ if (!confirm("পণ্যটি মুছে ফেলবেন?")) return; await API.delProd(id); plistRefresh(); }
+async function saveProd(){
+  const v = id => $(id).value.trim(), p = {id:S.edit?.id, name:v("p_name"), nameEn:v("p_nameEn") || v("p_name"), cat:v("p_cat"), price:+v("p_price"), old:+v("p_old") || 0, stock:parseInt(v("p_stock")) || 0, img:v("p_img"), desc:v("p_desc"), descEn:v("p_descEn") || v("p_desc"), out:$("p_out").checked};
+  if (!p.name || !p.price) return toast("নাম ও দাম দিন");
+  if (!p.id) delete p.id;
+  const imgs = ["p_img", "p_m0", "p_m1", "p_m2"].map(i => $(i).value).filter(Boolean); p.img = imgs[0] || "";
+  await API.saveProd(p, imgs.slice(1)); PM = {}; S.edit = null; S.editMore = []; adm(); toast("সেভ হয়েছে");
+}
+function pickImg(inp, target, max, jpg){
+  const f = inp.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => {
+    const k = Math.min(1, (max || 520) / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    $(target).value = c.toDataURL((max && !jpg) ? "image/png" : "image/jpeg", .65); const pv = $("pv_" + target); if (pv) { pv.src = $(target).value; pv.style.display = "block"; } toast("ছবি যোগ হয়েছে (সেভ চাপুন)");
+  }; im.src = r.result; }; r.readAsDataURL(f);
+}
+
+function aCats(){
+  const cs = cats();
+  return `<p class="mu">ক্যাটাগরির নাম বদলালে ওই ক্যাটাগরির সব পণ্যে নতুন নাম বসে যাবে।</p>` +
+  cs.map((c, i) => `<div class="row"><div class="g2" style="flex:1"><input id="c_bn${i}" value="${esc(c.bn)}" placeholder="বাংলা নাম"><input id="c_en${i}" value="${esc(c.en)}" placeholder="English name"></div>
+  <div style="display:flex;gap:6px"><button class="btn s" onclick="saveCat(${i})">সেভ</button><button class="btn s d" onclick="delCat(${i})">মুছুন</button></div></div>`).join("") +
+  `<div class="card" style="margin-top:14px"><div class="bd"><b>নতুন ক্যাটাগরি</b><div class="g2"><input id="c_nbn" placeholder="বাংলা নাম"><input id="c_nen" placeholder="English name"></div><button class="btn" onclick="addCat()">ক্যাটাগরি যোগ করুন</button></div></div>`;
+}
+const cleanC = v => v.replace(/[|\n]/g, "").trim();
+async function writeCats(list){ const s2 = {...S.set, cats:list.map(c => c.bn + " | " + c.en).join("\n")}; S.set = s2; await API.saveSet(s2); S.cat = ""; render(); adm(); }
+async function addCat(){
+  const bn = cleanC($("c_nbn").value), en = cleanC($("c_nen").value) || bn, list = cats();
+  if (!bn) return toast("ক্যাটাগরির নাম লিখুন");
+  if (list.some(c => c.bn === bn)) return toast("এই নামে ক্যাটাগরি আছে");
+  list.push({bn, en}); await writeCats(list); toast("যোগ হয়েছে");
+}
+async function saveCat(i){
+  const list = cats(), old = list[i].bn, bn = cleanC($("c_bn" + i).value), en = cleanC($("c_en" + i).value) || bn;
+  if (!bn) return toast("নাম খালি রাখা যাবে না");
+  if (list.some((c, k) => k !== i && c.bn === bn)) return toast("এই নামে ক্যাটাগরি আছে");
+  list[i] = {bn, en};
+  if (old !== bn) for (const p of S.products.filter(x => x.cat === old)) await API.saveProd({...p, cat:bn});
+  await writeCats(list); toast("সেভ হয়েছে");
+}
+async function delCat(i){
+  const list = cats(), old = list[i].bn, n = S.products.filter(x => x.cat === old).length;
+  if (!confirm(n ? `এই ক্যাটাগরিতে ${n}টি পণ্য আছে। মুছলে পণ্যগুলো ক্যাটাগরি ছাড়া থাকবে। মুছবেন?` : "ক্যাটাগরিটি মুছে ফেলবেন?")) return;
+  for (const p of S.products.filter(x => x.cat === old)) await API.saveProd({...p, cat:""});
+  list.splice(i, 1); await writeCats(list);
+}
+function aSettings(){
+  const s = S.set, f = (id, label, v, area) => `<label>${label}</label>${area ? `<textarea id="s_${id}" rows="3">${esc(v)}</textarea>` : `<input id="s_${id}" value="${esc(v)}">`}`;
+  return `<div class="g2"><div>${f("shop", "দোকানের নাম", s.shop)}${f("wa", "হোয়াটসঅ্যাপ নম্বর (কান্ট্রি কোডসহ, যেমন 8801XXXXXXXXX)", s.wa)}${f("delivery", "ডেলিভারি চার্জ (৳)", s.delivery)}${f("bkash", "বিকাশ নম্বর", s.bkash)}${f("nagad", "নগদ নম্বর", s.nagad)}${f("bank", "ব্যাংকের নাম ও অ্যাকাউন্ট নম্বর", s.bank)}</div>
+  <div>${f("welcome", "ওয়েলকাম নোট (বাংলা)", s.welcome, 1)}${f("welcomeEn", "Welcome note (English)", s.welcomeEn, 1)}${f("offer", "অফার লেখা (বাংলা, ফাঁকা রাখলে লুকাবে)", s.offer)}${f("offerEn", "Offer text (English)", s.offerEn)}</div></div>
+  ${f("thanks", "অর্ডার সফল হলে বার্তা (বাংলা)", s.thanks)}${f("thanksEn", "Order success message (English)", s.thanksEn)}
+  <h4 style="margin:14px 0 6px;color:var(--b2)">ফুটার / যোগাযোগ</h4>
+  <div class="g2"><div>${f("cphone", "মোবাইল নম্বর", s.cphone)}${f("cemail", "ইমেইল", s.cemail)}${f("fb", "ফেসবুক পেজের লিংক", s.fb)}</div><div>${f("caddr", "শপের ঠিকানা", s.caddr)}${f("founder", "ফাউন্ডার এন্ড CEO (নাম)", s.founder)}</div></div>
+  <h4 style="margin:14px 0 6px;color:var(--b2)">কভার ফটো (সর্বোচ্চ ৩টি, নিজে নিজে স্লাইড হবে)</h4>
+  ${[0, 1, 2].map(i => { const v = (s.covers || [])[i] || ""; return `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_s_cov${i}" src="${esc(v)}" alt="" style="width:90px;height:40px;object-fit:cover;border-radius:6px;${v ? "" : "display:none"}"><input type="file" accept="image/*" onchange="pickImg(this,'s_cov${i}',900,1)"><input type="hidden" id="s_cov${i}" value="${esc(v)}"></div><button class="btn s o" onclick="$('s_cov${i}').value='';$('pv_s_cov${i}').style.display='none'">সরান</button></div>`; }).join("")}
+  <label>লোগো পরিবর্তন</label><input type="file" accept="image/*" onchange="pickImg(this,'s_logo',200)"><input type="hidden" id="s_logo" value="${esc(s.logo)}">
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="logo" style="width:40px;height:40px;display:flex">${logoHTML().replace("<img", '<img style="width:40px;height:40px;object-fit:contain"').replace("<svg", '<svg width="40" height="40"')}</span><button class="btn s o" onclick="$('s_logo').value='';toast('সেভ চাপুন')">ডিফল্ট লোগো</button></div>
+  <button class="btn" onclick="saveSet()">সেটিংস সেভ করুন</button>`;
+}
+async function saveSet(){
+  const s = {...S.set}; ["shop", "wa", "bkash", "nagad", "welcome", "welcomeEn", "offer", "offerEn", "thanks", "thanksEn", "logo", "bank", "cphone", "cemail", "caddr", "founder", "fb"].forEach(k => s[k] = $("s_" + k).value.trim());
+  s.delivery = Math.max(0, +$("s_delivery").value || 0);
+  s.covers = [0, 1, 2].map(i => $("s_cov" + i).value).filter(Boolean);
+  await API.saveSet(s); toast("সেভ হয়েছে");
+}
+function aPass(){
+  const cur = S.set.adminEmail || ADMIN_EMAIL, pen = S.set.pendingEmail;
+  return `<h4 style="color:var(--b2)">রিকভারি ইমেইল</h4>
+  <p class="mu">বর্তমান অ্যাডমিন ইমেইল: <b style="color:var(--tx)">${esc(cur)}</b>${pen ? `<br>ভেরিফাই বাকি: <b style="color:var(--tx)">${esc(pen)}</b> (ইমেইলের লিংকে চাপুন)` : ""}</p>
+  <label>নতুন ইমেইল</label><input type="email" id="re" placeholder="you@gmail.com" autocomplete="off">
+  <button class="btn" onclick="chEmail()">ইমেইল যোগ / বদলান</button>
+  <p class="mu" style="margin:8px 0 22px">নতুন ইমেইলে একটা ভেরিফিকেশন লিংক যাবে। লিংকে চাপলে ওটাই আপনার অ্যাডমিন ইমেইল হবে, আর পাসওয়ার্ড ভুলে গেলে রিসেট লিংক ওখানেই আসবে।${API.demo ? " (ডেমো মোডে কাজ করে না, Firebase চালু করতে হবে)" : ""}</p>
+  <h4 style="color:var(--b2)">পাসওয়ার্ড বদলান</h4>
+  <label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`;
+}
+async function chEmail(){
+  const v = $("re").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return toast("সঠিক ইমেইল দিন");
+  try { await API.changeEmail(v); toast("ভেরিফিকেশন লিংক পাঠানো হয়েছে: " + v + " — ইমেইল খুলে লিংকে চাপুন", 8000); adm(); }
+  catch (e) { toast(API.demo ? "ডেমো মোডে কাজ করে না" : /recent/.test(e.code || "") ? "নিরাপত্তার জন্য লগআউট করে আবার ঢুকে চেষ্টা করুন" : "ইমেইল বদলানো যায়নি: " + (e.code || ""), 7000); }
+}
+async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
+
+API.init(); render();
+</script>
+</body>
+</html>
