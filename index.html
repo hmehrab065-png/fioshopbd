@@ -87,6 +87,7 @@ footer a{color:var(--b2)}footer a.btn{color:#00112b}
   <button class="ib" id="lbtn" onclick="toggleLang()">EN</button>
   <button class="ib" onclick="openCart()" aria-label="Cart">🛒<i id="cc">0</i></button>
 </header>
+<div id="dbar" style="display:none;background:#ffb02e;color:#000;padding:8px 12px;text-align:center;font-weight:600;font-size:14px">⚠ ডেমো মোড: Firebase কনফিগ বসানো হয়নি, তাই পণ্য শুধু এই ফোনেই থাকবে। মালিক: সাইটের ঠিকানার শেষে /?check যোগ করে পরীক্ষা করুন।</div>
 <div class="ov" id="ov" onclick="menu(0)"></div>
 <aside class="drawer" id="drawer"></aside>
 <main class="wrap">
@@ -103,6 +104,7 @@ footer a{color:var(--b2)}footer a.btn{color:#00112b}
 <div class="modal" id="mprod" onclick="if(event.target===this)closeProd()"><div class="box" id="prodbox"></div></div>
 <div class="modal" id="mlogin"><div class="box" id="loginbox"></div></div>
 <div class="modal" id="madmin"><div class="box w" id="adminbox"></div></div>
+<div class="modal" id="mcheck"><div class="box" id="checkbox"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -184,8 +186,16 @@ if (FIREBASE_CONFIG) {
     async saveProd(p, more){
       await fbReady(); const {id, ...r} = p; let pid = id;
       if (id) await db.collection("products").doc(id).set(r); else pid = (await db.collection("products").add(r)).id;
-      if (more) { const ref = db.collection("pimgs").doc(pid); if (more.length) await ref.set({imgs:more}); else await ref.delete().catch(() => {}); }
+      if (more) { try { const ref = db.collection("pimgs").doc(pid); if (more.length) await ref.set({imgs:more}); else await ref.delete().catch(() => {}); } catch (e) { return {warn:e.code || "error"}; } }
     },
+    async diag(){
+      const out = [];
+      try { await fbReady(); out.push(["Firebase লাইব্রেরি লোড হয়েছে", true]); } catch (e) { return [["Firebase লাইব্রেরি লোড হয়নি। ইন্টারনেট দেখুন বা গুগল/গেস্ট্যাটিক ব্লক আছে কিনা দেখুন", false]]; }
+      try { await db.collection("products").limit(1).get(); out.push(["Firestore থেকে পণ্য পড়া যাচ্ছে (সবাই দেখতে পাবে)", true]); } catch (e) { out.push(["Firestore পড়া যাচ্ছে না (" + (e.code || "") + "): " + dbHelp(e.code || ""), false]); }
+      try { await auth.signInWithEmailAndPassword(ADMIN_EMAIL, "__probe__"); } catch (e) { const c = e.code || "", ok = /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c); out.push([ok ? "Authentication চালু আছে এবং এই ডোমেইন অনুমোদিত" : "Authentication সমস্যা (" + c + "): " + loginErr(e), ok]); }
+      return out;
+    },
+    async testLogin(pw){ await fbReady(); await auth.signInWithEmailAndPassword(ADMIN_EMAIL, fbPw(pw)); await auth.signOut(); },
     async delProd(id){ await fbReady(); await db.collection("pimgs").doc(id).delete().catch(() => {}); return db.collection("products").doc(id).delete(); },
     async getMore(id){ await fbReady(); const d = await db.collection("pimgs").doc(id).get(); return d.exists ? (d.data().imgs || []) : []; },
     async placeOrder(o){
@@ -228,6 +238,7 @@ if (FIREBASE_CONFIG) {
     },
     async delProd(id){ S.products = S.products.filter(x => x.id !== id); sv("fs_prod", S.products); const M = ld("fs_more", {}); delete M[id]; sv("fs_more", M); render(); },
     async getMore(id){ return ld("fs_more", {})[id] || []; },
+    async diag(){ return [["ডেমো মোড: কোডে FIREBASE_CONFIG বসানো নেই। তাই পণ্য ও অর্ডার শুধু এই ব্রাউজারে থাকে, অন্য কেউ দেখতে পায় না", false]]; },
     async placeOrder(o){
       for (const i of o.items) { const p = S.products.find(x => x.id === i.id); if (!p || (p.stock || 0) < i.qty || p.out) throw new Error("stock"); }
       o.items.forEach(i => S.products.find(x => x.id === i.id).stock -= i.qty);
@@ -288,6 +299,7 @@ function footHTML(){
     <div class="fm">© ${new Date().getFullYear()} <b>${esc(s.shop)}</b>. ${t("rights")}.</div>${/^https?:$/.test(location.protocol) ? `<div class="fm">${esc(location.hostname)}</div>` : ""}</div>`;
 }
 function render(){
+  $("dbar").style.display = (API.demo && /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? "block" : "none";
   document.documentElement.lang = lang;
   $("hlogo").innerHTML = logoHTML(); $("hname").textContent = S.set.shop; $("fname").innerHTML = footHTML();
   document.title = S.set.shop; $("lbtn").textContent = lang === "bn" ? "EN" : "বাং";
@@ -399,7 +411,7 @@ function pwField(id, enter){ return `<div class="pw"><input type="password" id="
 function seePw(id, b){ const i = $(id), h = i.type === "password"; i.type = h ? "text" : "password"; b.innerHTML = h ? EYEOFF : EYE; }
 function adminLogin(){
   if (S.admin) return openAdmin();
-  $("loginbox").innerHTML = `<h3>Admin</h3><label>Password</label>${pwField("apw", "doLogin")}<div style="display:flex;gap:10px"><button class="btn" onclick="doLogin()">Login</button><button class="btn o" onclick="$('mlogin').classList.remove('on')">${t("close")}</button></div>`;
+  $("loginbox").innerHTML = `<h3>Admin</h3><label>Password</label>${pwField("apw", "doLogin")}<div style="display:flex;gap:10px"><button class="btn" onclick="doLogin()">Login</button><button class="btn o" onclick="$('mlogin').classList.remove('on')">${t("close")}</button></div><p style="margin-top:14px"><button style="color:var(--mu);text-decoration:underline;font-size:13px" onclick="$('mlogin').classList.remove('on');openCheck()">সংযোগ পরীক্ষা করুন</button></p>`;
   $("mlogin").classList.add("on"); setTimeout(() => $("apw").focus(), 50);
 }
 async function doLogin(){ try { await API.login($("apw").value); $("mlogin").classList.remove("on"); openAdmin(); } catch (e) { toast(loginErr(e), 7000); } }
@@ -413,7 +425,7 @@ const dbHelp = c => /permission/.test(c) ? "Firestore → Rules-এ নিয়
 function adm(){
   const tabs = [["o", "অর্ডার"], ["p", "পণ্য"], ["c", "ক্যাটাগরি"], ["s", "সেটিংস"], ["w", "পাসওয়ার্ড"]];
   const totalStock = S.products.reduce((a, p) => a + (+p.stock || 0), 0);
-  $("adminbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Admin Panel</h3><div><button class="btn s o" onclick="logout()">Logout</button> <button class="btn s" onclick="logout()">✕</button></div></div>
+  $("adminbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Admin Panel</h3><div><button class="btn s o" onclick="openCheck()">সংযোগ পরীক্ষা</button> <button class="btn s o" onclick="logout()">Logout</button> <button class="btn s" onclick="logout()">✕</button></div></div>
   ${API.demo ? `<p class="mu" style="color:#ffb02e">ডেমো মোড: Firebase সেট করা নেই, তাই ডেটা শুধু এই ব্রাউজারে থাকবে।</p>` : S.dbErr ? `<p style="color:var(--bad)">⚠ ডেটাবেস সমস্যা (${esc(S.dbErr)}): ${dbHelp(S.dbErr)}</p>` : `<p class="mu" style="color:var(--ok)">✅ অনলাইন মোড চালু: আপনার পণ্য সবাই দেখতে পাবে।</p>`}
   <p class="mu">মোট পণ্য: ${S.products.length} • মোট স্টক: ${totalStock} • অর্ডার: ${S.orders.length}</p>
   <div class="tabs">${tabs.map(([k, n]) => `<button class="${S.tab === k ? "on" : ""}" onclick="tab('${k}')">${n}</button>`).join("")}</div><div id="atab">${S.tab === "o" ? aOrders() : S.tab === "p" ? aProducts() : S.tab === "c" ? aCats() : S.tab === "s" ? aSettings() : aPass()}</div>`;
@@ -458,8 +470,8 @@ async function saveProd(){
   if (!p.name || !p.price) return toast("নাম ও দাম দিন");
   if (!p.id) delete p.id;
   const imgs = ["p_img", "p_m0", "p_m1", "p_m2"].map(i => $(i).value).filter(Boolean); p.img = imgs[0] || "";
-  try { await API.saveProd(p, imgs.slice(1)); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
-  PM = {}; S.edit = null; S.editMore = []; adm(); toast("সেভ হয়েছে");
+  let r; try { r = await API.saveProd(p, imgs.slice(1)); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
+  PM = {}; S.edit = null; S.editMore = []; adm(); r && r.warn ? toast("পণ্য সেভ হয়েছে, কিন্তু বাড়তি ছবি সেভ হয়নি (" + r.warn + ")। Firestore Rules-এ pimgs লাইন যোগ করে Publish করুন", 9000) : toast("সেভ হয়েছে");
 }
 function pickImg(inp, target, max, jpg){
   const f = inp.files[0]; if (!f) return; const r = new FileReader();
@@ -521,7 +533,19 @@ async function saveSet(){
 function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
+const BUILD = "2026-12-12-v6";
+async function openCheck(){
+  const box = $("checkbox"); $("mcheck").classList.add("on");
+  const head = `<h3>সংযোগ পরীক্ষা</h3><p class="mu">সংস্করণ: ${BUILD}<br>ঠিকানা: ${esc(location.host || "file")}<br>মোড: <b style="color:var(--tx)">${API.demo ? "ডেমো (Firebase বসানো হয়নি)" : "অনলাইন (Firebase)" + (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId ? " • প্রজেক্ট: " + esc(FIREBASE_CONFIG.projectId) : "")}</b></p>`;
+  box.innerHTML = head + `<p class="mu">পরীক্ষা চলছে...</p>`;
+  let res; try { res = await API.diag(); } catch (e) { res = [["পরীক্ষা চালানো যায়নি: " + (e.message || e), false]]; }
+  box.innerHTML = head + res.map(([m, ok]) => `<div class="row" style="align-items:flex-start"><span>${ok ? "✅" : "❌"}</span><span style="flex:1">${esc(m)}</span></div>`).join("") +
+    (API.demo ? "" : `<label style="margin-top:12px;display:block">লগইন পরীক্ষা (পাসওয়ার্ড লিখুন)</label>${pwField("tpw")}<button class="btn s" onclick="testLogin()">লগইন টেস্ট</button><div id="tres" class="mu" style="margin-top:8px"></div>`) +
+    `<div style="margin-top:14px"><button class="btn o" onclick="$('mcheck').classList.remove('on')">${t("close")}</button></div>`;
+}
+async function testLogin(){ const r = $("tres"); r.textContent = "..."; try { await API.testLogin($("tpw").value); r.textContent = "✅ লগইন সফল! এই পাসওয়ার্ড ঠিক আছে"; } catch (e) { r.textContent = "❌ " + loginErr(e) + " (" + (e.code || "") + ")"; } }
 API.init(); render();
+if (/[?&]check\b/.test(location.search)) openCheck();
 </script>
 </body>
 </html>
