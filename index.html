@@ -534,7 +534,7 @@ async function saveSet(){
 function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
-const BUILD = "2026-12-12-v6";
+const BUILD = "2026-12-12-v7";
 async function openCheck(){
   const box = $("checkbox"); $("mcheck").classList.add("on");
   const head = `<h3>সংযোগ পরীক্ষা</h3><p class="mu">সংস্করণ: ${BUILD}<br>ঠিকানা: ${esc(location.host || "file")}<br>মোড: <b style="color:var(--tx)">${API.demo ? "ডেমো (Firebase বসানো হয়নি)" : "অনলাইন (Firebase)" + (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId ? " • প্রজেক্ট: " + esc(FIREBASE_CONFIG.projectId) : "")}</b></p>`;
