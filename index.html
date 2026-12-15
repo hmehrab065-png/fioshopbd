@@ -3,78 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://www.gstatic.com"><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
 <title>Fioshop BD</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#00112b;--bg2:#06203f;--card:#0a2447;--b:#06a9ff;--b2:#a8e0ff;--tx:#e8f4ff;--mu:#8fb3d1;--ok:#2fd08c;--bad:#ff6b7a;--g:linear-gradient(135deg,#06a9ff,#a8e0ff)}
+:root{--bg:#f3f6fb;--bg2:#f1f5fc;--card:#fff;--b:#0b6bff;--b2:#06a9ff;--tx:#0f1b2d;--mu:#667085;--ln:#e1e8f3;--ok:#14a36b;--bad:#e5484d;--g:linear-gradient(135deg,#0b6bff,#06a9ff)}
 *{box-sizing:border-box;margin:0}
 body{font-family:'Hind Siliguri','Noto Sans Bengali','Segoe UI',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.5}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
-input,select,textarea{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px solid #1d4a7a;background:var(--bg2);color:var(--tx);margin:4px 0 10px}
+a{color:var(--b)}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border-radius:12px;border:1px solid #d3deef;background:#fff;color:var(--tx);margin:4px 0 10px}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--b);outline-offset:1px}
 label{font-size:14px;color:var(--mu)}
-.btn{background:var(--g);color:#00112b;font-weight:700;padding:11px 18px;border-radius:12px}
-.btn.s{padding:7px 12px;font-size:14px}.btn.o{background:none;border:1px solid var(--b);color:var(--b2)}.btn.d{background:var(--bad);color:#fff}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(0,17,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid #12385f}
-header .logo{width:34px;height:34px;display:flex}header .logo img,header .logo svg{width:34px;height:34px;object-fit:contain}
-header h1{font-size:18px;font-weight:700;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;flex:1}
-.ib{width:40px;height:40px;border-radius:10px;border:1px solid #1d4a7a;display:grid;place-items:center;font-size:18px;position:relative}
-.ib i{position:absolute;top:-6px;right:-6px;background:var(--b);color:#00112b;font-style:normal;font-size:12px;font-weight:700;border-radius:9px;padding:0 6px}
+.btn{background:var(--g);color:#fff;font-weight:700;padding:11px 18px;border-radius:14px;text-decoration:none;display:inline-block;text-align:center}
+.btn.s{padding:7px 12px;font-size:14px}.btn.o{background:#fff;border:1px solid var(--b);color:var(--b)}.btn.d{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .logo{width:48px;height:48px;display:flex}header .logo img,header .logo svg{width:48px;height:48px;object-fit:contain}
+header h1{font-size:22px;font-weight:700;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;flex:1}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#fff;display:grid;place-items:center;font-size:18px;position:relative;text-decoration:none;color:var(--tx)}
+.ib svg{width:22px;height:22px}.ib.wa{background:#25d366;border-color:#25d366;color:#fff}
+.ib i{position:absolute;top:-4px;right:-4px;background:var(--b);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:9px;padding:0 6px}
 .wrap{max-width:1100px;margin:0 auto;padding:14px}
-.hero{padding:26px 20px;border-radius:18px;background:linear-gradient(135deg,#06203f,#0b3a6b);border:1px solid #1d4a7a;margin-bottom:12px}
-.hero h2{font-size:24px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.offer{background:var(--g);color:#00112b;font-weight:600;padding:9px 14px;border-radius:12px;margin-bottom:14px;text-align:center}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.chip{white-space:nowrap;padding:7px 14px;border-radius:20px;border:1px solid #1d4a7a;color:var(--mu)}.chip.on{background:var(--b);color:#00112b;border-color:var(--b);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid #14406e;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.card .im{aspect-ratio:1;background:var(--bg2);display:grid;place-items:center;color:var(--mu);font-size:13px}
+.chip{white-space:nowrap;padding:7px 14px;border-radius:20px;border:1px solid var(--ln);background:#fff;color:var(--mu)}.chip.on{background:var(--b);color:#fff;border-color:var(--b);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 2px 10px rgba(15,27,45,.05)}
+.card .im{aspect-ratio:1;background:#fff;display:grid;place-items:center;color:var(--mu);font-size:13px;margin:10px 10px 0;border-radius:14px;overflow:hidden}
 .card img{width:100%;height:100%;object-fit:cover}
-.card .bd{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:15px;font-weight:600}
-.pr{font-weight:700;color:var(--b2)}.pr s{color:var(--mu);font-weight:400;font-size:13px;margin-left:6px}
-.tag{position:absolute;top:8px;left:8px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px}
+.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .nm{font-size:15px;font-weight:600;color:var(--tx);text-decoration:none;line-height:1.35}
+.card.so{opacity:.62}
+.pr{font-weight:700;color:var(--b);font-size:18px}.pr s{color:var(--mu);font-weight:400;font-size:14px;margin-right:8px}
+.tag{position:absolute;top:14px;left:14px;background:#111827;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;z-index:2}.tag.so2{background:var(--bad);left:auto;right:14px}
 .mu{color:var(--mu);font-size:13px}
-.drawer{position:fixed;inset:0 auto 0 0;width:290px;max-width:85%;background:var(--bg2);z-index:40;transform:translateX(-102%);transition:transform .25s;padding:18px;overflow:auto;border-right:1px solid #1d4a7a}
+.sec{position:relative;background:#fff;border:1px solid #d6e4ff;border-radius:24px;padding:34px 12px 14px;margin:30px 0 14px;box-shadow:0 2px 12px rgba(11,107,255,.06)}
+.pill{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-weight:700;font-size:18px;padding:8px 28px;border-radius:999px;box-shadow:0 4px 12px rgba(11,107,255,.28);white-space:nowrap}
+.cts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ct{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1px solid var(--ln);border-radius:16px;background:#fff;text-align:center;font-size:13px;line-height:1.25;min-height:104px;word-break:break-word}
+.ct img{width:56px;height:56px;object-fit:contain}.ct.on{border-color:var(--b);background:#eef4ff}
+.ci0{width:56px;height:56px;border-radius:50%;background:#eaf2ff;color:var(--b);display:grid;place-items:center;font-weight:700;font-size:22px}
+.va{display:block;width:100%;margin-top:12px;padding:10px;border:2px solid var(--b);border-radius:14px;color:var(--b);font-weight:700;background:#fff}
+.sec .grid{margin-top:4px}
+.drawer{position:fixed;inset:0 auto 0 0;width:290px;max-width:85%;background:#fff;z-index:40;transform:translateX(-102%);transition:transform .25s;padding:18px;overflow:auto;border-right:1px solid var(--ln)}
 .drawer.on{transform:none}
-.drawer a,.drawer button.ci{display:block;width:100%;text-align:left;padding:10px 4px;color:var(--tx);text-decoration:none;border-bottom:1px solid #12385f}
-.drawer h4{margin:16px 0 4px;color:var(--b2)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;display:none}.ov.on{display:block}
-.modal{position:fixed;inset:0;z-index:50;display:none;overflow:auto;background:rgba(0,10,25,.85);padding:14px}.modal.on{display:block}
-.box{max-width:560px;margin:20px auto;background:var(--bg);border:1px solid #1d4a7a;border-radius:16px;padding:18px}
+.drawer a,.drawer button.ci{display:block;width:100%;text-align:left;padding:10px 4px;color:var(--tx);text-decoration:none;border-bottom:1px solid var(--ln)}
+.drawer h4{margin:16px 0 4px;color:var(--b)}
+.ov{position:fixed;inset:0;background:rgba(15,27,45,.5);z-index:30;display:none}.ov.on{display:block}
+.modal{position:fixed;inset:0;z-index:50;display:none;overflow:auto;background:rgba(15,27,45,.55);padding:14px}.modal.on{display:block}
+.box{max-width:560px;margin:20px auto;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:18px}
 .box.w{max-width:960px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #12385f}
-.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--b)}
-.pay{display:flex;gap:10px;margin:6px 0 10px}.pay label{flex:1;border:1px solid #1d4a7a;border-radius:10px;padding:10px;color:var(--tx);cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--b);color:var(--b)}
+.pay{display:flex;gap:10px;margin:6px 0 10px}.pay label{flex:1;border:1px solid #d3deef;border-radius:12px;padding:10px;color:var(--tx);cursor:pointer}
 .pay input{width:auto;margin:0 6px 0 0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{padding:8px 14px;border-radius:10px;border:1px solid #1d4a7a}.tabs .on{background:var(--b);color:#00112b;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{padding:8px 14px;border-radius:12px;border:1px solid var(--ln)}.tabs .on{background:var(--b);color:#fff;font-weight:700;border-color:var(--b)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.st{display:inline-block;padding:2px 9px;border-radius:9px;font-size:12px;font-weight:700;background:#1d4a7a}
-.st.new{background:#ffb02e;color:#000}.st.confirmed{background:var(--b);color:#00112b}.st.delivered{background:var(--ok);color:#00112b}.st.cancelled{background:var(--bad)}
-footer{text-align:left;padding:30px 14px;color:var(--mu);border-top:1px solid #12385f;margin-top:30px}
-footer button{color:var(--mu);text-decoration:underline;font-size:13px;margin-top:8px}
-.pw{position:relative}.pw input{padding-right:46px}.eye svg{width:20px;height:20px}.eye{color:var(--b2);display:grid;place-items:center;position:absolute;right:6px;top:8px;width:36px;height:36px;font-size:18px;border-radius:8px}
-.sk{min-height:230px;background:linear-gradient(90deg,#0a2447,#0e3160,#0a2447);background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
-.cov{position:relative;margin-bottom:12px;border-radius:18px;overflow:hidden;border:1px solid #1d4a7a;display:none}
+.st{display:inline-block;padding:2px 9px;border-radius:9px;font-size:12px;font-weight:700;background:#e1e8f3}
+.st.new{background:#ffb02e;color:#000}.st.confirmed{background:var(--b);color:#fff}.st.delivered{background:var(--ok);color:#fff}.st.cancelled{background:var(--bad);color:#fff}
+footer{text-align:left;padding:30px 14px;color:var(--mu);background:#fff;border-top:1px solid var(--ln);margin-top:30px}
+footer a{color:var(--b)}
+.pw{position:relative}.pw input{padding-right:46px}.eye svg{width:20px;height:20px}.eye{color:var(--b);display:grid;place-items:center;position:absolute;right:6px;top:8px;width:36px;height:36px;border-radius:8px}
+.sk{min-height:230px;background:linear-gradient(90deg,#e9eff8,#f6f9ff,#e9eff8);background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.cov{position:relative;margin-bottom:4px;border-radius:20px;overflow:hidden;display:none;box-shadow:0 2px 12px rgba(15,27,45,.08)}
 .cv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cv::-webkit-scrollbar{display:none}
 .cv img{flex:0 0 100%;width:100%;aspect-ratio:16/7;object-fit:cover;scroll-snap-align:center}
-.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff66;transition:all .2s}.dots i.on{background:var(--b2);width:20px;border-radius:4px}
-footer a{color:var(--b2)}footer a.btn{color:#00112b}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffffaa;transition:all .2s}.dots i.on{background:#fff;width:20px;border-radius:4px}
 .ft{max-width:700px;margin:0 auto}
 .fh{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin:24px 0 8px}.fh:first-child{margin-top:0}
 .fl{display:flex;align-items:center;gap:14px;padding:9px 0;color:var(--tx)!important;text-decoration:none;font-size:17px;word-break:break-word}
 .fl svg{width:20px;height:20px;flex:none;color:var(--b)}
 .fa{font-weight:600;color:var(--tx);font-size:17px;line-height:2}.fa i{font-style:normal;color:var(--mu);margin:0 10px}
 .fm{color:var(--mu);font-size:16px;margin-top:4px}.fm b{color:var(--tx);font-weight:600}.cp{cursor:pointer}
-.fhr{border:0;border-top:1px solid #1d4a7a;margin:24px 0 16px}
-.pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;background:var(--bg2)}.pg::-webkit-scrollbar{display:none}
+.fhr{border:0;border-top:1px solid var(--ln);margin:24px 0 16px}
+.pd{background:#fff;border:1px solid var(--ln);border-radius:24px;padding:14px;max-width:720px;margin:0 auto;box-shadow:0 2px 12px rgba(15,27,45,.06)}
+.bk{color:var(--b);font-weight:600;padding:4px 0 10px;display:block}
+.pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;background:#fff;border:1px solid var(--ln)}.pg::-webkit-scrollbar{display:none}
 .pg img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center}
-.th{display:flex;gap:8px;margin:8px 0}.th img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.th img.on{border-color:var(--b)}
+.th{display:flex;gap:8px;margin:8px 0}.th img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}.th img.on{border-color:var(--b)}
 .ds{white-space:pre-wrap;margin:10px 0;line-height:1.7}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--b2);color:#00112b;padding:10px 18px;border-radius:12px;z-index:99;font-weight:600;display:none}
+.sb{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfe0ff;border-radius:999px;padding:0 14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(11,107,255,.07)}
+.sb svg{width:20px;height:20px;color:var(--mu);flex:none}.sb:focus-within{border-color:var(--b)}
+.sb input{border:0;margin:0;padding:12px 4px;background:transparent;border-radius:0;flex:1;min-width:0}.sb input:focus{outline:none}
+.sb button{color:var(--mu);font-size:16px;padding:6px}
+.clr{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.clr button{padding:7px 16px;border-radius:999px;border:1px solid #cfdcf0;background:#fff}.clr button.on{border-color:var(--b);background:#eef4ff;color:var(--b);font-weight:700}
+.fd{margin-top:22px;font-size:16px;line-height:1.7;color:var(--mu);white-space:pre-wrap}
+.soc{display:flex;gap:22px;margin-top:16px}.soc a{color:var(--b);display:inline-flex}.soc svg{width:28px;height:28px}
+.stars button{font-size:30px;color:#f5a623;padding:0 2px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 18px;border-radius:14px;z-index:99;font-weight:600;display:none;max-width:92%;text-align:center;word-break:break-word;white-space:pre-line}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.cts{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:520px){.g2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -84,24 +106,26 @@ footer a{color:var(--b2)}footer a.btn{color:#00112b}
   <button class="ib" onclick="menu(1)" aria-label="Menu">☰</button>
   <span class="logo" id="hlogo"></span>
   <h1 id="hname">Fioshop BD</h1>
-  <button class="ib" id="lbtn" onclick="toggleLang()">EN</button>
+  <a class="ib wa" id="wabtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
   <button class="ib" onclick="openCart()" aria-label="Cart">🛒<i id="cc">0</i></button>
 </header>
 <div id="dbar" style="display:none;background:#ffb02e;color:#000;padding:8px 12px;text-align:center;font-weight:600;font-size:14px">⚠ ডেমো মোড: Firebase কনফিগ বসানো হয়নি, তাই পণ্য শুধু এই ফোনেই থাকবে। মালিক: সাইটের ঠিকানার শেষে /?check যোগ করে পরীক্ষা করুন।</div>
 <div class="ov" id="ov" onclick="menu(0)"></div>
 <aside class="drawer" id="drawer"></aside>
 <main class="wrap">
-  <div class="cov" id="cov"></div>
-  <section class="hero" id="hero"></section>
-  <div class="offer" id="offer"></div>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></div>
+  <div id="home">
+    <div class="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" autocomplete="off" oninput="doSearch(this.value)" onkeydown="if(event.key==='Enter')this.blur()"><button id="qx" style="display:none" onclick="clearSearch()" aria-label="Clear">✕</button></div>
+    <div id="topblk"><div class="cov" id="cov"></div>
+    <section class="sec" id="catsec" style="display:none"></section></div>
+    <section class="sec"><div class="pill" id="ptitle"></div><div id="catbar"></div><div class="grid" id="grid"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></div></section>
+  </div>
+  <div id="pdp" style="display:none"></div>
 </main>
 <footer>
   <div id="fname"></div>
 </footer>
 <div class="modal" id="mcart"><div class="box" id="cartbox"></div></div>
-<div class="modal" id="mprod" onclick="if(event.target===this)closeProd()"><div class="box" id="prodbox"></div></div>
+<div class="modal" id="mrev"><div class="box" id="revbox"></div></div>
 <div class="modal" id="mlogin"><div class="box" id="loginbox"></div></div>
 <div class="modal" id="madmin"><div class="box w" id="adminbox"></div></div>
 <div class="modal" id="mcheck"><div class="box" id="checkbox"></div></div>
@@ -118,8 +142,8 @@ const ADMIN_EMAIL = "admin@fioshop.bd"; // Firebase Authentication এ ঠিক
 
 /* ============ ২. ভাষা ============ */
 const T = {
-bn:{menu:"মেনু",cats:"ক্যাটাগরি",all:"সব পণ্য",add:"কার্টে যোগ করুন",founder:"ফাউন্ডার এন্ড CEO",ftc:"যোগাযোগ",ftp:"আমরা যা গ্রহণ করি",rights:"সর্বস্বত্ব সংরক্ষিত",pmob:"মোবাইল",pbk:"বিকাশ",png:"নগদ",pbank:"ব্যাংক",copied:"কপি হয়েছে",fbp:"ফেসবুক পেজ",order:"অর্ডার করুন",sold:"স্টক শেষ",left:"স্টক আছে",cart:"আপনার কার্ট",empty:"কার্ট খালি আছে",sub:"পণ্যের দাম",del:"ডেলিভারি চার্জ",total:"মোট",name:"আপনার নাম",mob:"মোবাইল নম্বর",addr:"সম্পূর্ণ ঠিকানা (বাসা/রোড/এলাকা)",div:"বিভাগ",dist:"জেলা",thana:"থানা",sel:"নির্বাচন করুন",pay:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",onl:"অনলাইন পেমেন্ট",trx:"ট্রানজেকশন আইডি / যে নম্বর থেকে টাকা পাঠিয়েছেন",send:"অর্ডার কনফার্ম করুন",wa:"হোয়াটসঅ্যাপ",close:"বন্ধ করুন",fill:"সব তথ্য সঠিকভাবে পূরণ করুন",badmob:"সঠিক মোবাইল নম্বর দিন (১১ সংখ্যা)",nostock:"স্টক শেষ বা কম আছে",ok:"অর্ডার সম্পন্ন",sendwa:"হোয়াটসঅ্যাপে জানান",added:"কার্টে যোগ হয়েছে",pn:"নম্বরে টাকা পাঠান:",none:"কোনো পণ্য নেই",pcs:"টি"},
-en:{menu:"Menu",cats:"Categories",all:"All products",add:"Add to cart",founder:"Founder & CEO",ftc:"Contact us",ftp:"We accept",rights:"All rights reserved",pmob:"Mobile",pbk:"bKash",png:"Nagad",pbank:"Bank",copied:"Copied",fbp:"Facebook Page",order:"Order now",sold:"Out of stock",left:"in stock",cart:"Your cart",empty:"Your cart is empty",sub:"Subtotal",del:"Delivery charge",total:"Total",name:"Your name",mob:"Mobile number",addr:"Full address (house/road/area)",div:"Division",dist:"District",thana:"Thana",sel:"Select",pay:"Payment method",cod:"Cash on delivery",onl:"Online payment",trx:"Transaction ID / sender number",send:"Confirm order",wa:"WhatsApp",close:"Close",fill:"Please fill in all fields correctly",badmob:"Enter a valid 11-digit mobile number",nostock:"Out of stock or not enough stock",ok:"Order placed",sendwa:"Notify on WhatsApp",added:"Added to cart",pn:"Send money to:",none:"No products yet",pcs:"pcs"}};
+bn:{menu:"মেনু",cats:"ক্যাটাগরি",all:"সব পণ্য",add:"কার্টে যোগ করুন",back:"ফিরে যান",dtm:"ডেলিভারি টাইম",rev:"রিভিউ",revw:"আপনার রিভিউ লিখুন",rname:"আপনার নাম",rtext:"আপনার মতামত",rstar:"রেটিং",rsend:"জমা দিন",rthx:"ধন্যবাদ! অ্যাডমিন অনুমোদন দিলে রিভিউটি সবাই দেখতে পাবে।",rnone:"এখনো কোনো রিভিউ নেই",sph:"পণ্য খুঁজুন...",spt:"সার্চ ফলাফল",nres:"কোনো পণ্য পাওয়া যায়নি",opts:"অপশন বাছুন",pickc:"আগে কালার বাছাই করুন",clr:"কালার বাছাই করুন",share:"শেয়ার করুন",lnk:"পণ্যের লিংক কপি হয়েছে",vall:"সব দেখুন",vless:"কম দেখুন",dnote:"জেলা বাছাই করলে হিসাব হবে",nf:"পণ্যটি পাওয়া যায়নি",founder:"ফাউন্ডার এন্ড CEO",ftc:"যোগাযোগ",ftp:"আমরা যা গ্রহণ করি",rights:"সর্বস্বত্ব সংরক্ষিত",pmob:"মোবাইল",pbk:"বিকাশ",png:"নগদ",pbank:"ব্যাংক",copied:"কপি হয়েছে",fbp:"ফেসবুক পেজ",order:"অর্ডার করুন",sold:"স্টক শেষ",left:"স্টক আছে",cart:"আপনার কার্ট",empty:"কার্ট খালি আছে",sub:"পণ্যের দাম",del:"ডেলিভারি চার্জ",total:"মোট",name:"আপনার নাম",mob:"মোবাইল নম্বর",addr:"সম্পূর্ণ ঠিকানা (বাসা/রোড/এলাকা)",div:"বিভাগ",dist:"জেলা",thana:"থানা",sel:"নির্বাচন করুন",pay:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",onl:"অনলাইন পেমেন্ট",trx:"ট্রানজেকশন আইডি / যে নম্বর থেকে টাকা পাঠিয়েছেন",send:"অর্ডার কনফার্ম করুন",wa:"হোয়াটসঅ্যাপ",close:"বন্ধ করুন",fill:"সব তথ্য সঠিকভাবে পূরণ করুন",badmob:"সঠিক মোবাইল নম্বর দিন (১১ সংখ্যা)",nostock:"স্টক শেষ বা কম আছে",ok:"অর্ডার সম্পন্ন",sendwa:"হোয়াটসঅ্যাপে জানান",added:"কার্টে যোগ হয়েছে",pn:"নম্বরে টাকা পাঠান:",none:"কোনো পণ্য নেই",pcs:"টি"},
+en:{menu:"Menu",cats:"Categories",all:"All products",add:"Add to cart",back:"Back",dtm:"Delivery time",rev:"Reviews",revw:"Write your review",rname:"Your name",rtext:"Your feedback",rstar:"Rating",rsend:"Submit",rthx:"Thank you! Your review will be visible after admin approval.",rnone:"No reviews yet",sph:"Search products...",spt:"Search results",nres:"No products found",opts:"Choose option",pickc:"Please select a colour first",clr:"Select colour",share:"Share",lnk:"Product link copied",vall:"View all",vless:"View less",dnote:"Shown after you select district",nf:"Product not found",founder:"Founder & CEO",ftc:"Contact us",ftp:"We accept",rights:"All rights reserved",pmob:"Mobile",pbk:"bKash",png:"Nagad",pbank:"Bank",copied:"Copied",fbp:"Facebook Page",order:"Order now",sold:"Out of stock",left:"in stock",cart:"Your cart",empty:"Your cart is empty",sub:"Subtotal",del:"Delivery charge",total:"Total",name:"Your name",mob:"Mobile number",addr:"Full address (house/road/area)",div:"Division",dist:"District",thana:"Thana",sel:"Select",pay:"Payment method",cod:"Cash on delivery",onl:"Online payment",trx:"Transaction ID / sender number",send:"Confirm order",wa:"WhatsApp",close:"Close",fill:"Please fill in all fields correctly",badmob:"Enter a valid 11-digit mobile number",nostock:"Out of stock or not enough stock",ok:"Order placed",sendwa:"Notify on WhatsApp",added:"Added to cart",pn:"Send money to:",none:"No products yet",pcs:"pcs"}};
 let lang = localStorage.getItem("fs_lang") || "bn";
 const t = k => T[lang][k] || k;
 const L = (o, k) => (lang === "en" && o[k + "En"]) ? o[k + "En"] : o[k];
@@ -140,11 +164,12 @@ const DEF = {shop:"Fioshop BD",logo:"",
  welcome:"Fioshop BD-তে স্বাগতম! সেরা পণ্য, সেরা দাম।",welcomeEn:"Welcome to Fioshop BD! Best products, best prices.",
  offer:"নতুন গ্রাহকদের জন্য বিশেষ অফার চলছে!",offerEn:"Special offer for new customers!",
  thanks:"অর্ডার কনফার্ম করার জন্য আপনাকে একটি কল করা হবে।",thanksEn:"You will receive a call to confirm your order.",
- wa:"8801XXXXXXXXX",delivery:100,cphone:"01XXXXXXXXX",bank:"",cemail:"",caddr:"",founder:"MD Minhazul Islam Maruf",fb:"",covers:[],bkash:"01XXXXXXXXX",nagad:"01XXXXXXXXX",
+ wa:"8801XXXXXXXXX",fdesc:"Fioshop BD-তে পাবেন সেরা মানের পণ্য, সেরা দামে। আপনার বিশ্বস্ত অনলাইন শপ।",fdescEn:"Find quality products at the best prices at Fioshop BD, your trusted online shop.",ig:"",tt:"",delIn:80,delOut:120,dtime:"ঢাকার ভেতরে ১-২ দিন, ঢাকার বাইরে ৩-৫ দিন",dtimeEn:"Inside Dhaka 1-2 days, outside Dhaka 3-5 days",catImgs:{},cphone:"01XXXXXXXXX",bank:"",cemail:"",caddr:"",founder:"MD Minhazul Islam Maruf",fb:"",covers:[],bkash:"01XXXXXXXXX",nagad:"01XXXXXXXXX",
  cats:"ফ্যাশন | Fashion\nইলেকট্রনিক্স | Electronics\nঅন্যান্য | Others"};
 
 /* ============ ৫. ডেটা লেয়ার ============ */
-const S = {dbErr:"",loading:false,set:{...DEF},products:[],orders:[],cart:{},cat:"",admin:false,tab:"o",edit:null,thanks:null};
+const loadCart = () => { try { return JSON.parse(localStorage.getItem("fs_cart")) || {}; } catch (e) { return {}; } };
+const S = {q:"",colorSel:{},covers:[],view:null,catAll:false,dbErr:"",loading:false,set:{...DEF},products:[],orders:[],cart:loadCart(),cat:"",admin:false,tab:"o",edit:null,thanks:null};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -165,12 +190,14 @@ if (FIREBASE_CONFIG) {
     demo:false,
     init(){
       S.loading = true;
+      try { S.covers = JSON.parse(localStorage.getItem("fs_covers")) || []; } catch (e) {}
       try { const c = JSON.parse(localStorage.getItem("fs_cache")); if (c) { S.set = {...DEF, ...c.set}; S.products = c.products || []; if (S.products.length) S.loading = false; } } catch (e) {}
       render();
       fbReady().then(() => {
         auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
         db.doc("settings/main").onSnapshot(s => { S.set = {...DEF, ...(s.data() || {})}; S.dbErr = ""; render(); cacheSave(); }, dbFail);
         db.collection("products").onSnapshot(q => { S.products = q.docs.map(d => ({id:d.id, ...d.data()})); S.loading = false; S.dbErr = ""; render(); plistRefresh(); cacheSave(); }, dbFail);
+        API.getCovers().then(c => { S.covers = c; try { localStorage.setItem("fs_covers", JSON.stringify(c)); } catch (e) {} render(); }).catch(() => {});
         auth.onAuthStateChanged(u => {
           S.admin = !!u;
           if (unOrders) { unOrders(); unOrders = null; }
@@ -184,9 +211,10 @@ if (FIREBASE_CONFIG) {
     async changePw(pw){ await fbReady(); return auth.currentUser.updatePassword(fbPw(pw)); },
     async saveSet(s){ await fbReady(); return db.doc("settings/main").set(s); },
     async saveProd(p, more){
-      await fbReady(); const {id, ...r} = p; let pid = id;
-      if (id) await db.collection("products").doc(id).set(r); else pid = (await db.collection("products").add(r)).id;
-      if (more) { try { const ref = db.collection("pimgs").doc(pid); if (more.length) await ref.set({imgs:more}); else await ref.delete().catch(() => {}); } catch (e) { return {warn:e.code || "error"}; } }
+      await fbReady(); const {id, ...r} = p, ref = id ? db.collection("products").doc(id) : db.collection("products").doc(), pid = ref.id; let warn = null;
+      const pim = more !== undefined ? (more.length ? db.collection("pimgs").doc(pid).set({imgs:more}) : db.collection("pimgs").doc(pid).delete()).catch(e => { warn = e.code || "error"; }) : null;
+      await Promise.all([ref.set(r), pim]);
+      return warn ? {warn, id:pid} : {id:pid};
     },
     async diag(){
       const out = [];
@@ -197,15 +225,22 @@ if (FIREBASE_CONFIG) {
     },
     async testLogin(pw){ await fbReady(); await auth.signInWithEmailAndPassword(ADMIN_EMAIL, fbPw(pw)); await auth.signOut(); },
     async delProd(id){ await fbReady(); await db.collection("pimgs").doc(id).delete().catch(() => {}); return db.collection("products").doc(id).delete(); },
+    async getReviews(){ await fbReady(); const q = await db.collection("reviews").where("ok", "==", true).limit(100).get(); return q.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => b.at - a.at); },
+    async getAllReviews(){ await fbReady(); const q = await db.collection("reviews").limit(300).get(); return q.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => b.at - a.at); },
+    async addReview(r){ await fbReady(); return db.collection("reviews").add({name:r.name, text:r.text, rating:r.rating, at:Date.now(), ok:false}); },
+    async setReview(id, ok){ await fbReady(); return db.collection("reviews").doc(id).update({ok}); },
+    async delReview(id){ await fbReady(); return db.collection("reviews").doc(id).delete(); },
+    async getCovers(){ await fbReady(); const r = await Promise.all([0, 1, 2].map(i => db.collection("pimgs").doc("cover" + i).get())); return r.filter(d => d.exists && d.data().src).map(d => d.data().src); },
+    async saveCovers(a, prev){ await fbReady(); prev = prev || []; const jobs = []; for (let i = 0; i < 3; i++) { const ref = db.collection("pimgs").doc("cover" + i); if (a[i]) { if (a[i] !== prev[i]) jobs.push(ref.set({src:a[i]})); } else if (prev[i]) jobs.push(ref.delete().catch(() => {})); } await Promise.all(jobs); },
     async getMore(id){ await fbReady(); const d = await db.collection("pimgs").doc(id).get(); return d.exists ? (d.data().imgs || []) : []; },
     async placeOrder(o){
       await fbReady();
       const ref = db.collection("orders").doc();
       return db.runTransaction(async tx => {
-        const snaps = [];
-        for (const i of o.items) snaps.push(await tx.get(db.collection("products").doc(i.id)));
-        snaps.forEach((s, k) => { if (!s.exists || (s.data().stock || 0) < o.items[k].qty || s.data().out) throw new Error("stock"); });
-        snaps.forEach((s, k) => tx.update(s.ref, {stock:(s.data().stock || 0) - o.items[k].qty}));
+        const need = {}; o.items.forEach(i => need[i.id] = (need[i.id] || 0) + i.qty); const ids = Object.keys(need), snaps = [];
+        for (const id of ids) snaps.push(await tx.get(db.collection("products").doc(id)));
+        snaps.forEach((s, k) => { if (!s.exists || (s.data().stock || 0) < need[ids[k]] || s.data().out) throw new Error("stock"); });
+        snaps.forEach((s, k) => tx.update(s.ref, {stock:(s.data().stock || 0) - need[ids[k]]}));
         tx.set(ref, o);
       });
     },
@@ -214,7 +249,7 @@ if (FIREBASE_CONFIG) {
       const o = S.orders.find(x => x.id === id); if (!o) return;
       const b = db.batch();
       if (st === "cancelled" && o.status !== "cancelled")
-        o.items.forEach(i => { const p = S.products.find(x => x.id === i.id); if (p) b.update(db.collection("products").doc(i.id), {stock:(p.stock || 0) + i.qty}); });
+        { const need = {}; o.items.forEach(i => need[i.id] = (need[i.id] || 0) + i.qty); Object.keys(need).forEach(id => { const p = S.products.find(x => x.id === id); if (p) b.update(db.collection("products").doc(id), {stock:(p.stock || 0) + need[id]}); }); }
       b.update(db.collection("orders").doc(id), {status:st}); return b.commit();
     },
     async delOrder(id){ await fbReady(); return db.collection("orders").doc(id).delete(); }
@@ -224,7 +259,7 @@ if (FIREBASE_CONFIG) {
   const sv = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   API = {
     demo:true,
-    init(){ S.set = {...DEF, ...ld("fs_set", {})}; S.products = ld("fs_prod", []); S.orders = ld("fs_ord", []); S.admin = sessionStorage.getItem("fs_admin") === "1"; render(); },
+    init(){ S.set = {...DEF, ...ld("fs_set", {})}; S.products = ld("fs_prod", []); S.orders = ld("fs_ord", []); S.covers = ld("fs_covers", []); S.admin = sessionStorage.getItem("fs_admin") === "1"; render(); },
     async login(pw){ if (pw !== (localStorage.getItem("fs_pw") || "000")) throw new Error("bad"); sessionStorage.setItem("fs_admin", "1"); S.admin = true; },
     async logout(){ sessionStorage.removeItem("fs_admin"); S.admin = false; },
     async changePw(pw){ localStorage.setItem("fs_pw", pw); },
@@ -234,14 +269,22 @@ if (FIREBASE_CONFIG) {
       if (p.id) S.products = S.products.map(x => x.id === id ? q : x); else S.products.push(q);
       sv("fs_prod", S.products);
       if (more) { const M = ld("fs_more", {}); if (more.length) M[id] = more; else delete M[id]; sv("fs_more", M); }
-      render();
+      render(); return {id};
     },
     async delProd(id){ S.products = S.products.filter(x => x.id !== id); sv("fs_prod", S.products); const M = ld("fs_more", {}); delete M[id]; sv("fs_more", M); render(); },
     async getMore(id){ return ld("fs_more", {})[id] || []; },
+    async getCovers(){ return ld("fs_covers", []); },
+    async getReviews(){ return ld("fs_rev", []).filter(r => r.ok); },
+    async getAllReviews(){ return ld("fs_rev", []); },
+    async addReview(r){ const a = ld("fs_rev", []); a.unshift({id:uid(), name:r.name, text:r.text, rating:r.rating, at:Date.now(), ok:false}); sv("fs_rev", a); },
+    async setReview(id, ok){ const a = ld("fs_rev", []); a.forEach(x => { if (x.id === id) x.ok = ok; }); sv("fs_rev", a); },
+    async delReview(id){ sv("fs_rev", ld("fs_rev", []).filter(x => x.id !== id)); },
+    async saveCovers(a){ sv("fs_covers", a); },
     async diag(){ return [["ডেমো মোড: কোডে FIREBASE_CONFIG বসানো নেই। তাই পণ্য ও অর্ডার শুধু এই ব্রাউজারে থাকে, অন্য কেউ দেখতে পায় না", false]]; },
     async placeOrder(o){
-      for (const i of o.items) { const p = S.products.find(x => x.id === i.id); if (!p || (p.stock || 0) < i.qty || p.out) throw new Error("stock"); }
-      o.items.forEach(i => S.products.find(x => x.id === i.id).stock -= i.qty);
+      const need = {}; o.items.forEach(i => need[i.id] = (need[i.id] || 0) + i.qty);
+      for (const id in need) { const p = S.products.find(x => x.id === id); if (!p || (p.stock || 0) < need[id] || p.out) throw new Error("stock"); }
+      for (const id in need) S.products.find(x => x.id === id).stock -= need[id];
       S.orders.unshift({...o, id:uid()}); sv("fs_prod", S.products); sv("fs_ord", S.orders); render();
     },
     async setStatus(id, st){
@@ -261,7 +304,7 @@ function toast(m, ms){ const e = $("toast"); e.textContent = m; e.style.display 
 
 let covSig = "", covI = 0, covT = null;
 function renderCov(){
-  const c = (S.set.covers || []).filter(Boolean), box = $("cov"), sig = c.map(x => x.length + x.slice(-16)).join("|");
+  const c = (S.covers || []).filter(Boolean), box = $("cov"), sig = c.map(x => x.length + x.slice(-16)).join("|");
   if (sig === covSig) return; covSig = sig; clearInterval(covT);
   if (!c.length) { box.style.display = "none"; box.innerHTML = ""; return; }
   box.style.display = "block";
@@ -272,12 +315,23 @@ function renderCov(){
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) covT = setInterval(() => cv.scrollTo({left:cv.clientWidth * ((covI + 1) % c.length), behavior:"smooth"}), 4000);
 }
 function copyTxt(v){ try { navigator.clipboard.writeText(v); } catch (e) {} toast(t("copied")); }
+function dtHTML(){ const s = S.set, d = (lang === "en" && s.dtimeEn) ? s.dtimeEn : s.dtime; return d ? `<div class="fm" style="margin-top:16px">🚚 ${t("dtm")}: <b>${esc(d)}</b></div>` : ""; }
+function descHTML(){
+  const s = S.set, d = (lang === "en" && s.fdescEn) ? s.fdescEn : s.fdesc;
+  const norm = u => { u = (u || "").trim(); return u && !/^https?:\/\//i.test(u) ? "https://" + u : u; };
+  const ic = {
+    fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>',
+    ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'};
+  const links = [["fb", norm(s.fb), "Facebook"], ["ig", norm(s.ig), "Instagram"], ["tt", norm(s.tt), "TikTok"]].filter(x => x[1]);
+  return (d ? `<div class="fd">${esc(d)}</div>` : "") + (links.length ? `<div class="soc">${links.map(([k, u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}">${ic[k]}</a>`).join("")}</div>` : "");
+}
 function footHTML(){
   const s = S.set, v = k => (s[k] || "").trim(), fb = v("fb"), fbu = fb && !/^https?:\/\//i.test(fb) ? "https://" + fb : fb;
   const I = {
     ph:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>',
     wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.04 2 11c0 2.76 1.4 5.22 3.6 6.86V22l3.9-2.1c.8.2 1.6.3 2.5.3 5.52 0 10-4.04 10-9s-4.48-9-10-9z"/></svg>',
-    ms:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.04 2 11c0 2.76 1.4 5.22 3.6 6.86V22l3.9-2.1c.8.2 1.6.3 2.5.3 5.52 0 10-4.04 10-9s-4.48-9-10-9z"/><path d="M6.5 13.6l4-4.2 2.5 2.4 4.5-3.9-4 4.2-2.5-2.4z" fill="#00112b"/></svg>',
+    ms:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.04 2 11c0 2.76 1.4 5.22 3.6 6.86V22l3.9-2.1c.8.2 1.6.3 2.5.3 5.52 0 10-4.04 10-9s-4.48-9-10-9z"/><path d="M6.5 13.6l4-4.2 2.5 2.4 4.5-3.9-4 4.2-2.5-2.4z" fill="#fff"/></svg>',
     ml:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
     pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>',
     us:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>',
@@ -296,64 +350,143 @@ function footHTML(){
   const bank = v("bank") ? `<div class="fm">${t("pbank")}: <b>${esc(v("bank"))}</b></div>` : "";
   return `<div class="ft"><div class="fh">${t("ftc")}</div>${c1}<div class="fh">${t("ftp")}</div>
     <div class="fa">${t("cod")}<i>·</i>bKash<i>·</i>Nagad</div>${nums}${bank}<hr class="fhr">
-    <div class="fm">© ${new Date().getFullYear()} <b>${esc(s.shop)}</b>. ${t("rights")}.</div>${/^https?:$/.test(location.protocol) ? `<div class="fm">${esc(location.hostname)}</div>` : ""}</div>`;
+    <div class="fm">© ${new Date().getFullYear()} <b>${esc(s.shop)}</b>. ${t("rights")}.</div>${/^https?:$/.test(location.protocol) ? `<div class="fm">${esc(location.hostname)}</div>` : ""}${descHTML()}${dtHTML()}</div>`;
+}
+const setH = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
+function prune(){
+  if (S.loading || S.dbErr || !S.products.length) return;
+  for (const k of Object.keys(S.cart)) { const p = S.products.find(x => x.id === splitKey(k)[0]); if (!p || !avail(p)) delete S.cart[k]; else if (S.cart[k] > p.stock) S.cart[k] = p.stock; }
+}
+function renderCats(cs){
+  const el = $("catsec"); if (!cs.length) { el.style.display = "none"; return; }
+  el.style.display = "block"; const im = S.set.catImgs || {}, show = S.catAll ? cs : cs.slice(0, 8);
+  setH(el, `<div class="pill">${t("cats")}</div><div class="cts">${show.map((c, i) => `<button class="ct ${S.cat === c.id ? "on" : ""}" onclick="setCatI(${i})">${im[c.id] ? `<img src="${esc(im[c.id])}" alt="" loading="lazy">` : `<span class="ci0">${esc(c[lang].slice(0, 1))}</span>`}<span>${esc(c[lang])}</span></button>`).join("")}</div>` +
+    (cs.length > 8 ? `<button class="va" onclick="S.catAll=!S.catAll;render()">${S.catAll ? t("vless") + " ▲" : t("vall") + " ▼"}</button>` : ""));
 }
 function render(){
   $("dbar").style.display = (API.demo && /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? "block" : "none";
   document.documentElement.lang = lang;
-  $("hlogo").innerHTML = logoHTML(); $("hname").textContent = S.set.shop; $("fname").innerHTML = footHTML();
-  document.title = S.set.shop; $("lbtn").textContent = lang === "bn" ? "EN" : "বাং";
+  setH($("hlogo"), logoHTML()); $("hname").textContent = S.set.shop; setH($("fname"), footHTML());
+  const wad = String(S.set.wa || "").replace(/\D/g, ""); $("wabtn").href = wad ? "https://wa.me/" + wad : "#";
+  prune(); try { localStorage.setItem("fs_cart", JSON.stringify(S.cart)); } catch (e) {}
   renderCov();
-  $("hero").innerHTML = `<h2>${esc(L(S.set, "welcome"))}</h2>`;
-  const of = L(S.set, "offer"); $("offer").style.display = of ? "block" : "none"; $("offer").textContent = of;
-  const cs = cats();
-  $("chips").innerHTML = `<button class="chip ${S.cat ? "" : "on"}" onclick="setCat('')">${t("all")}</button>` + cs.map(c => `<button class="chip ${S.cat === c.id ? "on" : ""}" onclick="setCat('${esc(c.id)}')">${esc(c[lang])}</button>`).join("");
-  const ps = S.products.filter(p => !S.cat || p.cat === S.cat);
-  $("grid").innerHTML = S.loading ? '<div class="card sk"></div>'.repeat(6) : ps.length ? ps.map(card).join("") : `<p class="mu">${t("none")}</p>`;
-  $("cc").textContent = Object.values(S.cart).reduce((a, b) => a + b, 0);
-  $("drawer").innerHTML = `<h3>${t("menu")}</h3><h4>${t("cats")}</h4><button class="ci" onclick="setCat('');menu(0)">${t("all")}</button>` +
-    cs.map(c => `<button class="ci" onclick="setCat('${esc(c.id)}');menu(0)">${esc(c[lang])}</button>`).join("") +
-    `<h4>${t("wa")}</h4><a href="https://wa.me/${esc(S.set.wa.replace(/\D/g, ""))}" target="_blank" rel="noopener">${esc(S.set.wa)}</a>` +
-    `<h4>${t("del")}</h4><div>${price(S.set.delivery)}</div>` +
-    `<button class="ci" style="margin-top:22px;color:var(--mu)" onclick="menu(0);adminLogin()">Admin</button>`;
+  const cs = cats(), sel = cs.find(c => c.id === S.cat);
+  renderCats(cs);
+  const q = (S.q || "").toLowerCase(), ps = S.products.filter(p => q ? [p.name, p.nameEn, p.cat].join(" ").toLowerCase().includes(q) : (!S.cat || p.cat === S.cat)).sort((a, b) => (!avail(a)) - (!avail(b)));
+  $("ptitle").textContent = q ? t("spt") : sel ? sel[lang] : t("all"); $("topblk").style.display = q ? "none" : ""; $("qx").style.display = q ? "block" : "none"; $("q").placeholder = t("sph");
+  setH($("catbar"), (sel && !q) ? `<div style="margin-bottom:10px"><button class="chip on" onclick="setCat('')">✕ ${esc(sel[lang])}</button></div>` : "");
+  setH($("grid"), S.loading ? '<div class="card sk"></div>'.repeat(6) : ps.length ? ps.map(card).join("") : `<p class="mu">${q ? t("nres") : t("none")}</p>`);
+  $("cc").textContent = lines().reduce((a, x) => a + x.q, 0);
+  setH($("drawer"), `<h3>${t("menu")}</h3><h4>${t("cats")}</h4><button class="ci" onclick="setCat('');menu(0)">${t("all")}</button>` +
+    cs.map((c, i) => `<button class="ci" onclick="setCatI(${i});menu(0)">${esc(c[lang])}</button>`).join("") +
+    `<h4>${t("wa")}</h4><a href="https://wa.me/${esc(wad)}" target="_blank" rel="noopener">${esc(S.set.wa)}</a>` +
+    `<button class="ci" onclick="menu(0);openReviews()">⭐ ${t("rev")}</button><h4>Language</h4><button class="ci" onclick="toggleLang();menu(0)">${lang === "bn" ? "English" : "বাংলা"}</button>` +
+    `<button class="ci" style="margin-top:22px;color:var(--mu)" onclick="menu(0);adminLogin()">Admin</button>`);
+  renderView();
   if ($("mcart").classList.contains("on") && !S.thanks) cartView(true);
 }
 function card(p){
-  const off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, out = !avail(p);
-  return `<div class="card">${off ? `<span class="tag">-${off}%</span>` : ""}<div class="im" style="cursor:pointer" onclick="openProd('${p.id}')">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">` : "No image"}</div>
-  <div class="bd"><h3 style="cursor:pointer" onclick="openProd('${p.id}')">${esc(L(p, "name"))}</h3><div class="pr">${price(p.price)}${off ? `<s>${price(p.old)}</s>` : ""}</div>
-  <div class="mu">${out ? t("sold") : p.stock + " " + t("left")}</div>
-  <button class="btn s" ${out ? "disabled" : ""} onclick="buyNow('${p.id}')">${out ? t("sold") : t("order")}</button><button class="btn s o" ${out ? "disabled" : ""} onclick="addCart('${p.id}')">${t("add")}</button></div></div>`;
+  const off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, out = !avail(p), href = "?p=" + p.id, nm = esc(L(p, "name")), hc = !!(p.colors && p.colors.length);
+  return `<div class="card${out ? " so" : ""}">${off ? `<span class="tag">-${off}%</span>` : ""}${out ? `<span class="tag so2">${t("sold")}</span>` : ""}
+  <a class="im" href="${href}" onclick="return go(event,'${p.id}')">${p.img ? `<img src="${esc(p.img)}" alt="${nm}" loading="lazy" decoding="async">` : "No image"}</a>
+  <div class="bd"><a class="nm" href="${href}" onclick="return go(event,'${p.id}')">${nm}</a><div class="pr">${off ? `<s>${price(p.old)}</s>` : ""}${price(p.price)}</div>
+  <button class="btn" ${out ? "disabled" : ""} onclick="${hc ? `openProd('${p.id}')` : `addCart('${p.id}')`}">${out ? t("sold") : hc ? t("opts") : t("add")}</button></div></div>`;
 }
-let PM = {}, pvId = null;
-async function openProd(id){
-  const p = S.products.find(x => x.id === id); if (!p) return;
-  pvId = id; $("mprod").classList.add("on"); prodView(p, [p.img].filter(Boolean));
-  if (!PM[id]) { try { PM[id] = await API.getMore(id); } catch (e) { PM[id] = []; } }
-  if (pvId === id && PM[id].length) prodView(p, [p.img, ...PM[id]].filter(Boolean));
+/* ---- পণ্যের আলাদা পেজ ---- */
+let PM = {}, pdpSig = "";
+const prodUrl = id => location.origin + location.pathname + "?p=" + id;
+function go(e, id){ if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) return true; openProd(id); return false; }
+function openProd(id){ history.pushState({p:id}, "", "?p=" + id); S.view = id; pdpSig = ""; render(); scrollTo(0, 0); }
+function goHome(){ if (S.view) { S.view = null; history.pushState({}, "", location.pathname); } render(); scrollTo(0, 0); }
+window.addEventListener("popstate", () => { S.view = new URLSearchParams(location.search).get("p"); pdpSig = ""; render(); });
+function loadMore(id){ if (PM[id] !== undefined) return; PM[id] = null; API.getMore(id).then(m => { PM[id] = m || []; if (S.view === id) { pdpSig = ""; renderPdp(); } }).catch(() => { PM[id] = []; }); }
+function renderView(){
+  const home = $("home"), pdp = $("pdp");
+  if (!S.view) { home.style.display = ""; pdp.style.display = "none"; pdpSig = ""; document.title = S.set.shop; return; }
+  home.style.display = "none"; pdp.style.display = "block"; renderPdp();
+  if (S.products.some(x => x.id === S.view)) loadMore(S.view);
 }
-function closeProd(){ $("mprod").classList.remove("on"); pvId = null; }
 function pgGo(i){ const pg = $("pg"); pg.scrollTo({left:pg.clientWidth * i, behavior:"smooth"}); }
-function prodView(p, imgs){
-  const out = !avail(p), off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, d = L(p, "desc");
-  $("prodbox").innerHTML = (imgs.length ? `<div class="pg" id="pg">${imgs.map(x => `<img src="${esc(x)}" alt="" decoding="async">`).join("")}</div>` : "") +
+function renderPdp(){
+  const p = S.products.find(x => x.id === S.view), box = $("pdp");
+  if (!p) {
+    const sig = S.loading ? "l" : "n"; if (pdpSig === sig) return; pdpSig = sig;
+    box.innerHTML = S.loading ? '<div class="card sk" style="min-height:360px"></div>' : `<div class="pd"><p style="margin:10px 0 16px">${t("nf")}</p><button class="btn" onclick="goHome()">${t("back")}</button></div>`; return;
+  }
+  const more = PM[p.id] || [], imgs = (p.full ? (more.length ? more : [p.img]) : [p.img, ...more]).filter(Boolean);
+  if (p.colors && p.colors.length === 1) S.colorSel[p.id] = p.colors[0];
+  const sig = JSON.stringify([p.id, p.name, p.nameEn, p.price, p.old, p.stock, p.out, p.desc, p.descEn, p.colors, imgs.length, (imgs[0] || "").length, lang, S.set.wa]);
+  if (sig === pdpSig) return; pdpSig = sig;
+  const out = !avail(p), off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, d = L(p, "desc"), nm = L(p, "name");
+  document.title = nm + " | " + S.set.shop;
+  const wtx = encodeURIComponent(nm + " - " + price(p.price) + " " + prodUrl(p.id));
+  box.innerHTML = `<div class="pd"><button class="bk" onclick="goHome()">← ${t("back")}</button>` +
+    (imgs.length ? `<div class="pg" id="pg">${imgs.map(x => `<img src="${esc(x)}" alt="${esc(nm)}" decoding="async">`).join("")}</div>` : "") +
     (imgs.length > 1 ? `<div class="th">${imgs.map((x, i) => `<img src="${esc(x)}" alt="" class="${i ? "" : "on"}" onclick="pgGo(${i})">`).join("")}</div>` : "") +
-    `<h3 style="margin-top:8px">${esc(L(p, "name"))}</h3><div class="pr" style="font-size:20px">${price(p.price)}${off ? `<s>${price(p.old)}</s> <span class="st new">-${off}%</span>` : ""}</div>
-    <div class="mu">${out ? t("sold") : p.stock + " " + t("left")}</div>${d ? `<div class="ds">${esc(d)}</div>` : ""}
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" ${out ? "disabled" : ""} onclick="closeProd();buyNow('${p.id}')">${out ? t("sold") : t("order")}</button><button class="btn o" ${out ? "disabled" : ""} onclick="addCart('${p.id}')">${t("add")}</button><button class="btn o" onclick="closeProd()">${t("close")}</button></div>`;
+    `<h2 style="margin-top:10px;font-size:21px">${esc(nm)}</h2><div class="pr" style="font-size:24px;margin:4px 0">${off ? `<s>${price(p.old)}</s>` : ""}${price(p.price)}${off ? ` <span class="st new">-${off}%</span>` : ""}</div>
+    <div class="mu">${out ? t("sold") : p.stock + " " + t("left")}</div>${p.colors && p.colors.length ? `<div class="mu" style="margin-top:10px">${t("clr")}</div><div class="clr">${p.colors.map((c, i) => `<button class="${S.colorSel[p.id] === c ? "on" : ""}" onclick="pickColor(${i})">${esc(c)}</button>`).join("")}</div>` : ""}${d ? `<div class="ds">${esc(d)}</div>` : ""}
+    <button class="btn" style="width:100%;margin-top:12px" ${out ? "disabled" : ""} onclick="addCart('${p.id}')">${out ? t("sold") : t("add")}</button>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" style="flex:1" onclick="shareProd('${p.id}')">🔗 ${t("share")}</button><a class="btn o" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/?text=${wtx}">WhatsApp</a></div></div>`;
   const pg = $("pg");
   if (pg && imgs.length > 1) pg.onscroll = () => { const i = Math.round(pg.scrollLeft / pg.clientWidth); document.querySelectorAll(".th img").forEach((x, k) => x.classList.toggle("on", k === i)); };
 }
-function setCat(c){ S.cat = c; render(); }
+function pickColor(i){ const p = S.products.find(x => x.id === S.view); if (!p) return; S.colorSel[p.id] = p.colors[i]; document.querySelectorAll(".clr button").forEach((b, k) => b.classList.toggle("on", k === i)); }
+async function shareProd(id){
+  const p = S.products.find(x => x.id === id); if (!p) return;
+  const url = prodUrl(id), title = L(p, "name") + " | " + S.set.shop;
+  if (navigator.share) { try { await navigator.share({title, text:title + " - " + price(p.price), url}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); } catch (e) {} toast(t("lnk") + "\n" + url, 4000);
+}
+function copyLink(id){ try { navigator.clipboard.writeText(prodUrl(id)); } catch (e) {} toast(t("lnk") + "\n" + prodUrl(id), 5000); }
+function newLinkToast(id){ copyLink(id); }
+function doSearch(v){ S.q = v.trim(); render(); }
+function clearSearch(){ S.q = ""; $("q").value = ""; render(); }
+let RV = {rating:5};
+const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+function openReviews(){
+  $("mrev").classList.add("on");
+  $("revbox").innerHTML = `<h3>⭐ ${t("rev")}</h3><div id="rv_list"><p class="mu" style="margin:10px 0">...</p></div><h4 style="margin:16px 0 6px;color:var(--b)">${t("revw")}</h4>
+    <label>${t("rname")}</label><input id="rv_name" maxlength="60"><label>${t("rstar")}</label><div class="stars" id="rv_st"></div>
+    <label>${t("rtext")}</label><textarea id="rv_text" rows="3" maxlength="500"></textarea>
+    <div style="display:flex;gap:10px"><button class="btn" onclick="sendReview()">${t("rsend")}</button><button class="btn o" onclick="$('mrev').classList.remove('on')">${t("close")}</button></div>`;
+  setStar(RV.rating = 5);
+  API.getReviews().then(list => {
+    const avg = list.length ? (list.reduce((a, r) => a + r.rating, 0) / list.length).toFixed(1) : "";
+    $("rv_list").innerHTML = (avg ? `<p class="mu" style="margin:6px 0"><b style="color:#f5a623">★ ${avg}</b> / 5 • ${list.length}</p>` : "") + (list.length ? list.map(r => `<div class="row" style="align-items:flex-start"><div><b>${esc(r.name)}</b> <span style="color:#f5a623">${stars(r.rating)}</span><div style="white-space:pre-wrap">${esc(r.text)}</div><div class="mu">${new Date(r.at).toLocaleDateString("bn-BD")}</div></div></div>`).join("") : `<p class="mu" style="margin:10px 0">${t("rnone")}</p>`);
+  }).catch(() => { $("rv_list").innerHTML = `<p class="mu" style="margin:10px 0">${t("rnone")}</p>`; });
+}
+function setStar(n){ RV.rating = n; $("rv_st").innerHTML = [1, 2, 3, 4, 5].map(i => `<button onclick="setStar(${i})" aria-label="${i}">${i <= n ? "★" : "☆"}</button>`).join(""); }
+async function sendReview(){
+  const name = $("rv_name").value.trim(), text = $("rv_text").value.trim();
+  if (name.length < 2 || text.length < 3) return toast(t("fill"));
+  if (Date.now() - (+localStorage.getItem("fs_rvt") || 0) < 30000) return toast("...");
+  try { await API.addReview({name, text, rating:RV.rating}); localStorage.setItem("fs_rvt", Date.now()); $("rv_text").value = ""; toast(t("rthx"), 6000); }
+  catch (e) { toast(/permission/.test(e.code || "") ? "রিভিউ পাঠানো যায়নি: Firestore Rules-এ reviews নিয়ম যোগ করুন" : "পাঠানো যায়নি, আবার চেষ্টা করুন", 6000); }
+}
+function setCat(c){ S.cat = c; S.q = ""; $("q").value = ""; if (S.view) { S.view = null; history.pushState({}, "", location.pathname); } render(); const e = $("ptitle"); if (c && e && e.scrollIntoView) e.scrollIntoView({behavior:"smooth", block:"start"}); }
+function setCatI(i){ const c = cats()[i]; if (c) setCat(S.cat === c.id ? "" : c.id); }
 function menu(o){ $("drawer").classList.toggle("on", !!o); $("ov").classList.toggle("on", !!o); }
 function toggleLang(){ lang = lang === "bn" ? "en" : "bn"; localStorage.setItem("fs_lang", lang); render(); }
-function addCart(id){ const p = S.products.find(x => x.id === id); if (!avail(p)) return toast(t("nostock")); if ((S.cart[id] || 0) >= p.stock) return toast(t("nostock")); S.cart[id] = (S.cart[id] || 0) + 1; render(); toast(t("added")); }
-function qty(id, d){ const p = S.products.find(x => x.id === id), c = cur(); const n = (c[id] || 0) + d; if (n <= 0) delete c[id]; else if (n <= p.stock) c[id] = n; cartView(true); render(); }
+function addCart(id){
+  const p = S.products.find(x => x.id === id); if (!p || !avail(p)) return toast(t("nostock"));
+  let col = ""; if (p.colors && p.colors.length) { col = S.colorSel[id] || ""; if (!col) return toast(t("pickc")); }
+  if (inCart(id) >= p.stock) return toast(t("nostock"));
+  const k = ckey(id, col); S.cart[k] = (S.cart[k] || 0) + 1; render(); toast(t("added"));
+}
+function qty(k, d){
+  const id = splitKey(k)[0], p = S.products.find(x => x.id === id), c = cur(); if (!p) return;
+  const n = (c[k] || 0) + d; if (n <= 0) delete c[k]; else if (d < 0 || inCart(id) + d <= p.stock) c[k] = n;
+  cartView(true); render();
+}
+function qtyI(i, d){ const x = lines()[i]; if (x) qty(x.k, d); }
 
 /* ============ ৭. কার্ট ও অর্ডার ============ */
 const cur = () => S.now || S.cart;
+const ckey = (id, c) => c ? id + "|" + c : id, splitKey = k => { const i = k.indexOf("|"); return i < 0 ? [k, ""] : [k.slice(0, i), k.slice(i + 1)]; };
+const inCart = id => Object.keys(cur()).filter(k => splitKey(k)[0] === id).reduce((a, k) => a + cur()[k], 0);
+const delFor = d => !d ? null : (d === "ঢাকা" ? (Number(S.set.delIn) || 0) : (Number(S.set.delOut) || 0));
 function buyNow(id){ const p = S.products.find(x => x.id === id); if (!avail(p)) return toast(t("nostock")); S.now = {[id]:1}; S.thanks = null; $("mcart").classList.add("on"); cartView(); }
-const lines = () => Object.keys(cur()).map(id => ({p:S.products.find(x => x.id === id), q:cur()[id]})).filter(x => x.p);
+const lines = () => Object.keys(cur()).map(k => { const [id, c] = splitKey(k); return {k, c, p:S.products.find(x => x.id === id), q:cur()[k]}; }).filter(x => x.p);
 const sumSub = () => lines().reduce((a, x) => a + x.p.price * x.q, 0);
 function openCart(){ S.thanks = null; S.now = null; $("mcart").classList.add("on"); cartView(); }
 function closeCart(){ $("mcart").classList.remove("on"); S.thanks = null; S.now = null; }
@@ -361,16 +494,16 @@ function cartView(keep){
   const ls = lines(), keepF = keep ? Object.fromEntries(["f_name", "f_mob", "f_addr", "f_div", "f_dist", "f_thana", "f_trx"].map(k => [k, $(k) ? $(k).value : ""])) : {};
   const payOn = document.querySelector("input[name=pay]:checked")?.value === "online";
   if (!ls.length) { $("cartbox").innerHTML = `<h3>${t("cart")}</h3><p class="mu" style="margin:14px 0">${t("empty")}</p><button class="btn" onclick="closeCart()">${t("close")}</button>`; return; }
-  const sub = sumSub(), dv = Number(S.set.delivery) || 0;
-  $("cartbox").innerHTML = `<h3>${S.now ? t("order") : t("cart")}</h3>` + ls.map(x => `<div class="row"><div>${esc(L(x.p, "name"))}<div class="mu">${price(x.p.price)}</div></div>
-    <div class="qty"><button onclick="qty('${x.p.id}',-1)">−</button>${x.q}<button onclick="qty('${x.p.id}',1)">+</button></div></div>`).join("") +
-  `<div class="row"><span>${t("sub")}</span><b>${price(sub)}</b></div><div class="row"><span>${t("del")}</span><b>${price(dv)}</b></div>
-   <div class="row"><span>${t("total")}</span><b class="pr">${price(sub + dv)}</b></div><div style="height:12px"></div>
+  const sub = sumSub(), dv = delFor(keepF.f_dist || "");
+  $("cartbox").innerHTML = `<h3>${S.now ? t("order") : t("cart")}</h3>` + ls.map((x, i) => `<div class="row"><div>${esc(L(x.p, "name"))}${x.c ? ` <span class="mu">(${esc(x.c)})</span>` : ""}<div class="mu">${price(x.p.price)}</div></div>
+    <div class="qty"><button onclick="qtyI(${i},-1)">−</button>${x.q}<button onclick="qtyI(${i},1)">+</button></div></div>`).join("") +
+  `<div class="row"><span>${t("sub")}</span><b>${price(sub)}</b></div><div class="row"><span>${t("del")}</span><b>${dv == null ? t("dnote") : price(dv)}</b></div>
+   <div class="row"><span>${t("total")}</span><b class="pr">${price(sub + (dv || 0))}</b></div><div style="height:12px"></div>
    <label>${t("name")}</label><input id="f_name" autocomplete="name">
    <label>${t("mob")}</label><input id="f_mob" inputmode="tel" autocomplete="tel">
    <label>${t("addr")}</label><textarea id="f_addr" rows="2"></textarea>
-   <div class="g2"><div><label>${t("div")}</label><select id="f_div" onchange="fillDist()"><option value="">${t("sel")}</option>${Object.keys(GEO).map(d => `<option>${d}</option>`).join("")}</select></div>
-   <div><label>${t("dist")}</label><select id="f_dist"><option value="">${t("sel")}</option></select></div></div>
+   <div class="g2"><div><label>${t("div")}</label><select id="f_div" onchange="fillDist();cartView(true)"><option value="">${t("sel")}</option>${Object.keys(GEO).map(d => `<option>${d}</option>`).join("")}</select></div>
+   <div><label>${t("dist")}</label><select id="f_dist" onchange="cartView(true)"><option value="">${t("sel")}</option></select></div></div>
    <label>${t("thana")}</label><input id="f_thana">
    <label>${t("pay")}</label><div class="pay"><label><input type="radio" name="pay" value="cod" ${payOn ? "" : "checked"} onchange="cartView(true)">${t("cod")}</label>
    <label><input type="radio" name="pay" value="online" ${payOn ? "checked" : ""} onchange="cartView(true)">${t("onl")}</label></div>
@@ -386,12 +519,12 @@ async function submitOrder(){
   if (!o.name || !o.addr || !o.div || !o.dist || !o.thana || (online && !o.trx)) return toast(t("fill"));
   if (!/^01[3-9]\d{8}$/.test(o.mobile.replace(/[\s-]/g, ""))) return toast(t("badmob"));
   o.mobile = o.mobile.replace(/[\s-]/g, "");
-  o.items = lines().map(x => ({id:x.p.id, name:x.p.name, qty:x.q, price:x.p.price}));
-  o.sub = sumSub(); o.del = Number(S.set.delivery) || 0; o.total = o.sub + o.del; o.status = "new"; o.at = Date.now(); o.no = Date.now().toString(36).slice(-5).toUpperCase();
+  o.items = lines().map(x => ({id:x.p.id, name:x.p.name, qty:x.q, price:x.p.price, color:x.c || ""}));
+  o.sub = sumSub(); o.del = delFor(o.dist) || 0; o.total = o.sub + o.del; o.status = "new"; o.at = Date.now(); o.no = Date.now().toString(36).slice(-5).toUpperCase();
   $("sbtn").disabled = true;
   try { await API.placeOrder(o); } catch (e) { $("sbtn").disabled = false; return toast(t("nostock")); }
   if (S.now) S.now = null; else S.cart = {}; S.thanks = o; render();
-  const msg = `Order #${o.no}\n${o.name} (${o.mobile})\n${o.addr}, ${o.thana}, ${o.dist}, ${o.div}\n` + o.items.map(i => `${i.name} x${i.qty}`).join("\n") + `\nTotal: ${o.total} (${o.pay})` + (o.trx ? `\nTrx: ${o.trx}` : "");
+  const msg = `Order #${o.no}\n${o.name} (${o.mobile})\n${o.addr}, ${o.thana}, ${o.dist}, ${o.div}\n` + o.items.map(i => `${i.name}${i.color ? " (" + i.color + ")" : ""} x${i.qty}`).join("\n") + `\nTotal: ${o.total} (${o.pay})` + (o.trx ? `\nTrx: ${o.trx}` : "");
   $("cartbox").innerHTML = `<h3>✅ ${t("ok")} #${o.no}</h3><p style="margin:14px 0">${esc(L(S.set, "thanks"))}</p><p class="mu">${t("total")}: ${price(o.total)}</p>
    <div style="display:flex;gap:10px;margin-top:14px"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(S.set.wa.replace(/\D/g, ""))}?text=${encodeURIComponent(msg)}">${t("sendwa")}</a><button class="btn o" onclick="closeCart()">${t("close")}</button></div>`;
 }
@@ -419,23 +552,33 @@ async function doLogin(){ try { await API.login($("apw").value); $("mlogin").cla
 function openAdmin(){ S.tab = "o"; S.edit = null; $("madmin").classList.add("on"); adm(); }
 function closeAdmin(){ $("madmin").classList.remove("on"); }
 async function logout(){ await API.logout(); closeAdmin(); }
-function tab(x){ S.tab = x; S.edit = null; S.editMore = []; adm(); }
+function tab(x){ S.tab = x; S.edit = null; S.editMore = []; S.editSlots = []; S.editOrig = []; adm(); }
 const stL = {new:"নতুন", confirmed:"কনফার্ম", delivered:"ডেলিভারড", cancelled:"বাতিল"};
 
 const dbHelp = c => /permission/.test(c) ? "Firestore → Rules-এ নিয়মগুলো বসিয়ে Publish করুন" : /not-found|failed-precondition|unavailable/.test(c) ? "Firestore Database তৈরি করা হয়নি অথবা ইন্টারনেট সমস্যা" : "Firebase কনফিগ ও Firestore চালু আছে কিনা দেখুন";
-function adm(){
-  const tabs = [["o", "অর্ডার"], ["p", "পণ্য"], ["c", "ক্যাটাগরি"], ["s", "সেটিংস"], ["w", "পাসওয়ার্ড"]];
+async function loadRevs(){
+  try {
+    const a = await API.getAllReviews(); if (!$("rlist")) return;
+    $("rlist").innerHTML = a.length ? a.map(r => `<div class="row" style="align-items:flex-start"><div style="flex:1"><b>${esc(r.name)}</b> <span style="color:#f5a623">${stars(r.rating)}</span> <span class="st ${r.ok ? "delivered" : "new"}">${r.ok ? "দেখানো হচ্ছে" : "অনুমোদন বাকি"}</span><div style="white-space:pre-wrap">${esc(r.text)}</div><div class="mu">${new Date(r.at).toLocaleString("bn-BD")}</div></div>
+      <div style="display:flex;gap:6px;flex-direction:column">${r.ok ? `<button class="btn s o" onclick="revOk('${r.id}',false)">লুকান</button>` : `<button class="btn s" onclick="revOk('${r.id}',true)">অনুমোদন</button>`}<button class="btn s d" onclick="revDel('${r.id}')">মুছুন</button></div></div>`).join("") : `<p class="mu">এখনো কোনো রিভিউ আসেনি।</p>`;
+  } catch (e) { if ($("rlist")) $("rlist").innerHTML = `<p style="color:var(--bad)">রিভিউ পড়া যাচ্ছে না (${esc(e.code || "")}): Firestore Rules-এ reviews নিয়ম যোগ করে Publish করুন।</p>`; }
+}
+async function revOk(id, ok){ try { await API.setReview(id, ok); loadRevs(); } catch (e) { toast("হয়নি: " + (e.code || e.message), 5000); } }
+async function revDel(id){ if (!confirm("রিভিউটি মুছবেন?")) return; try { await API.delReview(id); loadRevs(); } catch (e) { toast("মোছা যায়নি: " + (e.code || e.message), 5000); } }
+function adm(){ adm0(); if (S.tab === "r") loadRevs(); }
+function adm0(){
+  const tabs = [["o", "অর্ডার"], ["p", "পণ্য"], ["c", "ক্যাটাগরি"], ["r", "রিভিউ"], ["s", "সেটিংস"], ["w", "পাসওয়ার্ড"]];
   const totalStock = S.products.reduce((a, p) => a + (+p.stock || 0), 0);
   $("adminbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Admin Panel</h3><div><button class="btn s o" onclick="openCheck()">সংযোগ পরীক্ষা</button> <button class="btn s o" onclick="logout()">Logout</button> <button class="btn s" onclick="logout()">✕</button></div></div>
   ${API.demo ? `<p class="mu" style="color:#ffb02e">ডেমো মোড: Firebase সেট করা নেই, তাই ডেটা শুধু এই ব্রাউজারে থাকবে।</p>` : S.dbErr ? `<p style="color:var(--bad)">⚠ ডেটাবেস সমস্যা (${esc(S.dbErr)}): ${dbHelp(S.dbErr)}</p>` : `<p class="mu" style="color:var(--ok)">✅ অনলাইন মোড চালু: আপনার পণ্য সবাই দেখতে পাবে।</p>`}
   <p class="mu">মোট পণ্য: ${S.products.length} • মোট স্টক: ${totalStock} • অর্ডার: ${S.orders.length}</p>
-  <div class="tabs">${tabs.map(([k, n]) => `<button class="${S.tab === k ? "on" : ""}" onclick="tab('${k}')">${n}</button>`).join("")}</div><div id="atab">${S.tab === "o" ? aOrders() : S.tab === "p" ? aProducts() : S.tab === "c" ? aCats() : S.tab === "s" ? aSettings() : aPass()}</div>`;
+  <div class="tabs">${tabs.map(([k, n]) => `<button class="${S.tab === k ? "on" : ""}" onclick="tab('${k}')">${n}</button>`).join("")}</div><div id="atab">${S.tab === "o" ? aOrders() : S.tab === "p" ? aProducts() : S.tab === "r" ? '<div id="rlist"><p class="mu">...</p></div>' : S.tab === "c" ? aCats() : S.tab === "s" ? aSettings() : aPass()}</div>`;
 }
 function aOrders(){
   if (!S.orders.length) return `<p class="mu">এখনো কোনো অর্ডার আসেনি।</p>`;
   return S.orders.map(o => `<div class="card" style="margin-bottom:10px"><div class="bd"><div class="row" style="border:0"><b>#${esc(o.no)} • ${esc(o.name)}</b><span class="st ${o.status}">${stL[o.status] || o.status}</span></div>
   <div>📞 ${esc(o.mobile)}</div><div class="mu">${esc(o.addr)}, ${esc(o.thana)}, ${esc(o.dist)}, ${esc(o.div)}</div>
-  <div>${o.items.map(i => esc(i.name) + " ×" + i.qty).join(", ")}</div>
+  <div>${o.items.map(i => esc(i.name) + (i.color ? " (" + esc(i.color) + ")" : "") + " ×" + i.qty).join(", ")}</div>
   <div>মোট: <b>${price(o.total)}</b> (ডেলিভারি ${price(o.del)}) • ${o.pay === "online" ? "অনলাইন, Trx: " + esc(o.trx) : "ক্যাশ অন ডেলিভারি"}</div>
   <div class="mu">${new Date(o.at).toLocaleString("bn-BD")}</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${["new", "confirmed", "delivered", "cancelled"].map(s => `<button class="btn s ${o.status === s ? "" : "o"}" ${o.status === "cancelled" ? "disabled" : ""} onclick="setSt('${o.id}','${s}')">${stL[s]}</button>`).join("")}<button class="btn s d" onclick="delOrd('${o.id}')">মুছুন</button></div></div></div>`).join("");
@@ -443,9 +586,11 @@ function aOrders(){
 async function setSt(id, s){ await API.setStatus(id, s); if (API.demo) adm(); }
 async function delOrd(id){ if (!confirm("অর্ডারটি মুছে ফেলবেন?")) return; await API.delOrder(id); if (API.demo) adm(); }
 
+const colRow = v => `<div style="display:flex;gap:8px;align-items:center"><input class="p_col" value="${esc(v)}" placeholder="যেমন: লাল" style="margin:4px 0"><button class="btn s o" type="button" onclick="this.parentNode.remove()">✕</button></div>`;
+function addColorRow(){ $("p_colRows").insertAdjacentHTML("beforeend", colRow("")); const a = document.querySelectorAll(".p_col"); a[a.length - 1].focus(); }
 function aProducts(){
-  const e = S.edit || {name:"", nameEn:"", cat:cats()[0]?.id || "", price:"", old:"", stock:"", img:"", desc:"", descEn:"", out:false}, em = S.edit ? (S.editMore || []) : [];
-  const sl = (id, val, n) => `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_${id}" src="${esc(val)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;${val ? "" : "display:none"}"><div style="flex:1"><label>ছবি ${n}${n === 1 ? " (প্রধান, কার্ডে এটা দেখাবে)" : ""}</label><input type="file" accept="image/*" onchange="pickImg(this,'${id}')"><input type="hidden" id="${id}" value="${esc(val)}"></div></div><button class="btn s o" onclick="$('${id}').value='';$('pv_${id}').style.display='none'">সরান</button></div>`;
+  const e = S.edit || {name:"", nameEn:"", cat:cats()[0]?.id || "", price:"", old:"", stock:"", img:"", desc:"", descEn:"", colors:[], out:false}, sv = S.edit ? (S.editSlots || []) : [];
+  const sl = (id, val, n) => `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_${id}" src="${esc(val)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;${val ? "" : "display:none"}"><div style="flex:1"><label>ছবি ${n}${n === 1 ? " (প্রধান, কার্ডে এটা দেখাবে)" : ""}</label><input type="file" accept="image/*" onchange="pickImg(this,'${id}',800,1,.78)"><input type="hidden" id="${id}" value="${esc(val)}"></div></div><button class="btn s o" onclick="$('${id}').value='';$('pv_${id}').style.display='none'">সরান</button></div>`;
   return `<div class="card" style="margin-bottom:14px"><div class="bd"><b>${e.id ? "পণ্য এডিট" : "নতুন পণ্য"}</b>
   <div class="g2"><div><label>নাম (বাংলা)</label><input id="p_name" value="${esc(e.name)}"></div><div><label>Name (English)</label><input id="p_nameEn" value="${esc(e.nameEn)}"></div>
   <div><label>ক্যাটাগরি</label><select id="p_cat">${cats().map(c => `<option value="${esc(c.id)}" ${c.id === e.cat ? "selected" : ""}>${esc(c.bn)}</option>`).join("")}</select></div>
@@ -453,88 +598,111 @@ function aProducts(){
   <div><label>বর্তমান দাম (৳)</label><input id="p_price" type="number" min="0" value="${esc(e.price)}"></div>
   <div><label>আগের দাম (অফার দেখাতে, ঐচ্ছিক)</label><input id="p_old" type="number" min="0" value="${esc(e.old)}"></div></div>
   <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px;color:var(--tx)"><input type="checkbox" id="p_out" style="width:auto;margin:0" ${e.out ? "checked" : ""}> স্টক আউট (টিক দিলে অর্ডার বন্ধ থাকবে)</label>
+  <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px;color:var(--tx)"><input type="checkbox" id="p_colOn" style="width:auto;margin:0" onchange="$('p_colWrap').style.display=this.checked?'block':'none'" ${e.colors && e.colors.length ? "checked" : ""}> কালার এভেলেবল (টিক দিলে কাস্টমার কালার বেছে অর্ডার দেবে)</label>
+  <div id="p_colWrap" style="display:${e.colors && e.colors.length ? "block" : "none"}"><label>কালার (একটা একটা করে যোগ করুন)</label><div id="p_colRows">${(e.colors && e.colors.length ? e.colors : [""]).map(colRow).join("")}</div><button class="btn s o" type="button" onclick="addColorRow()" style="margin-bottom:10px">+ কালার যোগ করুন</button></div>
   <label>বিবরণ / ডিসক্রিপশন (বাংলা)</label><textarea id="p_desc" rows="4">${esc(e.desc)}</textarea>
   <label>Description (English)</label><textarea id="p_descEn" rows="4">${esc(e.descEn)}</textarea>
-  <p class="mu">ছবি (সর্বোচ্চ ৪টি)</p>${sl("p_img", e.img || "", 1)}${sl("p_m0", em[0] || "", 2)}${sl("p_m1", em[1] || "", 3)}${sl("p_m2", em[2] || "", 4)}
+  <p class="mu">ছবি (সর্বোচ্চ ৪টি)</p>${sl("p_img", sv[0] || "", 1)}${sl("p_m0", sv[1] || "", 2)}${sl("p_m1", sv[2] || "", 3)}${sl("p_m2", sv[3] || "", 4)}
   <div style="display:flex;gap:8px"><button class="btn" onclick="saveProd()">সেভ করুন</button>${e.id ? `<button class="btn o" onclick="S.edit=null;adm()">বাতিল</button>` : ""}</div></div></div><div id="plist">${plist()}</div>`;
 }
 function plist(){
   return S.products.map(p => `<div class="row"><div style="display:flex;gap:10px;align-items:center">${p.img ? `<img src="${esc(p.img)}" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover">` : ""}<div>${esc(p.name)}<div class="mu">${price(p.price)} • স্টক ${p.stock}${p.out ? " • ⛔ স্টক আউট" : ""}</div></div></div>
-  <div style="display:flex;gap:6px"><button class="btn s o" onclick="toggleOut('${p.id}')">${p.out ? "স্টক চালু করুন" : "স্টক আউট"}</button><button class="btn s o" onclick="editProd('${p.id}')">এডিট</button><button class="btn s d" onclick="delProd('${p.id}')">মুছুন</button></div></div>`).join("") || `<p class="mu">কোনো পণ্য নেই।</p>`;
+  <div style="display:flex;gap:6px"><button class="btn s o" onclick="copyLink('${p.id}')">🔗</button><button class="btn s o" onclick="toggleOut('${p.id}')">${p.out ? "স্টক চালু করুন" : "স্টক আউট"}</button><button class="btn s o" onclick="editProd('${p.id}')">এডিট</button><button class="btn s d" onclick="delProd('${p.id}')">মুছুন</button></div></div>`).join("") || `<p class="mu">কোনো পণ্য নেই।</p>`;
 }
 function plistRefresh(){ if (S.admin && S.tab === "p" && $("plist")) $("plist").innerHTML = plist(); }
 async function toggleOut(id){ const p = S.products.find(x => x.id === id); try { await API.saveProd({...p, out:!p.out}); plistRefresh(); } catch (e) { toast("সেভ হয়নি: " + (e.code || e.message), 6000); } }
-async function editProd(id){ S.edit = S.products.find(x => x.id === id); try { S.editMore = await API.getMore(id); } catch (e) { S.editMore = []; } adm(); scrollTo(0, 0); }
+async function editProd(id){ S.edit = S.products.find(x => x.id === id); let more = []; try { more = await API.getMore(id); } catch (e) { S.edit.full = false; } S.editSlots = (S.edit.full ? more : [S.edit.img, ...more]).filter(Boolean); S.editOrig = S.editSlots.slice(); adm(); scrollTo(0, 0); }
 async function delProd(id){ if (!confirm("পণ্যটি মুছে ফেলবেন?")) return; try { await API.delProd(id); plistRefresh(); } catch (e) { toast("মোছা যায়নি: " + (e.code || e.message), 6000); } }
 async function saveProd(){
-  const v = id => $(id).value.trim(), p = {id:S.edit?.id, name:v("p_name"), nameEn:v("p_nameEn") || v("p_name"), cat:v("p_cat"), price:+v("p_price"), old:+v("p_old") || 0, stock:parseInt(v("p_stock")) || 0, img:v("p_img"), desc:v("p_desc"), descEn:v("p_descEn") || v("p_desc"), out:$("p_out").checked};
+  const v = id => $(id).value.trim(), on = $("p_colOn").checked;
+  const colors = on ? [...new Set([...document.querySelectorAll(".p_col")].map(i => i.value.replace(/[|]/g, "").trim()).filter(Boolean))] : [];
+  const p = {id:S.edit?.id, name:v("p_name"), nameEn:v("p_nameEn") || v("p_name"), cat:v("p_cat"), price:+v("p_price"), old:+v("p_old") || 0, stock:parseInt(v("p_stock")) || 0, img:S.edit?.img || "", full:!!S.edit?.full, desc:v("p_desc"), descEn:v("p_descEn") || v("p_desc"), colors, out:$("p_out").checked};
   if (!p.name || !p.price) return toast("নাম ও দাম দিন");
-  if (!p.id) delete p.id;
-  const imgs = ["p_img", "p_m0", "p_m1", "p_m2"].map(i => $(i).value).filter(Boolean); p.img = imgs[0] || "";
-  let r; try { r = await API.saveProd(p, imgs.slice(1)); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
-  PM = {}; S.edit = null; S.editMore = []; adm(); r && r.warn ? toast("পণ্য সেভ হয়েছে, কিন্তু বাড়তি ছবি সেভ হয়নি (" + r.warn + ")। Firestore Rules-এ pimgs লাইন যোগ করে Publish করুন", 9000) : toast("সেভ হয়েছে");
+  if (on && !colors.length) return toast("কালারের নাম লিখুন");
+  const isNew = !p.id; if (!p.id) delete p.id;
+  const slots = ["p_img", "p_m0", "p_m1", "p_m2"].map(i => $(i).value).filter(Boolean), orig = S.edit ? (S.editOrig || []) : [];
+  toast("সেভ হচ্ছে...", 30000);
+  let more;
+  if (JSON.stringify(slots) !== JSON.stringify(orig)) { p.img = slots[0] ? await thumbOf(slots[0], 360) : ""; p.full = true; more = slots; }
+  let r; try { r = await API.saveProd(p, more); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
+  PM = {}; S.edit = null; S.editMore = []; S.editSlots = []; S.editOrig = []; adm(); r && r.warn ? toast("পণ্য সেভ হয়েছে, কিন্তু ছবি সেভ হয়নি (" + r.warn + ")। Firestore Rules-এ pimgs লাইন যোগ করে Publish করুন", 9000) : (isNew && r && r.id ? newLinkToast(r.id) : toast("সেভ হয়েছে"));
 }
-function pickImg(inp, target, max, jpg){
+function thumbOf(src, size){
+  return new Promise(res => {
+    const im = new Image(), tm = setTimeout(() => res(src), 2500);
+    im.onload = () => { clearTimeout(tm); try { const k = Math.min(1, size / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .7)); } catch (e) { res(src); } };
+    im.onerror = () => { clearTimeout(tm); res(src); };
+    im.src = src;
+  });
+}
+function pickImg(inp, target, max, jpg, q){
   const f = inp.files[0]; if (!f) return; const r = new FileReader();
   r.onload = () => { const im = new Image(); im.onload = () => {
-    const k = Math.min(1, (max || 520) / Math.max(im.width, im.height)), c = document.createElement("canvas");
-    c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-    $(target).value = c.toDataURL((max && !jpg) ? "image/png" : "image/jpeg", .65); const pv = $("pv_" + target); if (pv) { pv.src = $(target).value; pv.style.display = "block"; } toast("ছবি যোগ হয়েছে (সেভ চাপুন)");
+    const k = Math.min(1, (max || 640) / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = im.width * k; c.height = im.height * k; const cx = c.getContext("2d"); if (!(max && !jpg)) { cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); } cx.drawImage(im, 0, 0, c.width, c.height);
+    $(target).value = c.toDataURL((max && !jpg) ? "image/png" : "image/jpeg", q || .72); const pv = $("pv_" + target); if (pv) { pv.src = $(target).value; pv.style.display = "block"; } toast("ছবি যোগ হয়েছে (সেভ চাপুন)");
   }; im.src = r.result; }; r.readAsDataURL(f);
 }
 
 function aCats(){
-  const cs = cats();
-  return `<p class="mu">ক্যাটাগরির নাম বদলালে ওই ক্যাটাগরির সব পণ্যে নতুন নাম বসে যাবে।</p>` +
-  cs.map((c, i) => `<div class="row"><div class="g2" style="flex:1"><input id="c_bn${i}" value="${esc(c.bn)}" placeholder="বাংলা নাম"><input id="c_en${i}" value="${esc(c.en)}" placeholder="English name"></div>
+  const cs = cats(), im = S.set.catImgs || {};
+  const slot = (id, v) => `<div style="display:flex;gap:8px;align-items:center"><img id="pv_${id}" src="${esc(v)}" alt="" style="width:46px;height:46px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--ln);${v ? "" : "display:none"}"><div style="flex:1"><input type="file" accept="image/*" onchange="pickImg(this,'${id}',140)"><input type="hidden" id="${id}" value="${esc(v)}"></div><button class="btn s o" onclick="$('${id}').value='';$('pv_${id}').style.display='none'">ছবি সরান</button></div>`;
+  return `<p class="mu">ক্যাটাগরির নাম বদলালে ওই ক্যাটাগরির সব পণ্যে নতুন নাম বসে যাবে। ছোট ছবি দিলে সাইটে ক্যাটাগরির আইকন হিসেবে দেখাবে।</p>` +
+  cs.map((c, i) => `<div class="row" style="align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:250px"><div class="g2"><input id="c_bn${i}" value="${esc(c.bn)}" placeholder="বাংলা নাম"><input id="c_en${i}" value="${esc(c.en)}" placeholder="English name"></div>${slot("c_img" + i, im[c.id] || "")}</div>
   <div style="display:flex;gap:6px"><button class="btn s" onclick="saveCat(${i})">সেভ</button><button class="btn s d" onclick="delCat(${i})">মুছুন</button></div></div>`).join("") +
-  `<div class="card" style="margin-top:14px"><div class="bd"><b>নতুন ক্যাটাগরি</b><div class="g2"><input id="c_nbn" placeholder="বাংলা নাম"><input id="c_nen" placeholder="English name"></div><button class="btn" onclick="addCat()">ক্যাটাগরি যোগ করুন</button></div></div>`;
+  `<div class="card" style="margin-top:14px"><div class="bd"><b>নতুন ক্যাটাগরি</b><div class="g2"><input id="c_nbn" placeholder="বাংলা নাম"><input id="c_nen" placeholder="English name"></div>${slot("c_nimg", "")}<button class="btn" onclick="addCat()">ক্যাটাগরি যোগ করুন</button></div></div>`;
 }
 const cleanC = v => v.replace(/[|\n]/g, "").trim();
-async function writeCats(list){ const s2 = {...S.set, cats:list.map(c => c.bn + " | " + c.en).join("\n")}; S.set = s2; await API.saveSet(s2); S.cat = ""; render(); adm(); }
+async function writeCats(list, imgs){ const s2 = {...S.set, cats:list.map(c => c.bn + " | " + c.en).join("\n"), catImgs:imgs}; S.set = s2; try { await API.saveSet(s2); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); } S.cat = ""; render(); adm(); return true; }
 async function addCat(){
-  const bn = cleanC($("c_nbn").value), en = cleanC($("c_nen").value) || bn, list = cats();
+  const bn = cleanC($("c_nbn").value), en = cleanC($("c_nen").value) || bn, list = cats(), imgs = {...(S.set.catImgs || {})};
   if (!bn) return toast("ক্যাটাগরির নাম লিখুন");
   if (list.some(c => c.bn === bn)) return toast("এই নামে ক্যাটাগরি আছে");
-  list.push({bn, en}); await writeCats(list); toast("যোগ হয়েছে");
+  const im = $("c_nimg").value; if (im) imgs[bn] = im;
+  list.push({bn, en}); if (await writeCats(list, imgs)) toast("যোগ হয়েছে");
 }
 async function saveCat(i){
-  const list = cats(), old = list[i].bn, bn = cleanC($("c_bn" + i).value), en = cleanC($("c_en" + i).value) || bn;
+  const list = cats(), old = list[i].bn, bn = cleanC($("c_bn" + i).value), en = cleanC($("c_en" + i).value) || bn, imgs = {...(S.set.catImgs || {})};
   if (!bn) return toast("নাম খালি রাখা যাবে না");
   if (list.some((c, k) => k !== i && c.bn === bn)) return toast("এই নামে ক্যাটাগরি আছে");
-  list[i] = {bn, en};
-  if (old !== bn) for (const p of S.products.filter(x => x.cat === old)) await API.saveProd({...p, cat:bn});
-  await writeCats(list); toast("সেভ হয়েছে");
+  list[i] = {bn, en}; delete imgs[old]; const im = $("c_img" + i).value; if (im) imgs[bn] = im;
+  try { if (old !== bn) await Promise.all(S.products.filter(x => x.cat === old).map(p => API.saveProd({...p, cat:bn}))); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
+  if (await writeCats(list, imgs)) toast("সেভ হয়েছে");
 }
 async function delCat(i){
-  const list = cats(), old = list[i].bn, n = S.products.filter(x => x.cat === old).length;
+  const list = cats(), old = list[i].bn, n = S.products.filter(x => x.cat === old).length, imgs = {...(S.set.catImgs || {})};
   if (!confirm(n ? `এই ক্যাটাগরিতে ${n}টি পণ্য আছে। মুছলে পণ্যগুলো ক্যাটাগরি ছাড়া থাকবে। মুছবেন?` : "ক্যাটাগরিটি মুছে ফেলবেন?")) return;
-  for (const p of S.products.filter(x => x.cat === old)) await API.saveProd({...p, cat:""});
-  list.splice(i, 1); await writeCats(list);
+  try { await Promise.all(S.products.filter(x => x.cat === old).map(p => API.saveProd({...p, cat:""}))); } catch (e) { return toast("মোছা যায়নি: " + (e.code || e.message), 6000); }
+  delete imgs[old]; list.splice(i, 1); await writeCats(list, imgs);
 }
 function aSettings(){
   const s = S.set, f = (id, label, v, area) => `<label>${label}</label>${area ? `<textarea id="s_${id}" rows="3">${esc(v)}</textarea>` : `<input id="s_${id}" value="${esc(v)}">`}`;
-  return `<div class="g2"><div>${f("shop", "দোকানের নাম", s.shop)}${f("wa", "হোয়াটসঅ্যাপ নম্বর (কান্ট্রি কোডসহ, যেমন 8801XXXXXXXXX)", s.wa)}${f("delivery", "ডেলিভারি চার্জ (৳)", s.delivery)}${f("bkash", "বিকাশ নম্বর", s.bkash)}${f("nagad", "নগদ নম্বর", s.nagad)}${f("bank", "ব্যাংকের নাম ও অ্যাকাউন্ট নম্বর", s.bank)}</div>
-  <div>${f("welcome", "ওয়েলকাম নোট (বাংলা)", s.welcome, 1)}${f("welcomeEn", "Welcome note (English)", s.welcomeEn, 1)}${f("offer", "অফার লেখা (বাংলা, ফাঁকা রাখলে লুকাবে)", s.offer)}${f("offerEn", "Offer text (English)", s.offerEn)}</div></div>
+  return `<div class="g2"><div>${f("shop", "দোকানের নাম", s.shop)}${f("wa", "হোয়াটসঅ্যাপ নম্বর (কান্ট্রি কোডসহ, যেমন 8801XXXXXXXXX)", s.wa)}${f("bkash", "বিকাশ নম্বর", s.bkash)}${f("nagad", "নগদ নম্বর", s.nagad)}${f("bank", "ব্যাংকের নাম ও অ্যাকাউন্ট নম্বর", s.bank)}</div>
+  <div>${f("delIn", "ঢাকার ভেতরে ডেলিভারি চার্জ (৳)", s.delIn)}${f("delOut", "ঢাকার বাইরে ডেলিভারি চার্জ (৳)", s.delOut)}${f("dtime", "ডেলিভারি টাইম (বাংলা)", s.dtime)}${f("dtimeEn", "Delivery time (English)", s.dtimeEn)}</div></div>
   ${f("thanks", "অর্ডার সফল হলে বার্তা (বাংলা)", s.thanks)}${f("thanksEn", "Order success message (English)", s.thanksEn)}
   <h4 style="margin:14px 0 6px;color:var(--b2)">ফুটার / যোগাযোগ</h4>
   <div class="g2"><div>${f("cphone", "মোবাইল নম্বর", s.cphone)}${f("cemail", "ইমেইল", s.cemail)}${f("fb", "ফেসবুক পেজের লিংক", s.fb)}</div><div>${f("caddr", "শপের ঠিকানা", s.caddr)}${f("founder", "ফাউন্ডার এন্ড CEO (নাম)", s.founder)}</div></div>
+  ${f("fdesc", "ফুটারের বর্ণনা (বাংলা)", s.fdesc, 1)}${f("fdescEn", "Footer description (English)", s.fdescEn, 1)}
+  <div class="g2"><div>${f("ig", "ইনস্টাগ্রাম লিংক", s.ig)}</div><div>${f("tt", "টিকটক লিংক", s.tt)}</div></div>
   <h4 style="margin:14px 0 6px;color:var(--b2)">কভার ফটো (সর্বোচ্চ ৩টি, নিজে নিজে স্লাইড হবে)</h4>
-  ${[0, 1, 2].map(i => { const v = (s.covers || [])[i] || ""; return `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_s_cov${i}" src="${esc(v)}" alt="" style="width:90px;height:40px;object-fit:cover;border-radius:6px;${v ? "" : "display:none"}"><input type="file" accept="image/*" onchange="pickImg(this,'s_cov${i}',900,1)"><input type="hidden" id="s_cov${i}" value="${esc(v)}"></div><button class="btn s o" onclick="$('s_cov${i}').value='';$('pv_s_cov${i}').style.display='none'">সরান</button></div>`; }).join("")}
+  ${[0, 1, 2].map(i => { const v = (S.covers || [])[i] || ""; return `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_s_cov${i}" src="${esc(v)}" alt="" style="width:90px;height:40px;object-fit:cover;border-radius:6px;${v ? "" : "display:none"}"><input type="file" accept="image/*" onchange="pickImg(this,'s_cov${i}',1400,1,.85)"><input type="hidden" id="s_cov${i}" value="${esc(v)}"></div><button class="btn s o" onclick="$('s_cov${i}').value='';$('pv_s_cov${i}').style.display='none'">সরান</button></div>`; }).join("")}
   <label>লোগো পরিবর্তন</label><input type="file" accept="image/*" onchange="pickImg(this,'s_logo',200)"><input type="hidden" id="s_logo" value="${esc(s.logo)}">
   <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="logo" style="width:40px;height:40px;display:flex">${logoHTML().replace("<img", '<img style="width:40px;height:40px;object-fit:contain"').replace("<svg", '<svg width="40" height="40"')}</span><button class="btn s o" onclick="$('s_logo').value='';toast('সেভ চাপুন')">ডিফল্ট লোগো</button></div>
   <button class="btn" onclick="saveSet()">সেটিংস সেভ করুন</button>`;
 }
 async function saveSet(){
-  const s = {...S.set}; ["shop", "wa", "bkash", "nagad", "welcome", "welcomeEn", "offer", "offerEn", "thanks", "thanksEn", "logo", "bank", "cphone", "cemail", "caddr", "founder", "fb"].forEach(k => s[k] = $("s_" + k).value.trim());
-  s.delivery = Math.max(0, +$("s_delivery").value || 0);
-  s.covers = [0, 1, 2].map(i => $("s_cov" + i).value).filter(Boolean);
-  try { await API.saveSet(s); toast("সেভ হয়েছে"); } catch (e) { toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
+  const s = {...S.set}; ["shop", "wa", "bkash", "nagad", "thanks", "thanksEn", "logo", "bank", "cphone", "cemail", "caddr", "founder", "fb", "ig", "tt", "fdesc", "fdescEn", "dtime", "dtimeEn"].forEach(k => s[k] = $("s_" + k).value.trim());
+  s.delIn = Math.max(0, +$("s_delIn").value || 0); s.delOut = Math.max(0, +$("s_delOut").value || 0);
+  const cv = [0, 1, 2].map(i => $("s_cov" + i).value).filter(Boolean); delete s.covers;
+  const prev = S.covers || [], covChanged = JSON.stringify(cv) !== JSON.stringify(prev);
+  S.set = s; if (covChanged) { S.covers = cv; try { localStorage.setItem("fs_covers", JSON.stringify(cv)); } catch (e) {} }
+  render(); toast("সেভ হচ্ছে...", 30000);
+  try { await Promise.all([API.saveSet(s), covChanged ? API.saveCovers(cv, prev) : null]); toast("সেভ হয়েছে"); } catch (e) { toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
 }
 function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
-const BUILD = "2026-12-12-v7";
+const BUILD = "2026-12-14-v10";
 async function openCheck(){
   const box = $("checkbox"); $("mcheck").classList.add("on");
   const head = `<h3>সংযোগ পরীক্ষা</h3><p class="mu">সংস্করণ: ${BUILD}<br>ঠিকানা: ${esc(location.host || "file")}<br>মোড: <b style="color:var(--tx)">${API.demo ? "ডেমো (Firebase বসানো হয়নি)" : "অনলাইন (Firebase)" + (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId ? " • প্রজেক্ট: " + esc(FIREBASE_CONFIG.projectId) : "")}</b></p>`;
@@ -545,6 +713,7 @@ async function openCheck(){
     `<div style="margin-top:14px"><button class="btn o" onclick="$('mcheck').classList.remove('on')">${t("close")}</button></div>`;
 }
 async function testLogin(){ const r = $("tres"); r.textContent = "..."; try { await API.testLogin($("tpw").value); r.textContent = "✅ লগইন সফল! এই পাসওয়ার্ড ঠিক আছে"; } catch (e) { r.textContent = "❌ " + loginErr(e) + " (" + (e.code || "") + ")"; } }
+S.view = new URLSearchParams(location.search).get("p");
 API.init(); render();
 if (/[?&]check\b/.test(location.search)) openCheck();
 </script>
