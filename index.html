@@ -424,9 +424,10 @@ function renderPdp(){
     (imgs.length ? `<div class="pg" id="pg">${imgs.map(x => `<img src="${esc(x)}" alt="${esc(nm)}" decoding="async">`).join("")}</div>` : "") +
     (imgs.length > 1 ? `<div class="th">${imgs.map((x, i) => `<img src="${esc(x)}" alt="" class="${i ? "" : "on"}" onclick="pgGo(${i})">`).join("")}</div>` : "") +
     `<h2 style="margin-top:10px;font-size:21px">${esc(nm)}</h2><div class="pr" style="font-size:24px;margin:4px 0">${off ? `<s>${price(p.old)}</s>` : ""}${price(p.price)}${off ? ` <span class="st new">-${off}%</span>` : ""}</div>
-    <div class="mu">${out ? t("sold") : p.stock + " " + t("left")}</div>${p.colors && p.colors.length ? `<div class="mu" style="margin-top:10px">${t("clr")}</div><div class="clr">${p.colors.map((c, i) => `<button class="${S.colorSel[p.id] === c ? "on" : ""}" onclick="pickColor(${i})">${esc(c)}</button>`).join("")}</div>` : ""}${d ? `<div class="ds">${esc(d)}</div>` : ""}
+    ${p.colors && p.colors.length ? `<div class="mu" style="margin-top:10px">${t("clr")}</div><div class="clr">${p.colors.map((c, i) => `<button class="${S.colorSel[p.id] === c ? "on" : ""}" onclick="pickColor(${i})">${esc(c)}</button>`).join("")}</div>` : ""}
     <button class="btn" style="width:100%;margin-top:12px" ${out ? "disabled" : ""} onclick="addCart('${p.id}')">${out ? t("sold") : t("add")}</button>
-    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" style="flex:1" onclick="shareProd('${p.id}')">🔗 ${t("share")}</button><a class="btn o" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/?text=${wtx}">WhatsApp</a></div></div>`;
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" style="flex:1" onclick="shareProd('${p.id}')">🔗 ${t("share")}</button><a class="btn o" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/?text=${wtx}">WhatsApp</a></div>
+    <div class="mu" style="margin-top:12px">${out ? t("sold") : p.stock + " " + t("left")}</div>${d ? `<div class="ds">${esc(d)}</div>` : ""}</div>`;
   const pg = $("pg");
   if (pg && imgs.length > 1) pg.onscroll = () => { const i = Math.round(pg.scrollLeft / pg.clientWidth); document.querySelectorAll(".th img").forEach((x, k) => x.classList.toggle("on", k === i)); };
 }
@@ -702,7 +703,7 @@ async function saveSet(){
 function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
-const BUILD = "2026-12-14-v10";
+const BUILD = "2026-12-14-v11";
 async function openCheck(){
   const box = $("checkbox"); $("mcheck").classList.add("on");
   const head = `<h3>সংযোগ পরীক্ষা</h3><p class="mu">সংস্করণ: ${BUILD}<br>ঠিকানা: ${esc(location.host || "file")}<br>মোড: <b style="color:var(--tx)">${API.demo ? "ডেমো (Firebase বসানো হয়নি)" : "অনলাইন (Firebase)" + (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId ? " • প্রজেক্ট: " + esc(FIREBASE_CONFIG.projectId) : "")}</b></p>`;
