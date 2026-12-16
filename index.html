@@ -25,9 +25,8 @@ label{font-size:14px;color:var(--mu)}
 .btn.s{padding:7px 12px;font-size:14px}.btn.o{background:#fff;border:1px solid var(--b);color:var(--b)}.btn.d{background:var(--bad);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-.brand{display:flex;align-items:center;gap:8px;background:#021229;border-radius:14px;padding:5px 14px 5px 9px;cursor:pointer;margin-right:auto}
-.brand .logo{width:32px;height:32px;display:flex}.brand .logo img,.brand .logo svg{width:32px;height:32px;object-fit:contain}
-header h1{font-size:17px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.3px;color:#04a8fc;flex:none;line-height:1.1}
+header .logo{width:40px;height:40px;display:flex;cursor:pointer}header .logo img,header .logo svg{width:40px;height:40px;object-fit:contain}
+header h1{font-size:19px;font-weight:800;color:var(--logo);flex:1;cursor:pointer;line-height:1.1}
 .ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#fff;display:grid;place-items:center;font-size:18px;position:relative;text-decoration:none;color:var(--tx)}
 .ib svg{width:22px;height:22px}.ib.wa{background:var(--logo);border-color:var(--logo);color:#fff}.wi{width:22px;height:22px;color:var(--logo);display:inline-flex;flex:none}.wi svg{width:22px;height:22px}
 .ib i{position:absolute;top:-4px;right:-4px;background:var(--b);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:9px;padding:0 6px}
@@ -102,12 +101,48 @@ footer a{color:var(--b)}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.cts{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:520px){.g2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- glossy glass + glow ---- */
+body{background-color:#eef3fb;background-image:radial-gradient(900px 520px at 6% -6%,rgba(6,169,255,.24),transparent 60%),radial-gradient(800px 520px at 104% 0%,rgba(167,119,255,.20),transparent 55%),radial-gradient(900px 620px at 50% 112%,rgba(255,120,170,.16),transparent 60%);background-attachment:fixed}
+header{background:rgba(255,255,255,.62);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.75);box-shadow:0 4px 24px rgba(11,107,255,.12)}
+.ib{background:rgba(255,255,255,.85);box-shadow:0 3px 10px rgba(11,107,255,.14),inset 0 1px 0 #fff}
+.ib.wa{background:var(--logo);border-color:var(--logo);box-shadow:0 4px 16px rgba(4,168,252,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.sb{background:rgba(255,255,255,.82);box-shadow:0 4px 16px rgba(11,107,255,.12),inset 0 1px 0 #fff}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.78));border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(11,107,255,.13),0 2px 6px rgba(15,27,45,.05),inset 0 1px 0 #fff;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(11,107,255,.24),0 0 0 1px rgba(6,169,255,.25),inset 0 1px 0 #fff}
+.sec{background:rgba(255,255,255,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 36px rgba(11,107,255,.14),inset 0 1px 0 rgba(255,255,255,.95)}
+.pill{background:linear-gradient(135deg,#0b6bff,#06a9ff 55%,#7c4dff);box-shadow:0 6px 20px rgba(11,107,255,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn{background:linear-gradient(180deg,#46a2ff 0%,#0b6bff 100%);box-shadow:0 6px 16px rgba(11,107,255,.4),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 1px 1px rgba(0,40,120,.25)}
+.btn.o{background:rgba(255,255,255,.85);box-shadow:0 3px 10px rgba(11,107,255,.14),inset 0 1px 0 #fff;text-shadow:none}
+.btn.d{background:linear-gradient(180deg,#ff7a80,#e5484d);box-shadow:0 6px 16px rgba(229,72,77,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:hover:not(:disabled){filter:brightness(1.07);box-shadow:0 8px 24px rgba(11,107,255,.52),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.o:hover:not(:disabled){box-shadow:0 6px 18px rgba(11,107,255,.28),inset 0 1px 0 #fff}
+.chip.on,.tabs .on{background:linear-gradient(180deg,#46a2ff,#0b6bff);box-shadow:0 4px 14px rgba(11,107,255,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.ct{background:rgba(255,255,255,.8);box-shadow:0 4px 14px rgba(11,107,255,.09),inset 0 1px 0 #fff;transition:box-shadow .2s,transform .2s}
+.ct:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,107,255,.22)}
+.ct.on{box-shadow:0 0 0 2px rgba(11,107,255,.4),0 8px 20px rgba(11,107,255,.28)}
+.cov{box-shadow:0 10px 30px rgba(11,107,255,.2),0 0 0 1px rgba(255,255,255,.9)}
+.box,.pd{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 60px rgba(15,27,45,.22),inset 0 1px 0 #fff}
+.drawer{background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:8px 0 40px rgba(15,27,45,.2)}
+footer{background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.9);box-shadow:0 -8px 30px rgba(11,107,255,.08)}
+/* ---- hot sale: shiny special cards ---- */
+#hotsec{background:linear-gradient(160deg,rgba(255,246,232,.85),rgba(255,236,246,.75));border-color:#ffd9a8;box-shadow:0 12px 36px rgba(255,120,0,.24),0 0 0 1px rgba(255,170,60,.3),inset 0 1px 0 #fff}
+#hotsec .pill{background:linear-gradient(135deg,#ff7a00,#ff2d75);box-shadow:0 6px 22px rgba(255,90,40,.55),inset 0 1px 0 rgba(255,255,255,.55)}
+.hotwrap{position:relative}
+.hotrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 12px;scrollbar-width:none}.hotrow::-webkit-scrollbar{display:none}
+.hotrow .card{flex:0 0 44%;max-width:220px;scroll-snap-align:start}
+@media(min-width:700px){.hotrow .card{flex-basis:200px}}
+.hn{position:absolute;top:40%;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);color:#ff4d2d;font-size:24px;line-height:1;display:grid;place-items:center;z-index:3;box-shadow:0 4px 14px rgba(255,100,60,.5)}.hn.l{left:-8px}.hn.r{right:-8px}
+#hotsec .card{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ffb300,#ff4d8d,#7c4dff,#00c6ff) border-box;border:2px solid transparent;box-shadow:0 0 20px rgba(255,120,60,.38),0 8px 22px rgba(255,80,120,.22)}
+#hotsec .card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%);transform:translateX(-130%);animation:shine 3.4s ease-in-out infinite;pointer-events:none;z-index:4}
+@keyframes shine{55%,100%{transform:translateX(130%)}}
 </style>
 </head>
 <body>
 <header>
   <button class="ib" onclick="menu(1)" aria-label="Menu">☰</button>
-  <div class="brand" onclick="goHome()" role="link" aria-label="Home"><span class="logo" id="hlogo"></span><h1 id="hname">Fioshop BD</h1></div>
+  <span class="logo" id="hlogo" onclick="goHome()"></span>
+  <h1 id="hname" onclick="goHome()">Fioshop BD</h1>
   <a class="ib wa" id="wabtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
   <button class="ib" onclick="openCart()" aria-label="Cart">🛒<i id="cc">0</i></button>
 </header>
@@ -316,7 +351,7 @@ function renderCov(){
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) covT = setInterval(() => cv.scrollTo({left:cv.clientWidth * ((covI + 1) % c.length), behavior:"smooth"}), 4000);
 }
 function copyTxt(v){ try { navigator.clipboard.writeText(v); } catch (e) {} toast(t("copied")); }
-function dtHTML(){ const s = S.set, d = (lang === "en" && s.dtimeEn) ? s.dtimeEn : s.dtime; return d ? `<div class="fm" style="margin-top:16px">🚚 ${t("dtm")}: <b>${esc(d)}</b></div>` : ""; }
+function dtHTML(){ const s = S.set, d = (lang === "en" && s.dtimeEn) ? s.dtimeEn : s.dtime; return d ? `<div class="fm" style="margin-top:16px">${t("dtm")}: <b>${esc(d)}</b></div>` : ""; }
 function descHTML(){
   const s = S.set, d = (lang === "en" && s.fdescEn) ? s.fdescEn : s.fdesc;
   const norm = u => { u = (u || "").trim(); return u && !/^https?:\/\//i.test(u) ? "https://" + u : u; };
@@ -371,7 +406,7 @@ function render(){
   const cs = cats(), sel = cs.find(c => c.id === S.cat);
   renderCats(cs);
   const q = (S.q || "").toLowerCase(), ps = S.products.filter(p => q ? [p.name, p.nameEn, p.cat].join(" ").toLowerCase().includes(q) : (!p.hot && (!S.cat || p.cat === S.cat))).sort((a, b) => (!avail(a)) - (!avail(b)));
-  { const hot = S.products.filter(p => p.hot).sort((a, b) => (!avail(a)) - (!avail(b))), hs = $("hotsec"); if (hot.length) { hs.style.display = "block"; setH(hs, `<div class="pill">${esc(S.set.hotTitle || "Hot Sale")}</div><div class="grid">${hot.map(card).join("")}</div>`); } else hs.style.display = "none"; }
+  { const hot = S.products.filter(p => p.hot).sort((a, b) => (!avail(a)) - (!avail(b))), hs = $("hotsec"); if (hot.length) { hs.style.display = "block"; setH(hs, `<div class="pill">${esc(S.set.hotTitle || "Hot Sale")}</div><div class="hotwrap"><button class="hn l" onclick="hotGo(-1)" aria-label="Previous">‹</button><div class="hotrow" id="hotrow">${hot.map(card).join("")}</div><button class="hn r" onclick="hotGo(1)" aria-label="Next">›</button></div>`); } else hs.style.display = "none"; }
   $("ptitle").textContent = q ? t("spt") : sel ? sel[lang] : t("all"); $("topblk").style.display = q ? "none" : ""; $("qx").style.display = q ? "block" : "none"; $("q").placeholder = t("sph");
   setH($("catbar"), (sel && !q) ? `<div style="margin-bottom:10px"><button class="chip on" onclick="setCat('')">✕ ${esc(sel[lang])}</button></div>` : "");
   setH($("grid"), S.loading ? '<div class="card sk"></div>'.repeat(6) : ps.length ? ps.map(card).join("") : `<p class="mu">${q ? t("nres") : t("none")}</p>`);
@@ -454,6 +489,7 @@ async function shareProd(id){
 }
 function copyLink(id){ try { navigator.clipboard.writeText(prodUrl(id)); } catch (e) {} toast(t("lnk") + "\n" + prodUrl(id), 5000); }
 function newLinkToast(id){ copyLink(id); }
+function hotGo(d){ const r = $("hotrow"); if (r && r.scrollBy) r.scrollBy({left:d * r.clientWidth * .8, behavior:"smooth"}); }
 function doSearch(v){ S.q = v.trim(); render(); }
 function clearSearch(){ S.q = ""; $("q").value = ""; render(); }
 function setCat(c){ S.cat = c; S.q = ""; $("q").value = ""; if (S.view) { S.view = null; history.pushState({}, "", location.pathname); } render(); const e = $("ptitle"); if (c && e && e.scrollIntoView) e.scrollIntoView({behavior:"smooth", block:"start"}); }
@@ -630,9 +666,10 @@ function aProducts(){
 }
 function plist(){
   return S.products.filter(x => !!x.hot === (S.tab === "h")).map(p => `<div class="row"><div style="display:flex;gap:10px;align-items:center">${p.img ? `<img src="${esc(p.img)}" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover">` : ""}<div>${esc(p.nameEn || p.name)}<div class="mu">${price(p.price)} • স্টক ${p.stock}${p.out ? " • ⛔ স্টক আউট" : ""}</div></div></div>
-  <div style="display:flex;gap:6px"><button class="btn s o" onclick="copyLink('${p.id}')">🔗</button><button class="btn s o" onclick="toggleOut('${p.id}')">${p.out ? "স্টক চালু করুন" : "স্টক আউট"}</button><button class="btn s o" onclick="editProd('${p.id}')">এডিট</button><button class="btn s d" onclick="delProd('${p.id}')">মুছুন</button></div></div>`).join("") || `<p class="mu">কোনো পণ্য নেই।</p>`;
+  <div style="display:flex;gap:6px"><button class="btn s o" onclick="toggleHot('${p.id}')">${p.hot ? "↩ সাধারণে ফেরান" : "🔥 হট সেলে নিন"}</button><button class="btn s o" onclick="copyLink('${p.id}')">🔗</button><button class="btn s o" onclick="toggleOut('${p.id}')">${p.out ? "স্টক চালু করুন" : "স্টক আউট"}</button><button class="btn s o" onclick="editProd('${p.id}')">এডিট</button><button class="btn s d" onclick="delProd('${p.id}')">মুছুন</button></div></div>`).join("") || `<p class="mu">কোনো পণ্য নেই।</p>`;
 }
 function plistRefresh(){ if (S.admin && (S.tab === "p" || S.tab === "h") && $("plist")) $("plist").innerHTML = plist(); }
+async function toggleHot(id){ const p = S.products.find(x => x.id === id); if (!p) return; const to = !p.hot; try { await API.saveProd({...p, hot:to}); plistRefresh(); toast(to ? "হট সেলে নেওয়া হয়েছে" : "সাধারণ তালিকায় ফিরেছে"); } catch (e) { toast("হয়নি: " + (e.code || e.message), 6000); } }
 async function toggleOut(id){ const p = S.products.find(x => x.id === id); try { await API.saveProd({...p, out:!p.out}); plistRefresh(); } catch (e) { toast("সেভ হয়নি: " + (e.code || e.message), 6000); } }
 async function editProd(id){ S.edit = S.products.find(x => x.id === id); let more = []; try { more = await API.getMore(id, S.edit); } catch (e) { S.edit.full = false; } S.editSlots = (S.edit.full ? more : [S.edit.img, ...more]).filter(Boolean); S.editOrig = S.editSlots.slice(); adm(); scrollTo(0, 0); }
 async function delProd(id){ if (!confirm("পণ্যটি মুছে ফেলবেন?")) return; try { await API.delProd(id); plistRefresh(); } catch (e) { toast("মোছা যায়নি: " + (e.code || e.message), 6000); } }
@@ -726,7 +763,7 @@ async function saveSet(){
 function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
-const BUILD = "2026-12-16-v17";
+const BUILD = "2026-12-16-v18";
 async function openCheck(){
   const box = $("checkbox"); $("mcheck").classList.add("on");
   const head = `<h3>সংযোগ পরীক্ষা</h3><p class="mu">সংস্করণ: ${BUILD}<br>ঠিকানা: ${esc(location.host || "file")}<br>মোড: <b style="color:var(--tx)">${API.demo ? "ডেমো (Firebase বসানো হয়নি)" : "অনলাইন (Firebase)" + (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId ? " • প্রজেক্ট: " + esc(FIREBASE_CONFIG.projectId) : "")}</b></p>`;
