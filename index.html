@@ -74,12 +74,14 @@ footer a{color:var(--b)}
 .cv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cv::-webkit-scrollbar{display:none}
 .cv img{flex:0 0 100%;width:100%;aspect-ratio:16/7;object-fit:cover;scroll-snap-align:center}
 .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffffaa;transition:all .2s}.dots i.on{background:#fff;width:20px;border-radius:4px}
-.ft{max-width:700px;margin:0 auto}
-.fh{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin:24px 0 8px}.fh:first-child{margin-top:0}
-.fl{display:flex;align-items:center;gap:14px;padding:9px 0;color:var(--tx)!important;text-decoration:none;font-size:17px;word-break:break-word}
-.fl svg{width:20px;height:20px;flex:none;color:var(--b)}
-.fa{font-weight:600;color:var(--tx);font-size:17px;line-height:2}.fa i{font-style:normal;color:var(--mu);margin:0 10px}
-.fm{color:var(--mu);font-size:16px;margin-top:4px}.fm b{color:var(--tx);font-weight:600}.cp{cursor:pointer}
+.ft{max-width:1100px;margin:0 auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}.fd0{grid-column:1/-1}.fd0 .fd{margin-top:0}
+.fh{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
+.fl{display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tx)!important;text-decoration:none;font-size:15px;word-break:break-word}
+.fl svg{width:18px;height:18px;flex:none;color:var(--b);margin-top:3px}
+.fa{font-weight:600;color:var(--tx);font-size:15px;line-height:1.8}.fa i{font-style:normal;color:var(--mu);margin:0 6px}
+.fm{color:var(--mu);font-size:14px;margin-top:4px;word-break:break-word}.fm b{color:var(--tx);font-weight:600}.cp{cursor:pointer}
+@media(min-width:700px){.fgrid{grid-template-columns:1.5fr 1fr 1fr}.fd0{grid-column:auto}}
 .fhr{border:0;border-top:1px solid var(--ln);margin:24px 0 16px}
 .pd{background:#fff;border:1px solid var(--ln);border-radius:24px;padding:14px;max-width:720px;margin:0 auto;box-shadow:0 2px 12px rgba(15,27,45,.06)}
 .bk{color:var(--b);font-weight:600;padding:4px 0 10px;display:block}
@@ -109,7 +111,7 @@ footer a{color:var(--b)}
   <a class="ib wa" id="wabtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
   <button class="ib" onclick="openCart()" aria-label="Cart">🛒<i id="cc">0</i></button>
 </header>
-<div id="dbar" style="display:none;background:#ffb02e;color:#000;padding:8px 12px;text-align:center;font-weight:600;font-size:14px">⚠ ডেমো মোড: Firebase কনফিগ বসানো হয়নি, তাই পণ্য শুধু এই ফোনেই থাকবে। মালিক: সাইটের ঠিকানার শেষে /?check যোগ করে পরীক্ষা করুন।</div>
+<div id="dbar" style="display:none;background:#ffb02e;color:#000;padding:8px 12px;text-align:center;font-weight:600;font-size:14px">⚠ Demo mode: Firebase is not configured, so products stay on this device only. Owner: open /?check</div>
 <div class="ov" id="ov" onclick="menu(0)"></div>
 <aside class="drawer" id="drawer"></aside>
 <main class="wrap">
@@ -125,6 +127,7 @@ footer a{color:var(--b)}
   <div id="fname"></div>
 </footer>
 <div class="modal" id="mcart"><div class="box" id="cartbox"></div></div>
+<div class="modal" id="mclr" onclick="if(event.target===this)closeClr()"><div class="box" id="clrbox"></div></div>
 <div class="modal" id="mrev"><div class="box" id="revbox"></div></div>
 <div class="modal" id="mlogin"><div class="box" id="loginbox"></div></div>
 <div class="modal" id="madmin"><div class="box w" id="adminbox"></div></div>
@@ -144,20 +147,20 @@ const ADMIN_EMAIL = "admin@fioshop.bd"; // Firebase Authentication এ ঠিক
 const T = {
 bn:{menu:"মেনু",cats:"ক্যাটাগরি",all:"সব পণ্য",add:"কার্টে যোগ করুন",back:"ফিরে যান",ordn:"অর্ডার নাও",dtm:"ডেলিভারি টাইম",rev:"রিভিউ",revw:"আপনার রিভিউ লিখুন",rname:"আপনার নাম",rtext:"আপনার মতামত",rstar:"রেটিং",rsend:"জমা দিন",rthx:"ধন্যবাদ! অ্যাডমিন অনুমোদন দিলে রিভিউটি সবাই দেখতে পাবে।",rnone:"এখনো কোনো রিভিউ নেই",sph:"পণ্য খুঁজুন...",spt:"সার্চ ফলাফল",nres:"কোনো পণ্য পাওয়া যায়নি",opts:"অপশন বাছুন",pickc:"আগে কালার বাছাই করুন",clr:"কালার বাছাই করুন",share:"শেয়ার করুন",lnk:"পণ্যের লিংক কপি হয়েছে",vall:"সব দেখুন",vless:"কম দেখুন",dnote:"জেলা বাছাই করলে হিসাব হবে",nf:"পণ্যটি পাওয়া যায়নি",founder:"ফাউন্ডার এন্ড CEO",ftc:"যোগাযোগ",ftp:"আমরা যা গ্রহণ করি",rights:"সর্বস্বত্ব সংরক্ষিত",pmob:"মোবাইল",pbk:"বিকাশ",png:"নগদ",pbank:"ব্যাংক",copied:"কপি হয়েছে",fbp:"ফেসবুক পেজ",order:"অর্ডার করুন",sold:"স্টক শেষ",left:"স্টক আছে",cart:"আপনার কার্ট",empty:"কার্ট খালি আছে",sub:"পণ্যের দাম",del:"ডেলিভারি চার্জ",total:"মোট",name:"আপনার নাম",mob:"মোবাইল নম্বর",addr:"সম্পূর্ণ ঠিকানা (বাসা/রোড/এলাকা)",div:"বিভাগ",dist:"জেলা",thana:"থানা",sel:"নির্বাচন করুন",pay:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",onl:"অনলাইন পেমেন্ট",trx:"ট্রানজেকশন আইডি / যে নম্বর থেকে টাকা পাঠিয়েছেন",send:"অর্ডার কনফার্ম করুন",wa:"হোয়াটসঅ্যাপ",close:"বন্ধ করুন",fill:"সব তথ্য সঠিকভাবে পূরণ করুন",badmob:"সঠিক মোবাইল নম্বর দিন (১১ সংখ্যা)",nostock:"স্টক শেষ বা কম আছে",ok:"অর্ডার সম্পন্ন",sendwa:"হোয়াটসঅ্যাপে জানান",added:"কার্টে যোগ হয়েছে",pn:"নম্বরে টাকা পাঠান:",none:"কোনো পণ্য নেই",pcs:"টি"},
 en:{menu:"Menu",cats:"Categories",all:"All products",add:"Add to cart",back:"Back",ordn:"Order now",dtm:"Delivery time",rev:"Reviews",revw:"Write your review",rname:"Your name",rtext:"Your feedback",rstar:"Rating",rsend:"Submit",rthx:"Thank you! Your review will be visible after admin approval.",rnone:"No reviews yet",sph:"Search products...",spt:"Search results",nres:"No products found",opts:"Choose option",pickc:"Please select a colour first",clr:"Select colour",share:"Share",lnk:"Product link copied",vall:"View all",vless:"View less",dnote:"Shown after you select district",nf:"Product not found",founder:"Founder & CEO",ftc:"Contact us",ftp:"We accept",rights:"All rights reserved",pmob:"Mobile",pbk:"bKash",png:"Nagad",pbank:"Bank",copied:"Copied",fbp:"Facebook Page",order:"Order now",sold:"Out of stock",left:"in stock",cart:"Your cart",empty:"Your cart is empty",sub:"Subtotal",del:"Delivery charge",total:"Total",name:"Your name",mob:"Mobile number",addr:"Full address (house/road/area)",div:"Division",dist:"District",thana:"Thana",sel:"Select",pay:"Payment method",cod:"Cash on delivery",onl:"Online payment",trx:"Transaction ID / sender number",send:"Confirm order",wa:"WhatsApp",close:"Close",fill:"Please fill in all fields correctly",badmob:"Enter a valid 11-digit mobile number",nostock:"Out of stock or not enough stock",ok:"Order placed",sendwa:"Notify on WhatsApp",added:"Added to cart",pn:"Send money to:",none:"No products yet",pcs:"pcs"}};
-let lang = localStorage.getItem("fs_lang") || "bn";
+let lang = "en"; // সাইটের ভাষা শুধু ইংলিশ
 const t = k => T[lang][k] || k;
 const L = (o, k) => (lang === "en" && o[k + "En"]) ? o[k + "En"] : o[k];
 
 /* ============ ৩. বিভাগ-জেলা ============ */
 const GEO = {
-"ঢাকা":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মানিকগঞ্জ","মুন্সীগঞ্জ","কিশোরগঞ্জ","টাঙ্গাইল","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"],
-"চট্টগ্রাম":["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","ব্রাহ্মণবাড়িয়া","রাঙ্গামাটি","নোয়াখালী","চাঁদপুর","লক্ষ্মীপুর","খাগড়াছড়ি","বান্দরবান"],
-"রাজশাহী":["রাজশাহী","বগুড়া","জয়পুরহাট","নওগাঁ","নাটোর","চাঁপাইনবাবগঞ্জ","পাবনা","সিরাজগঞ্জ"],
-"খুলনা":["খুলনা","বাগেরহাট","চুয়াডাঙ্গা","যশোর","ঝিনাইদহ","কুষ্টিয়া","মাগুরা","মেহেরপুর","নড়াইল","সাতক্ষীরা"],
-"বরিশাল":["বরিশাল","বরগুনা","ভোলা","ঝালকাঠি","পটুয়াখালী","পিরোজপুর"],
-"সিলেট":["সিলেট","হবিগঞ্জ","মৌলভীবাজার","সুনামগঞ্জ"],
-"রংপুর":["রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"],
-"ময়মনসিংহ":["ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"]};
+"Dhaka":["Dhaka","Gazipur","Narayanganj","Narsingdi","Manikganj","Munshiganj","Kishoreganj","Tangail","Faridpur","Gopalganj","Madaripur","Rajbari","Shariatpur"],
+"Chattogram":["Chattogram","Cox's Bazar","Cumilla","Feni","Brahmanbaria","Rangamati","Noakhali","Chandpur","Lakshmipur","Khagrachhari","Bandarban"],
+"Rajshahi":["Rajshahi","Bogura","Joypurhat","Naogaon","Natore","Chapainawabganj","Pabna","Sirajganj"],
+"Khulna":["Khulna","Bagerhat","Chuadanga","Jashore","Jhenaidah","Kushtia","Magura","Meherpur","Narail","Satkhira"],
+"Barishal":["Barishal","Barguna","Bhola","Jhalokathi","Patuakhali","Pirojpur"],
+"Sylhet":["Sylhet","Habiganj","Moulvibazar","Sunamganj"],
+"Rangpur":["Rangpur","Dinajpur","Kurigram","Gaibandha","Lalmonirhat","Nilphamari","Panchagarh","Thakurgaon"],
+"Mymensingh":["Mymensingh","Jamalpur","Netrokona","Sherpur"]};
 
 /* ============ ৪. ডিফল্ট সেটিংস ============ */
 const DEF = {shop:"Fioshop BD",logo:"",
@@ -210,11 +213,15 @@ if (FIREBASE_CONFIG) {
     async logout(){ await fbReady(); return auth.signOut(); },
     async changePw(pw){ await fbReady(); return auth.currentUser.updatePassword(fbPw(pw)); },
     async saveSet(s){ await fbReady(); return db.doc("settings/main").set(s); },
-    async saveProd(p, more){
-      await fbReady(); const {id, ...r} = p, ref = id ? db.collection("products").doc(id) : db.collection("products").doc(), pid = ref.id; let warn = null;
-      const pim = more !== undefined ? (more.length ? db.collection("pimgs").doc(pid).set({imgs:more}) : db.collection("pimgs").doc(pid).delete()).catch(e => { warn = e.code || "error"; }) : null;
-      await Promise.all([ref.set(r), pim]);
-      return warn ? {warn, id:pid} : {id:pid};
+    async saveProd(p, more, prev){
+      await fbReady(); const {id, ...r} = p, ref = id ? db.collection("products").doc(id) : db.collection("products").doc(), pid = ref.id; let warn = null; const jobs = [ref.set(r)];
+      if (more !== undefined) {
+        prev = prev || []; const col = db.collection("pimgs");
+        more.forEach((src, i) => { if (src !== prev[i]) jobs.push(col.doc(pid + "_" + i).set({src}).catch(e => { warn = e.code || "error"; })); });
+        for (let i = more.length; i < Math.max(prev.length, 5); i++) if (prev[i]) jobs.push(col.doc(pid + "_" + i).delete().catch(() => {}));
+        jobs.push(col.doc(pid).delete().catch(() => {}));
+      }
+      await Promise.all(jobs); return warn ? {warn, id:pid} : {id:pid};
     },
     async diag(){
       const out = [];
@@ -224,7 +231,7 @@ if (FIREBASE_CONFIG) {
       return out;
     },
     async testLogin(pw){ await fbReady(); await auth.signInWithEmailAndPassword(ADMIN_EMAIL, fbPw(pw)); await auth.signOut(); },
-    async delProd(id){ await fbReady(); await db.collection("pimgs").doc(id).delete().catch(() => {}); return db.collection("products").doc(id).delete(); },
+    async delProd(id){ await fbReady(); await Promise.all([id, ...[0, 1, 2, 3, 4].map(i => id + "_" + i)].map(k => db.collection("pimgs").doc(k).delete().catch(() => {}))); return db.collection("products").doc(id).delete(); },
     async getReviews(){ await fbReady(); const q = await db.collection("reviews").where("ok", "==", true).limit(100).get(); return q.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => b.at - a.at); },
     async getAllReviews(){ await fbReady(); const q = await db.collection("reviews").limit(300).get(); return q.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => b.at - a.at); },
     async addReview(r){ await fbReady(); return db.collection("reviews").add({name:r.name, text:r.text, rating:r.rating, at:Date.now(), ok:false}); },
@@ -232,7 +239,11 @@ if (FIREBASE_CONFIG) {
     async delReview(id){ await fbReady(); return db.collection("reviews").doc(id).delete(); },
     async getCovers(){ await fbReady(); const r = await Promise.all([0, 1, 2].map(i => db.collection("pimgs").doc("cover" + i).get())); return r.filter(d => d.exists && d.data().src).map(d => d.data().src); },
     async saveCovers(a, prev){ await fbReady(); prev = prev || []; const jobs = []; for (let i = 0; i < 3; i++) { const ref = db.collection("pimgs").doc("cover" + i); if (a[i]) { if (a[i] !== prev[i]) jobs.push(ref.set({src:a[i]})); } else if (prev[i]) jobs.push(ref.delete().catch(() => {})); } await Promise.all(jobs); },
-    async getMore(id){ await fbReady(); const d = await db.collection("pimgs").doc(id).get(); return d.exists ? (d.data().imgs || []) : []; },
+    async getMore(id, p){
+      await fbReady(); const col = db.collection("pimgs");
+      if (p && p.full === 2) { const r = await Promise.all(Array.from({length:p.ni || 0}, (_, i) => col.doc(id + "_" + i).get())); return r.filter(d => d.exists && d.data().src).map(d => d.data().src); }
+      const d = await col.doc(id).get(); return d.exists ? (d.data().imgs || []) : [];
+    },
     async placeOrder(o){
       await fbReady();
       const ref = db.collection("orders").doc();
@@ -322,35 +333,32 @@ function descHTML(){
   const ic = {
     fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>',
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>',
     tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'};
-  const links = [["fb", norm(s.fb), "Facebook"], ["ig", norm(s.ig), "Instagram"], ["tt", norm(s.tt), "TikTok"]].filter(x => x[1]);
+  const wad = String(s.wa || "").replace(/\D/g, ""), links = [["fb", norm(s.fb), "Facebook"], ["ig", norm(s.ig), "Instagram"], ["tt", norm(s.tt), "TikTok"]].filter(x => x[1]);
   return (d ? `<div class="fd">${esc(d)}</div>` : "") + (links.length ? `<div class="soc">${links.map(([k, u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}">${ic[k]}</a>`).join("")}</div>` : "");
 }
 function footHTML(){
   const s = S.set, v = k => (s[k] || "").trim(), fb = v("fb"), fbu = fb && !/^https?:\/\//i.test(fb) ? "https://" + fb : fb;
   const I = {
     ph:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>',
-    wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.04 2 11c0 2.76 1.4 5.22 3.6 6.86V22l3.9-2.1c.8.2 1.6.3 2.5.3 5.52 0 10-4.04 10-9s-4.48-9-10-9z"/></svg>',
     ms:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.04 2 11c0 2.76 1.4 5.22 3.6 6.86V22l3.9-2.1c.8.2 1.6.3 2.5.3 5.52 0 10-4.04 10-9s-4.48-9-10-9z"/><path d="M6.5 13.6l4-4.2 2.5 2.4 4.5-3.9-4 4.2-2.5-2.4z" fill="#fff"/></svg>',
     ml:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
     pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>',
-    us:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>',
-    fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>'};
+    us:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>'};
   const L = (ic, html, href) => `<${href ? "a" : "div"} class="fl" ${href ? `href="${esc(href)}" ${/^https?:/.test(href) ? 'target="_blank" rel="noopener"' : ""}` : ""}>${I[ic]}<span>${html}</span></${href ? "a" : "div"}>`;
-  const ph = v("cphone"), wa = v("wa"), wad = wa.replace(/\D/g, ""), m = fbu.match(/facebook\.com\/(?:pg\/)?([^\/?#]+)/i);
+  const ph = v("cphone"), m = fbu.match(/facebook\.com\/(?:pg\/)?([^\/?#]+)/i);
   const c1 = (ph ? L("ph", esc(ph), "tel:" + ph.replace(/[^\d+]/g, "")) : "") +
-    (wa ? L("wa", "WhatsApp: " + esc(wa), wad ? "https://wa.me/" + wad : "") : "") +
     (fbu ? L("ms", "Messenger", m && m[1] !== "profile.php" ? "https://m.me/" + m[1] : fbu) : "") +
     (v("cemail") ? L("ml", esc(v("cemail")), "mailto:" + v("cemail")) : "") +
-    (fbu ? L("fb", t("fbp"), fbu) : "") +
     (v("caddr") ? L("pin", esc(v("caddr"))) : "") +
     (v("founder") ? L("us", `${t("founder")}: <b>${esc(v("founder"))}</b>`) : "");
   const bk = v("bkash"), ng = v("nagad"), cp = n => `<b class="cp" data-c="${esc(n)}" onclick="copyTxt(this.dataset.c)">${esc(n)}</b>`;
   const nums = bk && ng && bk === ng ? `<div class="fm">bKash / Nagad: ${cp(bk)}</div>` : (bk ? `<div class="fm">bKash: ${cp(bk)}</div>` : "") + (ng ? `<div class="fm">Nagad: ${cp(ng)}</div>` : "");
   const bank = v("bank") ? `<div class="fm">${t("pbank")}: <b>${esc(v("bank"))}</b></div>` : "";
-  return `<div class="ft"><div class="fh">${t("ftc")}</div>${c1}<div class="fh">${t("ftp")}</div>
-    <div class="fa">${t("cod")}<i>·</i>bKash<i>·</i>Nagad</div>${nums}${bank}<hr class="fhr">
-    <div class="fm">© ${new Date().getFullYear()} <b>${esc(s.shop)}</b>. ${t("rights")}.</div>${/^https?:$/.test(location.protocol) ? `<div class="fm">${esc(location.hostname)}</div>` : ""}${descHTML()}${dtHTML()}</div>`;
+  return `<div class="ft"><div class="fgrid"><div class="fcol fd0">${descHTML()}</div><div class="fcol"><div class="fh">${t("ftc")}</div>${c1}</div>
+    <div class="fcol"><div class="fh">${t("ftp")}</div><div class="fa">${t("cod")}<i>·</i>bKash<i>·</i>Nagad</div>${nums}${bank}</div></div>${dtHTML()}<hr class="fhr">
+    <div class="fm">© ${new Date().getFullYear()} <b>${esc(s.shop)}</b>. ${t("rights")}.</div>${/^https?:$/.test(location.protocol) ? `<div class="fm">${esc(location.hostname)}</div>` : ""}</div>`;
 }
 const setH = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
 function prune(){
@@ -380,33 +388,33 @@ function render(){
   setH($("drawer"), `<h3>${t("menu")}</h3><h4>${t("cats")}</h4><button class="ci" onclick="setCat('');menu(0)">${t("all")}</button>` +
     cs.map((c, i) => `<button class="ci" onclick="setCatI(${i});menu(0)">${esc(c[lang])}</button>`).join("") +
     `<h4>${t("wa")}</h4><a href="https://wa.me/${esc(wad)}" target="_blank" rel="noopener">${esc(S.set.wa)}</a>` +
-    `<button class="ci" onclick="menu(0);openReviews()">⭐ ${t("rev")}</button><h4>Language</h4><button class="ci" onclick="toggleLang();menu(0)">${lang === "bn" ? "English" : "বাংলা"}</button>` +
+    `<button class="ci" onclick="menu(0);openReviews()">⭐ ${t("rev")}</button>` +
     `<button class="ci" style="margin-top:22px;color:var(--mu)" onclick="menu(0);adminLogin()">Admin</button>`);
   renderView();
   if ($("mcart").classList.contains("on") && !S.thanks) cartView(true);
 }
 function card(p){
-  const off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, out = !avail(p), href = "?p=" + p.id, nm = esc(L(p, "name")), hc = !!(p.colors && p.colors.length);
+  const off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0, out = !avail(p), href = "?p=" + p.id, nm = esc(L(p, "name"));
   return `<div class="card${out ? " so" : ""}">${off ? `<span class="tag">-${off}%</span>` : ""}${out ? `<span class="tag so2">${t("sold")}</span>` : ""}
   <a class="im" href="${href}" onclick="return go(event,'${p.id}')">${p.img ? `<img src="${esc(p.img)}" alt="${nm}" loading="lazy" decoding="async">` : "No image"}</a>
   <div class="bd"><a class="nm" href="${href}" onclick="return go(event,'${p.id}')">${nm}</a><div class="pr">${off ? `<s>${price(p.old)}</s>` : ""}${price(p.price)}</div>
-  <button class="btn" ${out ? "disabled" : ""} onclick="${hc ? `openProd('${p.id}')` : `addCart('${p.id}')`}">${out ? t("sold") : hc ? t("opts") : t("add")}</button></div></div>`;
+  <button class="btn" ${out ? "disabled" : ""} onclick="addCart('${p.id}')">${out ? t("sold") : t("add")}</button></div></div>`;
 }
 /* ---- পণ্যের আলাদা পেজ ---- */
-let PM = {}, pdpSig = "";
+let PM = {}, pdpSig = "", pdT = null, HOLD = 0;
 const prodUrl = id => location.origin + location.pathname + "?p=" + id;
 function go(e, id){ if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) return true; openProd(id); return false; }
 function openProd(id){ history.pushState({p:id}, "", "?p=" + id); S.view = id; pdpSig = ""; render(); scrollTo(0, 0); }
 function goHome(){ if (S.view) { S.view = null; history.pushState({}, "", location.pathname); } render(); scrollTo(0, 0); }
 window.addEventListener("popstate", () => { S.view = new URLSearchParams(location.search).get("p"); pdpSig = ""; render(); });
-function loadMore(id){ if (PM[id] !== undefined) return; PM[id] = null; API.getMore(id).then(m => { PM[id] = m || []; if (S.view === id) { pdpSig = ""; renderPdp(); } }).catch(() => { PM[id] = []; }); }
+function loadMore(id){ if (PM[id] !== undefined) return; PM[id] = null; API.getMore(id, S.products.find(x => x.id === id)).then(m => { PM[id] = m || []; if (S.view === id) { pdpSig = ""; renderPdp(); } }).catch(() => { PM[id] = []; }); }
 function renderView(){
   const home = $("home"), pdp = $("pdp");
-  if (!S.view) { home.style.display = ""; pdp.style.display = "none"; pdpSig = ""; document.title = S.set.shop; return; }
+  if (!S.view) { clearInterval(pdT); home.style.display = ""; pdp.style.display = "none"; pdpSig = ""; document.title = S.set.shop; return; }
   home.style.display = "none"; pdp.style.display = "block"; renderPdp();
   if (S.products.some(x => x.id === S.view)) loadMore(S.view);
 }
-function pgGo(i){ const pg = $("pg"); pg.scrollTo({left:pg.clientWidth * i, behavior:"smooth"}); }
+function pgGo(i){ HOLD = Date.now() + 8000; const pg = $("pg"); pg.scrollTo({left:pg.clientWidth * i, behavior:"smooth"}); }
 function renderPdp(){
   const p = S.products.find(x => x.id === S.view), box = $("pdp");
   if (!p) {
@@ -428,8 +436,23 @@ function renderPdp(){
     ${out ? `<button class="btn" style="width:100%;margin-top:12px" disabled>${t("sold")}</button>` : `<div style="display:flex;gap:8px;margin-top:12px"><button class="btn o" style="flex:1" onclick="addCart('${p.id}')">🛒 ${t("add")}</button><button class="btn" style="flex:1" onclick="buyNow('${p.id}')">${t("ordn")}</button></div>`}
     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" style="flex:1" onclick="shareProd('${p.id}')">🔗 ${t("share")}</button><a class="btn o" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/?text=${wtx}">WhatsApp</a></div>
     <div class="mu" style="margin-top:12px">${out ? t("sold") : p.stock + " " + t("left")}</div>${d ? `<div class="ds">${esc(d)}</div>` : ""}</div>`;
-  const pg = $("pg");
+  const pg = $("pg"); clearInterval(pdT);
+  if (pg && imgs.length > 1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    ["touchstart", "mousedown", "wheel"].forEach(ev => pg.addEventListener(ev, () => { HOLD = Date.now() + 8000; }, {passive:true}));
+    pdT = setInterval(() => { const g = $("pg"); if (!g) return clearInterval(pdT); if (Date.now() < HOLD) return; const i = (Math.round(g.scrollLeft / g.clientWidth) + 1) % imgs.length; g.scrollTo({left:g.clientWidth * i, behavior:"smooth"}); }, 4000);
+  }
   if (pg && imgs.length > 1) pg.onscroll = () => { const i = Math.round(pg.scrollLeft / pg.clientWidth); document.querySelectorAll(".th img").forEach((x, k) => x.classList.toggle("on", k === i)); };
+}
+function askColor(id, mode){
+  const p = S.products.find(x => x.id === id); if (!p) return; S.pend = {id, mode};
+  $("clrbox").innerHTML = `<h3 style="margin-bottom:4px">${esc(L(p, "name"))}</h3><div class="mu">${t("clr")}</div><div class="clr" style="margin:10px 0 16px">${p.colors.map((c, i) => `<button onclick="chooseColor(${i})">${esc(c)}</button>`).join("")}</div><button class="btn o" onclick="closeClr()">${t("close")}</button>`;
+  $("mclr").classList.add("on");
+}
+function closeClr(){ $("mclr").classList.remove("on"); S.pend = null; }
+function chooseColor(i){
+  const pd = S.pend; if (!pd) return; const p = S.products.find(x => x.id === pd.id); if (!p) return closeClr();
+  S.colorSel[p.id] = p.colors[i]; document.querySelectorAll("#pdp .clr button").forEach((b, k) => b.classList.toggle("on", k === i));
+  closeClr(); pd.mode === "now" ? buyNow(pd.id) : addCart(pd.id);
 }
 function pickColor(i){ const p = S.products.find(x => x.id === S.view); if (!p) return; S.colorSel[p.id] = p.colors[i]; document.querySelectorAll(".clr button").forEach((b, k) => b.classList.toggle("on", k === i)); }
 async function shareProd(id){
@@ -453,7 +476,7 @@ function openReviews(){
   setStar(RV.rating = 5);
   API.getReviews().then(list => {
     const avg = list.length ? (list.reduce((a, r) => a + r.rating, 0) / list.length).toFixed(1) : "";
-    $("rv_list").innerHTML = (avg ? `<p class="mu" style="margin:6px 0"><b style="color:#f5a623">★ ${avg}</b> / 5 • ${list.length}</p>` : "") + (list.length ? list.map(r => `<div class="row" style="align-items:flex-start"><div><b>${esc(r.name)}</b> <span style="color:#f5a623">${stars(r.rating)}</span><div style="white-space:pre-wrap">${esc(r.text)}</div><div class="mu">${new Date(r.at).toLocaleDateString("bn-BD")}</div></div></div>`).join("") : `<p class="mu" style="margin:10px 0">${t("rnone")}</p>`);
+    $("rv_list").innerHTML = (avg ? `<p class="mu" style="margin:6px 0"><b style="color:#f5a623">★ ${avg}</b> / 5 • ${list.length}</p>` : "") + (list.length ? list.map(r => `<div class="row" style="align-items:flex-start"><div><b>${esc(r.name)}</b> <span style="color:#f5a623">${stars(r.rating)}</span><div style="white-space:pre-wrap">${esc(r.text)}</div><div class="mu">${new Date(r.at).toLocaleDateString("en-GB")}</div></div></div>`).join("") : `<p class="mu" style="margin:10px 0">${t("rnone")}</p>`);
   }).catch(() => { $("rv_list").innerHTML = `<p class="mu" style="margin:10px 0">${t("rnone")}</p>`; });
 }
 function setStar(n){ RV.rating = n; $("rv_st").innerHTML = [1, 2, 3, 4, 5].map(i => `<button onclick="setStar(${i})" aria-label="${i}">${i <= n ? "★" : "☆"}</button>`).join(""); }
@@ -462,15 +485,14 @@ async function sendReview(){
   if (name.length < 2 || text.length < 3) return toast(t("fill"));
   if (Date.now() - (+localStorage.getItem("fs_rvt") || 0) < 30000) return toast("...");
   try { await API.addReview({name, text, rating:RV.rating}); localStorage.setItem("fs_rvt", Date.now()); $("rv_text").value = ""; toast(t("rthx"), 6000); }
-  catch (e) { toast(/permission/.test(e.code || "") ? "রিভিউ পাঠানো যায়নি: Firestore Rules-এ reviews নিয়ম যোগ করুন" : "পাঠানো যায়নি, আবার চেষ্টা করুন", 6000); }
+  catch (e) { toast(/permission/.test(e.code || "") ? "Could not send the review. Please try again later." : "Could not send. Please try again.", 6000); }
 }
 function setCat(c){ S.cat = c; S.q = ""; $("q").value = ""; if (S.view) { S.view = null; history.pushState({}, "", location.pathname); } render(); const e = $("ptitle"); if (c && e && e.scrollIntoView) e.scrollIntoView({behavior:"smooth", block:"start"}); }
 function setCatI(i){ const c = cats()[i]; if (c) setCat(S.cat === c.id ? "" : c.id); }
 function menu(o){ $("drawer").classList.toggle("on", !!o); $("ov").classList.toggle("on", !!o); }
-function toggleLang(){ lang = lang === "bn" ? "en" : "bn"; localStorage.setItem("fs_lang", lang); render(); }
 function addCart(id){
   const p = S.products.find(x => x.id === id); if (!p || !avail(p)) return toast(t("nostock"));
-  let col = ""; if (p.colors && p.colors.length) { col = S.colorSel[id] || ""; if (!col) return toast(t("pickc")); }
+  let col = ""; if (p.colors && p.colors.length) { col = S.colorSel[id] || (p.colors.length === 1 ? p.colors[0] : ""); if (!col) return askColor(id, "cart"); }
   if (inCart(id) >= p.stock) return toast(t("nostock"));
   const k = ckey(id, col); S.cart[k] = (S.cart[k] || 0) + 1; render(); toast(t("added"));
 }
@@ -485,10 +507,10 @@ function qtyI(i, d){ const x = lines()[i]; if (x) qty(x.k, d); }
 const cur = () => S.now || S.cart;
 const ckey = (id, c) => c ? id + "|" + c : id, splitKey = k => { const i = k.indexOf("|"); return i < 0 ? [k, ""] : [k.slice(0, i), k.slice(i + 1)]; };
 const inCart = id => Object.keys(cur()).filter(k => splitKey(k)[0] === id).reduce((a, k) => a + cur()[k], 0);
-const delFor = d => !d ? null : (d === "ঢাকা" ? (Number(S.set.delIn) || 0) : (Number(S.set.delOut) || 0));
+const delFor = d => !d ? null : ((d === "Dhaka" || d === "ঢাকা") ? (Number(S.set.delIn) || 0) : (Number(S.set.delOut) || 0));
 function buyNow(id){
   const p = S.products.find(x => x.id === id); if (!p || !avail(p)) return toast(t("nostock"));
-  let col = ""; if (p.colors && p.colors.length) { col = S.colorSel[id] || ""; if (!col) return toast(t("pickc")); }
+  let col = ""; if (p.colors && p.colors.length) { col = S.colorSel[id] || (p.colors.length === 1 ? p.colors[0] : ""); if (!col) return askColor(id, "now"); }
   S.now = {[ckey(id, col)]:1}; S.thanks = null; $("mcart").classList.add("on"); cartView();
 }
 const lines = () => Object.keys(cur()).map(k => { const [id, c] = splitKey(k); return {k, c, p:S.products.find(x => x.id === id), q:cur()[k]}; }).filter(x => x.p);
@@ -579,14 +601,27 @@ function adm0(){
   <p class="mu">মোট পণ্য: ${S.products.length} • মোট স্টক: ${totalStock} • অর্ডার: ${S.orders.length}</p>
   <div class="tabs">${tabs.map(([k, n]) => `<button class="${S.tab === k ? "on" : ""}" onclick="tab('${k}')">${n}</button>`).join("")}</div><div id="atab">${S.tab === "o" ? aOrders() : S.tab === "p" ? aProducts() : S.tab === "r" ? '<div id="rlist"><p class="mu">...</p></div>' : S.tab === "c" ? aCats() : S.tab === "s" ? aSettings() : aPass()}</div>`;
 }
+function orderText(o){
+  return [`Order #${o.no}`, `Name: ${o.name}`, `Mobile: ${o.mobile}`, `Address: ${o.addr}, ${o.thana}, ${o.dist}, ${o.div}`, "Items:",
+    ...o.items.map(i => `- ${i.name}${i.color ? " (" + i.color + ")" : ""} x${i.qty} = ${i.price * i.qty} Tk`),
+    `Subtotal: ${o.sub} Tk`, `Delivery: ${o.del} Tk`, `Total: ${o.total} Tk`,
+    `Payment: ${o.pay === "online" ? "Online" + (o.trx ? " (Trx: " + o.trx + ")" : "") : "Cash on delivery"}`, `Date: ${new Date(o.at).toLocaleString("en-GB")}`].join("\n");
+}
+async function copyText(txt, msg){
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e2) {} ta.remove(); }
+  toast(msg || "কপি হয়েছে");
+}
+function copyOrder(id){ const o = S.orders.find(x => x.id === id); if (o) copyText(orderText(o), "অর্ডারের পুরো তথ্য কপি হয়েছে"); }
+function copyAllOrders(){ copyText(S.orders.map(orderText).join("\n\n----------\n\n"), S.orders.length + "টি অর্ডার কপি হয়েছে"); }
 function aOrders(){
   if (!S.orders.length) return `<p class="mu">এখনো কোনো অর্ডার আসেনি।</p>`;
-  return S.orders.map(o => `<div class="card" style="margin-bottom:10px"><div class="bd"><div class="row" style="border:0"><b>#${esc(o.no)} • ${esc(o.name)}</b><span class="st ${o.status}">${stL[o.status] || o.status}</span></div>
+  return `<div style="margin-bottom:10px"><button class="btn s o" onclick="copyAllOrders()">📋 সব অর্ডার কপি করুন</button></div>` + S.orders.map(o => `<div class="card" style="margin-bottom:10px"><div class="bd"><div class="row" style="border:0"><b>#${esc(o.no)} • ${esc(o.name)}</b><span class="st ${o.status}">${stL[o.status] || o.status}</span></div>
   <div>📞 ${esc(o.mobile)}</div><div class="mu">${esc(o.addr)}, ${esc(o.thana)}, ${esc(o.dist)}, ${esc(o.div)}</div>
   <div>${o.items.map(i => esc(i.name) + (i.color ? " (" + esc(i.color) + ")" : "") + " ×" + i.qty).join(", ")}</div>
   <div>মোট: <b>${price(o.total)}</b> (ডেলিভারি ${price(o.del)}) • ${o.pay === "online" ? "অনলাইন, Trx: " + esc(o.trx) : "ক্যাশ অন ডেলিভারি"}</div>
   <div class="mu">${new Date(o.at).toLocaleString("bn-BD")}</div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${["new", "confirmed", "delivered", "cancelled"].map(s => `<button class="btn s ${o.status === s ? "" : "o"}" ${o.status === "cancelled" ? "disabled" : ""} onclick="setSt('${o.id}','${s}')">${stL[s]}</button>`).join("")}<button class="btn s d" onclick="delOrd('${o.id}')">মুছুন</button></div></div></div>`).join("");
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn s" onclick="copyOrder('${o.id}')">📋 কপি</button>${["new", "confirmed", "delivered", "cancelled"].map(s => `<button class="btn s ${o.status === s ? "" : "o"}" ${o.status === "cancelled" ? "disabled" : ""} onclick="setSt('${o.id}','${s}')">${stL[s]}</button>`).join("")}<button class="btn s d" onclick="delOrd('${o.id}')">মুছুন</button></div></div></div>`).join("");
 }
 async function setSt(id, s){ await API.setStatus(id, s); if (API.demo) adm(); }
 async function delOrd(id){ if (!confirm("অর্ডারটি মুছে ফেলবেন?")) return; await API.delOrder(id); if (API.demo) adm(); }
@@ -595,19 +630,19 @@ const colRow = v => `<div style="display:flex;gap:8px;align-items:center"><input
 function addColorRow(){ $("p_colRows").insertAdjacentHTML("beforeend", colRow("")); const a = document.querySelectorAll(".p_col"); a[a.length - 1].focus(); }
 function aProducts(){
   const e = S.edit || {name:"", nameEn:"", cat:cats()[0]?.id || "", price:"", old:"", stock:"", img:"", desc:"", descEn:"", colors:[], out:false}, sv = S.edit ? (S.editSlots || []) : [];
-  const sl = (id, val, n) => `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_${id}" src="${esc(val)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;${val ? "" : "display:none"}"><div style="flex:1"><label>ছবি ${n}${n === 1 ? " (প্রধান, কার্ডে এটা দেখাবে)" : ""}</label><input type="file" accept="image/*" onchange="pickImg(this,'${id}',800,1,.78)"><input type="hidden" id="${id}" value="${esc(val)}"></div></div><button class="btn s o" onclick="$('${id}').value='';$('pv_${id}').style.display='none'">সরান</button></div>`;
+  const sl = (id, val, n) => `<div class="row"><div style="display:flex;gap:10px;align-items:center;flex:1"><img id="pv_${id}" src="${esc(val)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;${val ? "" : "display:none"}"><div style="flex:1"><label>ছবি ${n}${n === 1 ? " (প্রধান, কার্ডে এটা দেখাবে)" : ""}</label><input type="file" accept="image/*" onchange="pickImg(this,'${id}',1200,1,.85)"><input type="hidden" id="${id}" value="${esc(val)}"></div></div><button class="btn s o" onclick="$('${id}').value='';$('pv_${id}').style.display='none'">সরান</button></div>`;
   return `<div class="card" style="margin-bottom:14px"><div class="bd"><b>${e.id ? "পণ্য এডিট" : "নতুন পণ্য"}</b>
-  <div class="g2"><div><label>নাম (বাংলা)</label><input id="p_name" value="${esc(e.name)}"></div><div><label>Name (English)</label><input id="p_nameEn" value="${esc(e.nameEn)}"></div>
+  <div class="g2"><div><label>নাম (বাংলা)</label><input id="p_name" value="${esc(e.name)}"></div><div><label>Name (English) — সাইটে এটাই দেখাবে</label><input id="p_nameEn" value="${esc(e.nameEn)}"></div>
   <div><label>ক্যাটাগরি</label><select id="p_cat">${cats().map(c => `<option value="${esc(c.id)}" ${c.id === e.cat ? "selected" : ""}>${esc(c.bn)}</option>`).join("")}</select></div>
   <div><label>স্টক (কয়টি আছে)</label><input id="p_stock" type="number" min="0" value="${esc(e.stock)}"></div>
   <div><label>বর্তমান দাম (৳)</label><input id="p_price" type="number" min="0" value="${esc(e.price)}"></div>
   <div><label>আগের দাম (অফার দেখাতে, ঐচ্ছিক)</label><input id="p_old" type="number" min="0" value="${esc(e.old)}"></div></div>
   <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px;color:var(--tx)"><input type="checkbox" id="p_out" style="width:auto;margin:0" ${e.out ? "checked" : ""}> স্টক আউট (টিক দিলে অর্ডার বন্ধ থাকবে)</label>
   <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px;color:var(--tx)"><input type="checkbox" id="p_colOn" style="width:auto;margin:0" onchange="$('p_colWrap').style.display=this.checked?'block':'none'" ${e.colors && e.colors.length ? "checked" : ""}> কালার এভেলেবল (টিক দিলে কাস্টমার কালার বেছে অর্ডার দেবে)</label>
-  <div id="p_colWrap" style="display:${e.colors && e.colors.length ? "block" : "none"}"><label>কালার (একটা একটা করে যোগ করুন)</label><div id="p_colRows">${(e.colors && e.colors.length ? e.colors : [""]).map(colRow).join("")}</div><button class="btn s o" type="button" onclick="addColorRow()" style="margin-bottom:10px">+ কালার যোগ করুন</button></div>
+  <div id="p_colWrap" style="display:${e.colors && e.colors.length ? "block" : "none"}"><label>কালার (একটা একটা করে যোগ করুন, নাম ইংলিশে লিখুন, সাইটে এটাই দেখাবে)</label><div id="p_colRows">${(e.colors && e.colors.length ? e.colors : [""]).map(colRow).join("")}</div><button class="btn s o" type="button" onclick="addColorRow()" style="margin-bottom:10px">+ কালার যোগ করুন</button></div>
   <label>বিবরণ / ডিসক্রিপশন (বাংলা)</label><textarea id="p_desc" rows="4">${esc(e.desc)}</textarea>
-  <label>Description (English)</label><textarea id="p_descEn" rows="4">${esc(e.descEn)}</textarea>
-  <p class="mu">ছবি (সর্বোচ্চ ৪টি)</p>${sl("p_img", sv[0] || "", 1)}${sl("p_m0", sv[1] || "", 2)}${sl("p_m1", sv[2] || "", 3)}${sl("p_m2", sv[3] || "", 4)}
+  <label>Description (English) — সাইটে এটাই দেখাবে</label><textarea id="p_descEn" rows="4">${esc(e.descEn)}</textarea>
+  <p class="mu">ছবি (সর্বোচ্চ ৫টি)</p>${sl("p_img", sv[0] || "", 1)}${sl("p_m0", sv[1] || "", 2)}${sl("p_m1", sv[2] || "", 3)}${sl("p_m2", sv[3] || "", 4)}${sl("p_m3", sv[4] || "", 5)}
   <div style="display:flex;gap:8px"><button class="btn" onclick="saveProd()">সেভ করুন</button>${e.id ? `<button class="btn o" onclick="S.edit=null;adm()">বাতিল</button>` : ""}</div></div></div><div id="plist">${plist()}</div>`;
 }
 function plist(){
@@ -616,7 +651,7 @@ function plist(){
 }
 function plistRefresh(){ if (S.admin && S.tab === "p" && $("plist")) $("plist").innerHTML = plist(); }
 async function toggleOut(id){ const p = S.products.find(x => x.id === id); try { await API.saveProd({...p, out:!p.out}); plistRefresh(); } catch (e) { toast("সেভ হয়নি: " + (e.code || e.message), 6000); } }
-async function editProd(id){ S.edit = S.products.find(x => x.id === id); let more = []; try { more = await API.getMore(id); } catch (e) { S.edit.full = false; } S.editSlots = (S.edit.full ? more : [S.edit.img, ...more]).filter(Boolean); S.editOrig = S.editSlots.slice(); adm(); scrollTo(0, 0); }
+async function editProd(id){ S.edit = S.products.find(x => x.id === id); let more = []; try { more = await API.getMore(id, S.edit); } catch (e) { S.edit.full = false; } S.editSlots = (S.edit.full ? more : [S.edit.img, ...more]).filter(Boolean); S.editOrig = S.editSlots.slice(); adm(); scrollTo(0, 0); }
 async function delProd(id){ if (!confirm("পণ্যটি মুছে ফেলবেন?")) return; try { await API.delProd(id); plistRefresh(); } catch (e) { toast("মোছা যায়নি: " + (e.code || e.message), 6000); } }
 async function saveProd(){
   const v = id => $(id).value.trim(), on = $("p_colOn").checked;
@@ -625,17 +660,17 @@ async function saveProd(){
   if (!p.name || !p.price) return toast("নাম ও দাম দিন");
   if (on && !colors.length) return toast("কালারের নাম লিখুন");
   const isNew = !p.id; if (!p.id) delete p.id;
-  const slots = ["p_img", "p_m0", "p_m1", "p_m2"].map(i => $(i).value).filter(Boolean), orig = S.edit ? (S.editOrig || []) : [];
+  const slots = ["p_img", "p_m0", "p_m1", "p_m2", "p_m3"].map(i => $(i).value).filter(Boolean), orig = S.edit ? (S.editOrig || []) : [];
   toast("সেভ হচ্ছে...", 30000);
   let more;
-  if (JSON.stringify(slots) !== JSON.stringify(orig)) { p.img = slots[0] ? await thumbOf(slots[0], 360) : ""; p.full = true; more = slots; }
-  let r; try { r = await API.saveProd(p, more); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
+  if (JSON.stringify(slots) !== JSON.stringify(orig)) { p.img = slots[0] ? await thumbOf(slots[0], 480) : ""; p.full = 2; p.ni = slots.length; more = slots; }
+  let r; try { r = await API.saveProd(p, more, S.edit && S.edit.full === 2 ? orig : []); } catch (e) { return toast("সেভ হয়নি: " + (e.code || e.message), 7000); }
   PM = {}; S.edit = null; S.editMore = []; S.editSlots = []; S.editOrig = []; adm(); r && r.warn ? toast("পণ্য সেভ হয়েছে, কিন্তু ছবি সেভ হয়নি (" + r.warn + ")। Firestore Rules-এ pimgs লাইন যোগ করে Publish করুন", 9000) : (isNew && r && r.id ? newLinkToast(r.id) : toast("সেভ হয়েছে"));
 }
 function thumbOf(src, size){
   return new Promise(res => {
     const im = new Image(), tm = setTimeout(() => res(src), 2500);
-    im.onload = () => { clearTimeout(tm); try { const k = Math.min(1, size / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .7)); } catch (e) { res(src); } };
+    im.onload = () => { clearTimeout(tm); try { const k = Math.min(1, size / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .78)); } catch (e) { res(src); } };
     im.onerror = () => { clearTimeout(tm); res(src); };
     im.src = src;
   });
@@ -707,7 +742,7 @@ async function saveSet(){
 function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
-const BUILD = "2026-12-14-v12";
+const BUILD = "2026-12-15-v15";
 async function openCheck(){
   const box = $("checkbox"); $("mcheck").classList.add("on");
   const head = `<h3>সংযোগ পরীক্ষা</h3><p class="mu">সংস্করণ: ${BUILD}<br>ঠিকানা: ${esc(location.host || "file")}<br>মোড: <b style="color:var(--tx)">${API.demo ? "ডেমো (Firebase বসানো হয়নি)" : "অনলাইন (Firebase)" + (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId ? " • প্রজেক্ট: " + esc(FIREBASE_CONFIG.projectId) : "")}</b></p>`;
