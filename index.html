@@ -97,6 +97,7 @@ footer a{color:var(--b)}
 .clr{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.clr button{padding:7px 16px;border-radius:999px;border:1px solid #cfdcf0;background:#fff}.clr button.on{border-color:var(--b);background:#eef4ff;color:var(--b);font-weight:700}
 .fd{margin-top:22px;font-size:16px;line-height:1.7;color:var(--mu);white-space:pre-wrap}
 .soc{display:flex;gap:22px;margin-top:16px}.soc a{color:var(--b);display:inline-flex}.soc svg{width:28px;height:28px}
+.rq{color:var(--bad)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 18px;border-radius:14px;z-index:99;font-weight:600;display:none;max-width:92%;text-align:center;word-break:break-word;white-space:pre-line}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.cts{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:520px){.g2{grid-template-columns:1fr}}
@@ -180,22 +181,14 @@ const ADMIN_EMAIL = "admin@fioshop.bd"; // Firebase Authentication এ ঠিক
 
 /* ============ ২. ভাষা ============ */
 const T = {
-bn:{menu:"মেনু",cats:"ক্যাটাগরি",all:"সব পণ্য",add:"কার্টে যোগ করুন",back:"ফিরে যান",ordn:"অর্ডার নাও",dtm:"ডেলিভারি টাইম",rev:"রিভিউ",revw:"আপনার রিভিউ লিখুন",rname:"আপনার নাম",rtext:"আপনার মতামত",rstar:"রেটিং",rsend:"জমা দিন",rthx:"Thank you! Your review has been posted.",rnone:"এখনো কোনো রিভিউ নেই",sph:"পণ্য খুঁজুন...",spt:"সার্চ ফলাফল",nres:"কোনো পণ্য পাওয়া যায়নি",opts:"অপশন বাছুন",pickc:"আগে কালার বাছাই করুন",clr:"কালার বাছাই করুন",share:"শেয়ার করুন",lnk:"পণ্যের লিংক কপি হয়েছে",vall:"সব দেখুন",vless:"কম দেখুন",dnote:"জেলা বাছাই করলে হিসাব হবে",nf:"পণ্যটি পাওয়া যায়নি",founder:"ফাউন্ডার এন্ড CEO",ftc:"যোগাযোগ",ftp:"আমরা যা গ্রহণ করি",rights:"সর্বস্বত্ব সংরক্ষিত",pmob:"মোবাইল",pbk:"বিকাশ",png:"নগদ",pbank:"ব্যাংক",copied:"কপি হয়েছে",fbp:"ফেসবুক পেজ",order:"অর্ডার করুন",sold:"স্টক শেষ",left:"স্টক আছে",cart:"আপনার কার্ট",empty:"কার্ট খালি আছে",sub:"পণ্যের দাম",del:"ডেলিভারি চার্জ",total:"মোট",name:"আপনার নাম",mob:"মোবাইল নম্বর",addr:"সম্পূর্ণ ঠিকানা (বাসা/রোড/এলাকা)",div:"বিভাগ",dist:"জেলা",thana:"থানা",sel:"নির্বাচন করুন",pay:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",onl:"অনলাইন পেমেন্ট",trx:"ট্রানজেকশন আইডি / যে নম্বর থেকে টাকা পাঠিয়েছেন",send:"অর্ডার কনফার্ম করুন",wa:"হোয়াটসঅ্যাপ",close:"বন্ধ করুন",fill:"সব তথ্য সঠিকভাবে পূরণ করুন",badmob:"সঠিক মোবাইল নম্বর দিন (১১ সংখ্যা)",nostock:"স্টক শেষ বা কম আছে",ok:"অর্ডার সম্পন্ন",sendwa:"হোয়াটসঅ্যাপে জানান",added:"কার্টে যোগ হয়েছে",pn:"নম্বরে টাকা পাঠান:",none:"কোনো পণ্য নেই",pcs:"টি"},
-en:{menu:"Menu",cats:"Categories",all:"All products",add:"Add to cart",back:"Back",ordn:"Order now",dtm:"Delivery time",rev:"Reviews",revw:"Write your review",rname:"Your name",rtext:"Your feedback",rstar:"Rating",rsend:"Submit",rthx:"Thank you! Your review has been posted.",rnone:"No reviews yet",sph:"Search products...",spt:"Search results",nres:"No products found",opts:"Choose option",pickc:"Please select a colour first",clr:"Select colour",share:"Share",lnk:"Product link copied",vall:"View all",vless:"View less",dnote:"Shown after you select district",nf:"Product not found",founder:"Founder & CEO",ftc:"Contact us",ftp:"We accept",rights:"All rights reserved",pmob:"Mobile",pbk:"bKash",png:"Nagad",pbank:"Bank",copied:"Copied",fbp:"Facebook Page",order:"Order now",sold:"Out of stock",left:"in stock",cart:"Your cart",empty:"Your cart is empty",sub:"Subtotal",del:"Delivery charge",total:"Total",name:"Your name",mob:"Mobile number",addr:"Full address (house/road/area)",div:"Division",dist:"District",thana:"City",sel:"Select",pay:"Payment method",cod:"Cash on delivery",onl:"Online payment",trx:"Transaction ID / sender number",send:"Confirm order",wa:"WhatsApp",close:"Close",fill:"Please fill in all fields correctly",badmob:"Enter a valid 11-digit mobile number",nostock:"Out of stock or not enough stock",ok:"Order placed",sendwa:"Notify on WhatsApp",added:"Added to cart",pn:"Send money to:",none:"No products yet",pcs:"pcs"}};
+bn:{menu:"মেনু",cats:"ক্যাটাগরি",all:"সব পণ্য",add:"কার্টে যোগ করুন",back:"ফিরে যান",ordn:"অর্ডার নাও",dtm:"ডেলিভারি টাইম",rev:"রিভিউ",revw:"আপনার রিভিউ লিখুন",rname:"আপনার নাম",rtext:"আপনার মতামত",rstar:"রেটিং",rsend:"জমা দিন",rthx:"Thank you! Your review has been posted.",rnone:"এখনো কোনো রিভিউ নেই",sph:"পণ্য খুঁজুন...",spt:"সার্চ ফলাফল",nres:"কোনো পণ্য পাওয়া যায়নি",opts:"অপশন বাছুন",pickc:"আগে কালার বাছাই করুন",clr:"কালার বাছাই করুন",share:"শেয়ার করুন",lnk:"পণ্যের লিংক কপি হয়েছে",vall:"সব দেখুন",vless:"কম দেখুন",dnote:"জেলা বাছাই করলে হিসাব হবে",nf:"পণ্যটি পাওয়া যায়নি",founder:"ফাউন্ডার এন্ড CEO",ftc:"যোগাযোগ",ftp:"আমরা যা গ্রহণ করি",rights:"সর্বস্বত্ব সংরক্ষিত",pmob:"মোবাইল",pbk:"বিকাশ",png:"নগদ",pbank:"ব্যাংক",copied:"কপি হয়েছে",fbp:"ফেসবুক পেজ",order:"অর্ডার করুন",sold:"স্টক শেষ",left:"স্টক আছে",cart:"আপনার কার্ট",empty:"কার্ট খালি আছে",sub:"পণ্যের দাম",del:"ডেলিভারি চার্জ",total:"মোট",name:"আপনার নাম",mob:"মোবাইল নম্বর",addr:"সম্পূর্ণ ঠিকানা",dadd:"ডেলিভারি ঠিকানা",dar:"ডেলিভারি এলাকা",ins:"ঢাকার ভেতরে",outs:"ঢাকার বাইরে",aph:"বাসা নং, রোড নং, এলাকা, ল্যান্ডমার্ক",pickarea:"ডেলিভারি এলাকা বাছাই করুন",div:"বিভাগ",dist:"জেলা",thana:"থানা",sel:"নির্বাচন করুন",pay:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",onl:"অনলাইন পেমেন্ট",trx:"ট্রানজেকশন আইডি / যে নম্বর থেকে টাকা পাঠিয়েছেন",send:"অর্ডার কনফার্ম করুন",wa:"হোয়াটসঅ্যাপ",close:"বন্ধ করুন",fill:"সব তথ্য সঠিকভাবে পূরণ করুন",badmob:"সঠিক মোবাইল নম্বর দিন (১১ সংখ্যা)",nostock:"স্টক শেষ বা কম আছে",ok:"অর্ডার সম্পন্ন",sendwa:"হোয়াটসঅ্যাপে জানান",added:"কার্টে যোগ হয়েছে",pn:"নম্বরে টাকা পাঠান:",none:"কোনো পণ্য নেই",pcs:"টি"},
+en:{menu:"Menu",cats:"Categories",all:"All products",add:"Add to cart",back:"Back",ordn:"Order now",dtm:"Delivery time",rev:"Reviews",revw:"Write your review",rname:"Your name",rtext:"Your feedback",rstar:"Rating",rsend:"Submit",rthx:"Thank you! Your review has been posted.",rnone:"No reviews yet",sph:"Search products...",spt:"Search results",nres:"No products found",opts:"Choose option",pickc:"Please select a colour first",clr:"Select colour",share:"Share",lnk:"Product link copied",vall:"View all",vless:"View less",dnote:"Shown after you select district",nf:"Product not found",founder:"Founder & CEO",ftc:"Contact us",ftp:"We accept",rights:"All rights reserved",pmob:"Mobile",pbk:"bKash",png:"Nagad",pbank:"Bank",copied:"Copied",fbp:"Facebook Page",order:"Order now",sold:"Out of stock",left:"in stock",cart:"Your cart",empty:"Your cart is empty",sub:"Subtotal",del:"Delivery charge",total:"Total",name:"Your name",mob:"Mobile number",addr:"Full Address",dadd:"Delivery Address",dar:"Delivery Area",ins:"Inside Dhaka",outs:"Outside Dhaka",aph:"House no, Road no, Area, Landmark",pickarea:"Please select your delivery area",div:"Division",dist:"District",thana:"City",sel:"Select",pay:"Payment method",cod:"Cash on delivery",onl:"Online payment",trx:"Transaction ID / sender number",send:"Confirm order",wa:"WhatsApp",close:"Close",fill:"Please fill in all fields correctly",badmob:"Enter a valid 11-digit mobile number",nostock:"Out of stock or not enough stock",ok:"Order placed",sendwa:"Notify on WhatsApp",added:"Added to cart",pn:"Send money to:",none:"No products yet",pcs:"pcs"}};
 let lang = "en"; // সাইটের ভাষা শুধু ইংলিশ
 const t = k => T[lang][k] || k;
 const L = (o, k) => (lang === "en" && o[k + "En"]) ? o[k + "En"] : o[k];
 
 /* ============ ৩. বিভাগ-জেলা ============ */
-const GEO = {
-"Dhaka":["Dhaka","Gazipur","Narayanganj","Narsingdi","Manikganj","Munshiganj","Kishoreganj","Tangail","Faridpur","Gopalganj","Madaripur","Rajbari","Shariatpur"],
-"Chattogram":["Chattogram","Cox's Bazar","Cumilla","Feni","Brahmanbaria","Rangamati","Noakhali","Chandpur","Lakshmipur","Khagrachhari","Bandarban"],
-"Rajshahi":["Rajshahi","Bogura","Joypurhat","Naogaon","Natore","Chapainawabganj","Pabna","Sirajganj"],
-"Khulna":["Khulna","Bagerhat","Chuadanga","Jashore","Jhenaidah","Kushtia","Magura","Meherpur","Narail","Satkhira"],
-"Barishal":["Barishal","Barguna","Bhola","Jhalokathi","Patuakhali","Pirojpur"],
-"Sylhet":["Sylhet","Habiganj","Moulvibazar","Sunamganj"],
-"Rangpur":["Rangpur","Dinajpur","Kurigram","Gaibandha","Lalmonirhat","Nilphamari","Panchagarh","Thakurgaon"],
-"Mymensingh":["Mymensingh","Jamalpur","Netrokona","Sherpur"]};
+
 
 /* ============ ৪. ডিফল্ট সেটিংস ============ */
 const DEF = {shop:"Fioshop BD",logo:"",
@@ -207,7 +200,7 @@ const DEF = {shop:"Fioshop BD",logo:"",
 
 /* ============ ৫. ডেটা লেয়ার ============ */
 const loadCart = () => { try { return JSON.parse(localStorage.getItem("fs_cart")) || {}; } catch (e) { return {}; } };
-const S = {q:"",colorSel:{},covers:[],view:null,catAll:false,dbErr:"",loading:false,set:{...DEF},products:[],orders:[],cart:loadCart(),cat:"",admin:false,tab:"o",edit:null,thanks:null};
+const S = {area:"",newOrd:0,q:"",colorSel:{},covers:[],view:null,catAll:false,dbErr:"",loading:false,set:{...DEF},products:[],orders:[],cart:loadCart(),cat:"",admin:false,tab:"o",edit:null,thanks:null};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -237,9 +230,9 @@ if (FIREBASE_CONFIG) {
         db.collection("products").onSnapshot(q => { S.products = q.docs.map(d => ({id:d.id, ...d.data()})); S.loading = false; S.dbErr = ""; render(); plistRefresh(); cacheSave(); }, dbFail);
         API.getCovers().then(c => { S.covers = c; try { localStorage.setItem("fs_covers", JSON.stringify(c)); } catch (e) {} render(); }).catch(() => {});
         auth.onAuthStateChanged(u => {
-          S.admin = !!u;
+          S.admin = !!u; S.ordSeen = false;
           if (unOrders) { unOrders(); unOrders = null; }
-          if (u) unOrders = db.collection("orders").orderBy("at", "desc").onSnapshot(q => { S.orders = q.docs.map(d => ({id:d.id, ...d.data()})); if (S.admin && S.tab === "o") { $("olist") ? renderOrders() : adm(); } });
+          if (u) unOrders = db.collection("orders").orderBy("at", "desc").onSnapshot(q => { const first = !S.ordSeen; S.ordSeen = true; if (!first) q.docChanges().forEach(c => { if (c.type === "added") alertOrder(c.doc.data()); }); S.orders = q.docs.map(d => ({id:d.id, ...d.data()})); if (S.admin && S.tab === "o") { $("olist") ? renderOrders() : adm(); } });
           else S.orders = [];
         });
       }).catch(() => { S.loading = false; render(); });
@@ -276,14 +269,12 @@ if (FIREBASE_CONFIG) {
     },
     async placeOrder(o){
       await fbReady();
-      const ref = db.collection("orders").doc();
-      return db.runTransaction(async tx => {
-        const need = {}; o.items.forEach(i => need[i.id] = (need[i.id] || 0) + i.qty); const ids = Object.keys(need), snaps = [];
-        for (const id of ids) snaps.push(await tx.get(db.collection("products").doc(id)));
-        snaps.forEach((s, k) => { if (!s.exists || (s.data().stock || 0) < need[ids[k]] || s.data().out) throw new Error("stock"); });
-        snaps.forEach((s, k) => tx.update(s.ref, {stock:(s.data().stock || 0) - need[ids[k]]}));
-        tx.set(ref, o);
-      });
+      const need = {}; o.items.forEach(i => need[i.id] = (need[i.id] || 0) + i.qty);
+      for (const id in need) { const p = S.products.find(x => x.id === id); if (!p || !avail(p) || (p.stock || 0) < need[id]) throw new Error("stock"); }
+      const b = db.batch(), inc = firebase.firestore.FieldValue.increment;
+      for (const id in need) b.update(db.collection("products").doc(id), {stock:inc(-need[id])});
+      b.set(db.collection("orders").doc(), o);
+      return b.commit();
     },
     async setStatus(id, st){
       await fbReady();
@@ -512,7 +503,9 @@ function qtyI(i, d){ const x = lines()[i]; if (x) qty(x.k, d); }
 const cur = () => S.now || S.cart;
 const ckey = (id, c) => c ? id + "|" + c : id, splitKey = k => { const i = k.indexOf("|"); return i < 0 ? [k, ""] : [k.slice(0, i), k.slice(i + 1)]; };
 const inCart = id => Object.keys(cur()).filter(k => splitKey(k)[0] === id).reduce((a, k) => a + cur()[k], 0);
-const delFor = d => !d ? null : ((d === "Dhaka" || d === "ঢাকা") ? (Number(S.set.delIn) || 0) : (Number(S.set.delOut) || 0));
+const delFor = a => a === "inside" ? (Number(S.set.delIn) || 0) : a === "outside" ? (Number(S.set.delOut) || 0) : null;
+const areaLabel = a => a === "inside" ? "Inside Dhaka" : a === "outside" ? "Outside Dhaka" : "";
+const fullAddr = o => [o.addr, o.thana, o.dist, o.div].filter(Boolean).join(", ") + (o.area ? " (" + areaLabel(o.area) + ")" : "");
 function buyNow(id){
   const p = S.products.find(x => x.id === id); if (!p || !avail(p)) return toast(t("nostock"));
   let col = ""; if (p.colors && p.colors.length) { col = S.colorSel[id] || (p.colors.length === 1 ? p.colors[0] : ""); if (!col) return askColor(id, "now"); }
@@ -523,40 +516,39 @@ const sumSub = () => lines().reduce((a, x) => a + x.p.price * x.q, 0);
 function openCart(){ S.thanks = null; S.now = null; $("mcart").classList.add("on"); cartView(); }
 function closeCart(){ $("mcart").classList.remove("on"); S.thanks = null; S.now = null; }
 function cartView(keep){
-  const ls = lines(), keepF = keep ? Object.fromEntries(["f_name", "f_mob", "f_addr", "f_div", "f_dist", "f_thana", "f_trx"].map(k => [k, $(k) ? $(k).value : ""])) : {};
+  const ls = lines(), keepF = keep ? Object.fromEntries(["f_name", "f_mob", "f_addr", "f_trx"].map(k => [k, $(k) ? $(k).value : ""])) : {};
   const payOn = document.querySelector("input[name=pay]:checked")?.value === "online";
   if (!ls.length) { $("cartbox").innerHTML = `<h3>${t("cart")}</h3><p class="mu" style="margin:14px 0">${t("empty")}</p><button class="btn" onclick="closeCart()">${t("close")}</button>`; return; }
-  const sub = sumSub(), dv = delFor(keepF.f_dist || "");
+  const sub = sumSub(), dv = delFor(S.area);
   $("cartbox").innerHTML = `<h3>${S.now ? t("order") : t("cart")}</h3>` + ls.map((x, i) => `<div class="row"><div>${esc(L(x.p, "name"))}${x.c ? ` <span class="mu">(${esc(x.c)})</span>` : ""}<div class="mu">${price(x.p.price)}</div></div>
     <div class="qty"><button onclick="qtyI(${i},-1)">−</button>${x.q}<button onclick="qtyI(${i},1)">+</button></div></div>`).join("") +
   `<div class="row"><span>${t("sub")}</span><b>${price(sub)}</b></div><div class="row"><span>${t("del")}</span><b>${dv == null ? t("dnote") : price(dv)}</b></div>
    <div class="row"><span>${t("total")}</span><b class="pr">${price(sub + (dv || 0))}</b></div><div style="height:12px"></div>
-   <label>${t("name")}</label><input id="f_name" autocomplete="name">
-   <label>${t("mob")}</label><input id="f_mob" inputmode="tel" autocomplete="tel">
-   <label>${t("addr")}</label><textarea id="f_addr" rows="2"></textarea>
-   <div class="g2"><div><label>${t("div")}</label><select id="f_div" onchange="fillDist();cartView(true)"><option value="">${t("sel")}</option>${Object.keys(GEO).map(d => `<option>${d}</option>`).join("")}</select></div>
-   <div><label>${t("dist")}</label><select id="f_dist" onchange="cartView(true)"><option value="">${t("sel")}</option></select></div></div>
-   <label>${t("thana")}</label><input id="f_thana">
+   <label>${t("name")} <span class="rq">*</span></label><input id="f_name" autocomplete="name">
+   <label>${t("mob")} <span class="rq">*</span></label><input id="f_mob" inputmode="tel" autocomplete="tel">
+   <h4 style="margin:10px 0 2px;font-size:18px">${t("dadd")}</h4>
+   <label>${t("addr")} <span class="rq">*</span></label><textarea id="f_addr" rows="4" placeholder="${t("aph")}"></textarea>
+   <label>${t("dar")} <span class="rq">*</span></label><div class="pay"><label><input type="radio" name="area" value="inside" ${S.area === "inside" ? "checked" : ""} onchange="S.area=this.value;cartView(true)">${t("ins")} (${price(Number(S.set.delIn) || 0)})</label>
+   <label><input type="radio" name="area" value="outside" ${S.area === "outside" ? "checked" : ""} onchange="S.area=this.value;cartView(true)">${t("outs")} (${price(Number(S.set.delOut) || 0)})</label></div>
    <label>${t("pay")}</label><div class="pay"><label><input type="radio" name="pay" value="cod" ${payOn ? "" : "checked"} onchange="cartView(true)">${t("cod")}</label>
    <label><input type="radio" name="pay" value="online" ${payOn ? "checked" : ""} onchange="cartView(true)">${t("onl")}</label></div>
    ${payOn ? `<p class="mu">${t("pn")}</p><p><b>bKash:</b> ${esc(S.set.bkash)}<br><b>Nagad:</b> ${esc(S.set.nagad)}${S.set.bank ? `<br><b>Bank:</b> ${esc(S.set.bank)}` : ""}</p><label>${t("trx")}</label><input id="f_trx">` : ""}
    <div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="sbtn" onclick="submitOrder()">${t("send")}</button><button class="btn o" onclick="closeCart()">${t("close")}</button></div>`;
   for (const k in keepF) if ($(k)) $(k).value = keepF[k];
-  fillDist(keepF.f_dist);
 }
-function fillDist(v){ const d = $("f_div").value; $("f_dist").innerHTML = `<option value="">${t("sel")}</option>` + (GEO[d] || []).map(x => `<option ${x === v ? "selected" : ""}>${x}</option>`).join(""); }
 async function submitOrder(){
   const g = id => ($(id)?.value || "").trim(), online = document.querySelector("input[name=pay]:checked").value === "online";
-  const o = {name:g("f_name"), mobile:g("f_mob"), addr:g("f_addr"), div:g("f_div"), dist:g("f_dist"), thana:g("f_thana"), pay:online ? "online" : "cod", trx:g("f_trx")};
-  if (!o.name || !o.addr || !o.div || !o.dist || !o.thana || (online && !o.trx)) return toast(t("fill"));
+  const o = {name:g("f_name"), mobile:g("f_mob"), addr:g("f_addr"), area:S.area, pay:online ? "online" : "cod", trx:g("f_trx")};
+  if (!o.name || o.addr.length < 6 || (online && !o.trx)) return toast(t("fill"));
+  if (!o.area) return toast(t("pickarea"));
   if (!/^01[3-9]\d{8}$/.test(o.mobile.replace(/[\s-]/g, ""))) return toast(t("badmob"));
   o.mobile = o.mobile.replace(/[\s-]/g, "");
   o.items = lines().map(x => ({id:x.p.id, name:L(x.p, "name"), qty:x.q, price:x.p.price, color:x.c || ""}));
-  o.sub = sumSub(); o.del = delFor(o.dist) || 0; o.total = o.sub + o.del; o.status = "new"; o.at = Date.now(); o.no = Date.now().toString(36).slice(-5).toUpperCase();
+  o.sub = sumSub(); o.del = delFor(o.area) || 0; o.total = o.sub + o.del; o.status = "new"; o.at = Date.now(); o.no = Date.now().toString(36).slice(-5).toUpperCase();
   $("sbtn").disabled = true;
   try { await API.placeOrder(o); } catch (e) { $("sbtn").disabled = false; return toast(t("nostock")); }
   if (S.now) S.now = null; else S.cart = {}; S.thanks = o; render();
-  const msg = `Order #${o.no}\n${o.name} (${o.mobile})\n${o.addr}, ${o.thana}, ${o.dist}, ${o.div}\n` + o.items.map(i => `${i.name}${i.color ? " (" + i.color + ")" : ""} x${i.qty}`).join("\n") + `\nTotal: ${o.total} (${o.pay})` + (o.trx ? `\nTrx: ${o.trx}` : "");
+  const msg = `Order #${o.no}\n${o.name} (${o.mobile})\n${fullAddr(o)}\n` + o.items.map(i => `${i.name}${i.color ? " (" + i.color + ")" : ""} x${i.qty}`).join("\n") + `\nTotal: ${o.total} (${o.pay})` + (o.trx ? `\nTrx: ${o.trx}` : "");
   $("cartbox").innerHTML = `<h3>✅ ${t("ok")} #${o.no}</h3><p style="margin:14px 0">${esc(L(S.set, "thanks"))}</p><p class="mu">${t("total")}: ${price(o.total)}</p>
    <div style="display:flex;gap:10px;margin-top:14px"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(S.set.wa.replace(/\D/g, ""))}?text=${encodeURIComponent(msg)}">${t("sendwa")}</a><button class="btn o" onclick="closeCart()">${t("close")}</button></div>`;
 }
@@ -581,16 +573,16 @@ function adminLogin(){
   $("mlogin").classList.add("on"); setTimeout(() => $("apw").focus(), 50);
 }
 async function doLogin(){ try { await API.login($("apw").value); $("mlogin").classList.remove("on"); openAdmin(); } catch (e) { toast(loginErr(e), 7000); } }
-function openAdmin(){ S.tab = "o"; S.edit = null; $("madmin").classList.add("on"); adm(); }
+function openAdmin(){ S.tab = "o"; S.newOrd = 0; S.edit = null; $("madmin").classList.add("on"); adm(); }
 function closeAdmin(){ $("madmin").classList.remove("on"); }
 async function logout(){ await API.logout(); closeAdmin(); }
-function tab(x){ S.tab = x; S.edit = null; S.editMore = []; S.editSlots = []; S.editOrig = []; adm(); }
+function tab(x){ if (x === "o") S.newOrd = 0; S.tab = x; S.edit = null; S.editMore = []; S.editSlots = []; S.editOrig = []; adm(); }
 const stL = {new:"পেন্ডিং", confirmed:"কনফার্ম", delivered:"ডেলিভারড", returned:"রিটার্ন", cancelled:"বাতিল"};
 
 const dbHelp = c => /permission/.test(c) ? "Firestore → Rules-এ নিয়মগুলো বসিয়ে Publish করুন" : /not-found|failed-precondition|unavailable/.test(c) ? "Firestore Database তৈরি করা হয়নি অথবা ইন্টারনেট সমস্যা" : "Firebase কনফিগ ও Firestore চালু আছে কিনা দেখুন";
 function adm(){ adm0(); if (S.tab === "o") renderOrders(); }
 function adm0(){
-  const tabs = [["o", "অর্ডার"], ["p", "পণ্য"], ["h", "হট সেল"], ["c", "ক্যাটাগরি"],  ["s", "সেটিংস"], ["w", "পাসওয়ার্ড"]];
+  const tabs = [["o", "অর্ডার" + (S.newOrd ? " 🔔" + S.newOrd : "")], ["p", "পণ্য"], ["h", "হট সেল"], ["c", "ক্যাটাগরি"],  ["s", "সেটিংস"], ["w", "পাসওয়ার্ড"]];
   const totalStock = S.products.reduce((a, p) => a + (+p.stock || 0), 0);
   $("adminbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3>Admin Panel</h3><div><button class="btn s o" onclick="openCheck()">সংযোগ পরীক্ষা</button> <button class="btn s o" onclick="logout()">Logout</button> <button class="btn s" onclick="logout()">✕</button></div></div>
   ${API.demo ? `<p class="mu" style="color:#ffb02e">ডেমো মোড: Firebase সেট করা নেই, তাই ডেটা শুধু এই ব্রাউজারে থাকবে।</p>` : S.dbErr ? `<p style="color:var(--bad)">⚠ ডেটাবেস সমস্যা (${esc(S.dbErr)}): ${dbHelp(S.dbErr)}</p>` : `<p class="mu" style="color:var(--ok)">✅ অনলাইন মোড চালু: আপনার পণ্য সবাই দেখতে পাবে।</p>`}
@@ -598,7 +590,7 @@ function adm0(){
   <div class="tabs">${tabs.map(([k, n]) => `<button class="${S.tab === k ? "on" : ""}" onclick="tab('${k}')">${n}</button>`).join("")}</div><div id="atab">${S.tab === "o" ? aOrders() : S.tab === "p" ? aProducts() : S.tab === "h" ? aHot() : S.tab === "c" ? aCats() : S.tab === "s" ? aSettings() : aPass()}</div>`;
 }
 function orderText(o){
-  return [`Order #${o.no}`, `Name: ${o.name}`, `Mobile: ${o.mobile}`, `Address: ${o.addr}, ${o.thana}, ${o.dist}, ${o.div}`, "Items:",
+  return [`Order #${o.no}`, `Name: ${o.name}`, `Mobile: ${o.mobile}`, `Address: ${fullAddr(o)}`, "Items:",
     ...o.items.map(i => `- ${i.name}${i.color ? " (" + i.color + ")" : ""} x${i.qty} = ${i.price * i.qty} Tk`),
     `Subtotal: ${o.sub} Tk`, `Delivery: ${o.del} Tk`, `Total: ${o.total} Tk`,
     `Payment: ${o.pay === "online" ? "Online" + (o.trx ? " (Trx: " + o.trx + ")" : "") : "Cash on delivery"}`, `Date: ${new Date(o.at).toLocaleString("en-GB")}`].join("\n");
@@ -610,9 +602,22 @@ async function copyText(txt, msg){
 }
 function copyOrder(id){ const o = S.orders.find(x => x.id === id); if (o) copyText(orderText(o), "অর্ডারের পুরো তথ্য কপি হয়েছে"); }
 function copyAllOrders(){ const l = ordView().list; copyText(l.map(orderText).join("\n\n----------\n\n"), l.length + "টি অর্ডার কপি হয়েছে"); }
+function beep(){
+  try { const ac = S.ac || (S.ac = new (window.AudioContext || window.webkitAudioContext)()); [0, .22, .44].forEach((d0, i) => { const os = ac.createOscillator(), g = ac.createGain(), tt = ac.currentTime + d0; os.frequency.value = i === 2 ? 1180 : 880; os.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, tt); g.gain.exponentialRampToValueAtTime(.4, tt + .02); g.gain.exponentialRampToValueAtTime(.0001, tt + .2); os.start(tt); os.stop(tt + .22); }); } catch (e) {}
+}
+let titleT = null;
+function alertOrder(o){
+  beep(); try { navigator.vibrate && navigator.vibrate([250, 120, 250]); } catch (e) {}
+  toast("🔔 নতুন অর্ডার! " + o.name + " • " + price(o.total), 9000);
+  try { if ("Notification" in window && Notification.permission === "granted") new Notification("New order • " + S.set.shop, {body:o.name + " • " + price(o.total)}); } catch (e) {}
+  if (S.tab !== "o" || !$("madmin").classList.contains("on")) { S.newOrd = (S.newOrd || 0) + 1; const b = document.querySelector("#adminbox .tabs button"); if (b) b.textContent = "অর্ডার 🔔" + S.newOrd; }
+  clearInterval(titleT); const t0 = document.title; let on = true; titleT = setInterval(() => { document.title = on ? "🔔 নতুন অর্ডার!" : t0; on = !on; }, 900);
+  window.addEventListener("focus", () => { clearInterval(titleT); document.title = t0; }, {once:true});
+}
+function enableAlerts(){ try { Notification.requestPermission(); } catch (e) {} beep(); toast("এলার্ট চালু! নতুন অর্ডার এলে সাউন্ড বাজবে (পেজটি খোলা রাখুন)", 6000); }
 function aOrders(){
-  if (!S.orders.length) return `<p class="mu">এখনো কোনো অর্ডার আসেনি।</p>`;
-  return `<div id="ochips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><input id="oq" placeholder="নাম / মোবাইল / অর্ডার নম্বর দিয়ে খুঁজুন" value="${esc(S.oq || "")}" oninput="S.oq=this.value;renderOrders()"><div style="margin-bottom:10px"><button class="btn s o" onclick="copyAllOrders()">📋 নিচের সব অর্ডার কপি করুন</button></div><div id="olist"></div>`;
+  if (!S.orders.length) return `<p class="mu">এখনো কোনো অর্ডার আসেনি।</p><button class="btn s o" onclick="enableAlerts()">🔔 অর্ডার এলার্ট চালু করুন</button>`;
+  return `<div id="ochips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><input id="oq" placeholder="নাম / মোবাইল / অর্ডার নম্বর দিয়ে খুঁজুন" value="${esc(S.oq || "")}" oninput="S.oq=this.value;renderOrders()"><div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn s o" onclick="enableAlerts()">🔔 অর্ডার এলার্ট চালু করুন</button><button class="btn s o" onclick="copyAllOrders()">📋 নিচের সব অর্ডার কপি করুন</button></div><div id="olist"></div>`;
 }
 const ordSt = ["new", "confirmed", "delivered", "returned", "cancelled"], stChip = {all:"সব অর্ডার", new:"পেন্ডিং (কনফার্ম হয়নি)", confirmed:"কনফার্ম", delivered:"ডেলিভারি হয়েছে", returned:"রিটার্ন এসেছে", cancelled:"বাতিল"};
 function ordView(){
@@ -630,7 +635,7 @@ function renderOrders(){
     const badge = n === 1 ? `<span class="st" style="background:#e6f4ea">🆕 নতুন কাস্টমার</span>` : `<button class="st" style="background:#fff3cd" onclick="S.oq='${esc(o.mobile)}';$('oq').value=S.oq;renderOrders()">🔁 এই কাস্টমারের ${i} নম্বর অর্ডার (মোট ${n}টি) — সব দেখুন</button><div class="mu">এই কাস্টমার: ডেলিভারি ${c("delivered")}টি • রিটার্ন ${c("returned")}টি • পেন্ডিং ${c("new")}টি • বাতিল ${c("cancelled")}টি</div>`;
     const lock = o.status === "cancelled" || o.status === "returned";
     return `<div class="card" style="margin-bottom:10px"><div class="bd"><div class="row" style="border:0"><b>#${esc(o.no)} • ${esc(o.name)}</b><span class="st ${o.status}">${stL[o.status] || o.status}</span></div>${badge}
-  <div>📞 ${esc(o.mobile)}</div><div class="mu">${esc(o.addr)}, ${esc(o.thana)}, ${esc(o.dist)}, ${esc(o.div)}</div>
+  <div>📞 ${esc(o.mobile)}</div><div class="mu">${esc(fullAddr(o))}</div>
   <div>${o.items.map(i => esc(i.name) + (i.color ? " (" + esc(i.color) + ")" : "") + " ×" + i.qty).join(", ")}</div>
   <div>মোট: <b>${price(o.total)}</b> (ডেলিভারি ${price(o.del)}) • ${o.pay === "online" ? "অনলাইন, Trx: " + esc(o.trx) : "ক্যাশ অন ডেলিভারি"}</div>
   <div class="mu">${new Date(o.at).toLocaleString("bn-BD")}</div>
@@ -763,7 +768,7 @@ async function saveSet(){
 function aPass(){ return `<label>নতুন পাসওয়ার্ড (কমপক্ষে ৩ অক্ষর)</label>${pwField("np")}<button class="btn" onclick="chPw()">পাসওয়ার্ড বদলান</button>`; }
 async function chPw(){ const v = $("np").value; if (v.length < 3) return toast("কমপক্ষে ৩ অক্ষর দিন"); try { await API.changePw(v); toast("পাসওয়ার্ড বদলেছে"); $("np").value = ""; } catch (e) { toast("আবার লগইন করে চেষ্টা করুন"); } }
 
-const BUILD = "2026-12-16-v18";
+const BUILD = "2026-12-18-v19";
 async function openCheck(){
   const box = $("checkbox"); $("mcheck").classList.add("on");
   const head = `<h3>সংযোগ পরীক্ষা</h3><p class="mu">সংস্করণ: ${BUILD}<br>ঠিকানা: ${esc(location.host || "file")}<br>মোড: <b style="color:var(--tx)">${API.demo ? "ডেমো (Firebase বসানো হয়নি)" : "অনলাইন (Firebase)" + (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId ? " • প্রজেক্ট: " + esc(FIREBASE_CONFIG.projectId) : "")}</b></p>`;
